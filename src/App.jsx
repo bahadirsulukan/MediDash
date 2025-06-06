@@ -3,8 +3,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
-import Home from './pages/home';
-import Dashboard from './pages/Dashboard'; // Importing Dashboard page
+import Home from './pages/home'; // Importing Dashboard page
 // Import other pages as needed
 
 function App() {
@@ -16,7 +15,6 @@ function App() {
           <Header />
           <div style={{ padding: 24, marginTop: 0 }}>
             <Routes>
-              <Route path="/" element={<Dashboard />} />
               <Route path="/about" element={<div>About Page</div>} />
               {/* Add other routes here */}
             </Routes>
