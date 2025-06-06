@@ -15,7 +15,7 @@ function App() {
           <Header />
           <div style={{ padding: 24, marginTop: 0 }}>
             <Routes>
-              <Route path="/about" element={<div>About Page</div>} />
+              <Route path="/" element={<div>About Page</div>} />
               {/* Add other routes here */}
             </Routes>
           </div>
