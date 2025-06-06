@@ -11,6 +11,7 @@
   align-items: flex-start;
   padding: 0 0 0 0; 
   margin-top: 0;
+  border-right: #222 1px solid; /* Added left border for separation */
 }
 
 

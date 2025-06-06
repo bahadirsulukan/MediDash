@@ -11,11 +11,11 @@ function App() {
     <Router>
       <div style={{ display: 'flex', width: '100vw' }}>
         <Sidebar />
-        <div style={{ marginLeft: 270, flex: 1, minHeight: '100vh', background: 'red' }}>
+        <div style={{ marginLeft: 270, flex: 1, minHeight: '100vh', background: '#f4f4f4' }}>
           <Header />
           <div style={{ padding: 24, marginTop: 0 }}>
             <Routes>
-              <Route path="/" element={<div>About Page</div>} />
+              <Route path="/" element={<Home />} />
               {/* Add other routes here */}
             </Routes>
           </div>
