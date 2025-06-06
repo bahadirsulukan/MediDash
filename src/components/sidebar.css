@@ -59,8 +59,7 @@
 .logo-img  {
   height: 45%;
   margin-left: 25%;
-  margin-top: 0;
+  margin-top: 20px;
   padding: 0px 0 0 0;
-  border: #0097a7  1px solid; 
   display: block;
 }

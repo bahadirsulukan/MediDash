@@ -2,20 +2,25 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
+import Header from './components/Header';
 import Home from './pages/home';
+import Dashboard from './pages/Dashboard'; // Importing Dashboard page
 // Import other pages as needed
 
 function App() {
   return (
     <Router>
-      <div style={{ display: 'flex' }}>
+      <div style={{ display: 'flex', width: '100vw' }}>
         <Sidebar />
-        <div style={{ marginLeft: 270, flex: 1, padding: 24 }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<div>About Page</div>} />
-            {/* Add other routes here */}
-          </Routes>
+        <div style={{ marginLeft: 270, flex: 1, minHeight: '100vh', background: 'red' }}>
+          <Header />
+          <div style={{ padding: 24, marginTop: 0 }}>
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/about" element={<div>About Page</div>} />
+              {/* Add other routes here */}
+            </Routes>
+          </div>
         </div>
       </div>
     </Router>

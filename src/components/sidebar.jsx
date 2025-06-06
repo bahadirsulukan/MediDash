@@ -5,7 +5,7 @@ import logo from './logo.jpg'; // Assuming you have a logo image
 export default function Sidebar() {
   return (
     <nav className="sidebar">
-      <div className="logo">MediDash
+      <div className="logo">
         <img src={logo} alt="Logo" className="logo-img" />
       </div>
       <ul>
