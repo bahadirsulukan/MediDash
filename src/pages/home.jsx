@@ -91,6 +91,13 @@ function OpenTasks() {
     }
   };
 
+  const handleRemoveLastTask = (e) => {
+    e.preventDefault();
+    if (tasks.length > 0) {
+      setTasks(tasks.slice(0, -1));
+    }
+  };
+
   return (
     <div className="dashboard-card offene-aufgaben-card">
       <h2>Offene Aufgaben</h2>
@@ -108,25 +115,63 @@ function OpenTasks() {
           className="task-input"
         />
         <button type="submit" className="task-add-btn">+</button>
+        <button
+          type="button"
+          className="task-remove-btn"
+          onClick={handleRemoveLastTask}
+          disabled={tasks.length === 0}
+        >−</button>
       </form>
     </div>
   );
 }
 
 function LabResults() {
+  // Beispiel-Daten
+  const results = [
+    { name: "H. Schulz", status: "in Bearbeitung" },
+    { name: "T. Müller", status: "in Bearbeitung" },
+    { name: "A. Schmidt", status: "Fertig" }
+  ];
+
   return (
-    <div className="dashboard-card">
+    <div className="dashboard-card lab-results-card">
       <h2>Ausstehende Laborergebnisse</h2>
-      {/* ...content... */}
+      <div className="lab-results-list">
+        {results.map((r, idx) => (
+          <div className="lab-result-row" key={idx}>
+            <span className="lab-result-name">{r.name}</span>
+            <span className={`lab-result-status${r.status === "Fertig" ? " done" : ""}`}>
+              {r.status}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 function CurrentTasks() {
+  const tasks = [
+    { time: "09:00", name: "John Doe", action: "Check-up" },
+    { time: "09:15", name: "Maria Garcia", action: "Blutentnahme" },
+    { time: "10:00", name: "John Doe", action: "Check-up" },
+    { time: "10:45", name: "John Doe", action: "Check-up" }
+  ];
+
   return (
-    <div className="dashboard-card">
+    <div className="dashboard-card current-tasks-card">
       <h2>Aktuelle Aufgaben</h2>
-      {/* ...content... */}
+      <div className="current-tasks-list">
+        {tasks.map((t, idx) => (
+          <div className="current-task-row" key={idx}>
+            <span className="current-task-time">{t.time}</span>
+            <span className="current-task-name">{t.name}</span>
+            <span className="current-task-arrow">→</span>
+            <span className="current-task-action">{t.action}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

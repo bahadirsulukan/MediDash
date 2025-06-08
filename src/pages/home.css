@@ -222,3 +222,132 @@ body {
 .task-add-btn:hover {
   background: #17b3b3;
 }
+
+.task-remove-btn {
+  background: #fff;
+  color: #1ccfcf;
+  border: 2px solid #1ccfcf;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.task-remove-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-remove-btn:hover:not(:disabled) {
+  background: #1ccfcf;
+  color: #fff;
+}
+
+.lab-results-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.lab-results-list {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lab-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  width: 100%;
+}
+
+.lab-result-name {
+  margin-left: 8px;
+}
+
+.lab-result-status {
+  background: #ededed;
+  color: #222;
+  font-weight: 600;
+  border-radius: 22px;
+  padding: 8px 28px;
+  font-size: 1.15rem;
+  min-width: 120px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+  margin-left: 16px;
+  display: inline-block;
+}
+
+.lab-result-status.done {
+  color: #1ccfcf;
+  background: #ededed;
+  font-weight: 500;
+}
+
+.current-tasks-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.current-tasks-list {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.current-task-row {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  padding: 16px 0;
+  width: 100%;
+  border-bottom: 1.5px solid #ededed;
+}
+
+.current-task-row:last-child {
+  border-bottom: none;
+}
+
+.current-task-time {
+  color: #1ccfcf;
+  font-weight: 600;
+  margin-right: 18px;
+  min-width: 70px;
+  font-size: 1.18em;
+}
+
+.current-task-name {
+  font-weight: 500;
+  margin-right: 18px;
+}
+
+.current-task-arrow {
+  margin-right: 18px;
+  color: #222;
+  font-size: 1.1em;
+}
+
+.current-task-action {
+  color: #222;
+  font-weight: 400;
+  font-size: 1.1em;
+}
