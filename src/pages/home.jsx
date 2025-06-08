@@ -1,21 +1,77 @@
 import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
 import './home.css'; // Assuming you have a CSS file for styling
 
 function TodayAppointments() {
   return (
-    <div className="dashboard-card">
+    <div className="dashboard-card today-appointments-card">
       <h2>Termine heute</h2>
-      {/* ...content... */}
+      <div className="appointments-list">
+        <div className="appointment-row">
+          <span className="name">John Doe</span>
+          <span className="status">wartet</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Maria Garcia</span>
+          <span className="status">wartet</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Robert Smith</span>
+          <span className="status in-treatment">in Behandlung</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Emily Johnson</span>
+          <span className="status">wartet</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Michael Brown</span>
+          <span className="status in-treatment">in Behandlung</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Michael Katrin</span>
+          <span className="status in-treatment">in Behandlung</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+        <div className="appointment-row">
+          <span className="name">Abdelhafid Mrhailaf</span>
+          <span className="status in-treatment">in Behandlung</span>
+          <span className="arrow">{'>'}</span>
+        </div>
+      </div>
     </div>
   );
 }
 
 
- function QuickActions() {
+function QuickActions() {
+  const [active, setActive] = useState(0);
+
+  const actions = [
+    "Patientenverwaltung",
+    "Terminsverwaltung",
+    "Dokument Scannen"
+  ];
+
   return (
-    <div className="dashboard-card">
+    <div className="dashboard-card quick-actions-card">
       <h2>Quick Actions</h2>
-      {/* ...content... */}
+      <div className="quick-actions-buttons">
+        {actions.map((label, idx) => (
+          <button
+            key={label}
+            className={`quick-action-btn${active === idx ? " active" : ""}`}
+            onClick={() => setActive(idx)}
+            type="button"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

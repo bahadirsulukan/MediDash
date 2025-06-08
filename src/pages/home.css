@@ -55,3 +55,107 @@ body {
   font-weight: bold;
   margin-bottom: 18px;
 }
+
+/* The style of appointment cards */
+.today-appointments-card {
+  padding: 32px 24px 24px 24px;
+  border-radius: 24px;
+  border: 1.5px solid #bdbdbd;
+  background: #fff;
+  max-width: 100%;
+}
+
+.today-appointments-card h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+  text-align: left;
+  color: #222;
+  margin-top: 0;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.appointment-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 1.45rem;
+  padding: 18px 0 18px 0;
+  border-bottom: 1px solid #ededed;
+  gap: 0; /* Remove gap if present */
+}
+
+.appointment-row:last-child {
+  border-bottom: none;
+}
+
+.name {
+  font-weight: 500;
+  color: #222;
+  flex: 1; /* This pushes the status and arrow to the right */
+}
+
+.status {
+  color: #222;
+  min-width: 140px; /* Adjust as needed for spacing */
+  text-align: right;
+  margin-right: 18px; /* Space between status and arrow */
+  border: none;
+}
+
+.status.in-treatment {
+  color: #1ccfcf;
+  font-weight: 500;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.quick-actions-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.3rem;
+}
+
+.quick-actions-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.quick-action-btn {
+  background: #f4f4f4; /* grey background */
+  color: #1ccfcf;
+  border: 2px solid #e0e0e0;
+  border-radius: 24px;
+  padding: 20px 0;
+  font-size: 1.45rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  box-shadow: none;
+  outline: none;
+  text-align: center;
+}
+
+.quick-action-btn.active {
+  background: #1ccfcf;
+  color: #fff;
+  border: 2px solid #1ccfcf;
+}
+
+.quick-action-btn:focus {
+  outline: none;
+}
