@@ -1,0 +1,353 @@
+body {
+  overflow-x: hidden;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 0.6fr;      /* Make second row even smaller */
+  gap: 28px 28px;      /* More space above and below */
+  padding: 0 8px;
+  height: calc(97vh - 90px);          /* Make the area less tall */
+  min-height: unset;                  /* Remove min-height */
+  box-sizing: border-box;
+}
+
+.dashboard-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1.5px solid #bdbdbd;
+  padding: 20px 20px 16px 20px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* Card placement for your layout */
+.dashboard-card:nth-child(1) { /* Termine heute */
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+  min-height: 160px; /* top row a bit taller */
+}
+.dashboard-card:nth-child(2) { /* Quick Actions */
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  min-height: 160px; /* top row a bit taller */
+}
+.dashboard-card:nth-child(3) { /* Offene Aufgaben */
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+.dashboard-card:nth-child(4) { /* Ausstehende Laborergebnisse */
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.dashboard-card:nth-child(5) { /* Aktuelle Aufgaben */
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+/* Headings */
+.dashboard-card h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+/* The style of appointment cards */
+.today-appointments-card {
+  padding: 32px 24px 24px 24px;
+  border-radius: 24px;
+  border: 1.5px solid #bdbdbd;
+  background: #fff;
+  max-width: 100%;
+}
+
+.today-appointments-card h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+  text-align: left;
+  color: #222;
+  margin-top: 0;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.appointment-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 1.45rem;
+  padding: 18px 0 18px 0;
+  border-bottom: 1px solid #ededed;
+  gap: 0; /* Remove gap if present */
+}
+
+.appointment-row:last-child {
+  border-bottom: none;
+}
+
+.name {
+  font-weight: 500;
+  color: #222;
+  flex: 1; /* This pushes the status and arrow to the right */
+}
+
+.status {
+  color: #222;
+  min-width: 140px; /* Adjust as needed for spacing */
+  text-align: right;
+  margin-right: 18px; /* Space between status and arrow */
+  border: none;
+}
+
+.status.in-treatment {
+  color: #1ccfcf;
+  font-weight: 500;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.quick-actions-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.3rem;
+}
+
+.quick-actions-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.quick-action-btn {
+  background: #f4f4f4; /* grey background */
+  color: #1ccfcf;
+  border: 2px solid #e0e0e0;
+  border-radius: 24px;
+  padding: 20px 0;
+  font-size: 1.45rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  box-shadow: none;
+  outline: none;
+  text-align: center;
+}
+
+.quick-action-btn.active {
+  background: #1ccfcf;
+  color: #fff;
+  border: 2px solid #1ccfcf;
+}
+
+.quick-action-btn:focus {
+  outline: none;
+}
+
+.offene-aufgaben-card {
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.tasks-list {
+  flex: 1 1 auto;
+  margin: 24px 0 0 0;
+  padding-left: 24px;
+  font-size: 1.25rem;
+  overflow-y: auto;
+}
+
+.tasks-list li {
+  margin-bottom: 18px;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.task-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid #bdbdbd;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  background: #f4f4f4;      /* gray like your interface */
+  color: #222;              /* black text */
+  outline: none;
+  transition: border 0.2s;
+}
+
+.task-input::placeholder {
+  color: #888;
+}
+
+.task-add-btn {
+  background: #1ccfcf;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-add-btn:hover {
+  background: #17b3b3;
+}
+
+.task-remove-btn {
+  background: #fff;
+  color: #1ccfcf;
+  border: 2px solid #1ccfcf;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.task-remove-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-remove-btn:hover:not(:disabled) {
+  background: #1ccfcf;
+  color: #fff;
+}
+
+.lab-results-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.lab-results-list {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lab-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  width: 100%;
+}
+
+.lab-result-name {
+  margin-left: 8px;
+}
+
+.lab-result-status {
+  background: #ededed;
+  color: #222;
+  font-weight: 600;
+  border-radius: 22px;
+  padding: 8px 28px;
+  font-size: 1.15rem;
+  min-width: 120px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+  margin-left: 16px;
+  display: inline-block;
+}
+
+.lab-result-status.done {
+  color: #1ccfcf;
+  background: #ededed;
+  font-weight: 500;
+}
+
+.current-tasks-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.current-tasks-list {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.current-task-row {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  padding: 16px 0;
+  width: 100%;
+  border-bottom: 1.5px solid #ededed;
+}
+
+.current-task-row:last-child {
+  border-bottom: none;
+}
+
+.current-task-time {
+  color: #1ccfcf;
+  font-weight: 600;
+  margin-right: 18px;
+  min-width: 70px;
+  font-size: 1.18em;
+}
+
+.current-task-name {
+  font-weight: 500;
+  margin-right: 18px;
+}
+
+.current-task-arrow {
+  margin-right: 18px;
+  color: #222;
+  font-size: 1.1em;
+}
+
+.current-task-action {
+  color: #222;
+  font-weight: 400;
+  font-size: 1.1em;
+}
