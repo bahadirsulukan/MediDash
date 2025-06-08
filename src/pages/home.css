@@ -159,3 +159,66 @@ body {
 .quick-action-btn:focus {
   outline: none;
 }
+
+.offene-aufgaben-card {
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  color: #222;
+  font-size: 1.2rem;
+}
+
+.tasks-list {
+  flex: 1 1 auto;
+  margin: 24px 0 0 0;
+  padding-left: 24px;
+  font-size: 1.25rem;
+  overflow-y: auto;
+}
+
+.tasks-list li {
+  margin-bottom: 18px;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.task-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid #bdbdbd;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  background: #f4f4f4;      /* gray like your interface */
+  color: #222;              /* black text */
+  outline: none;
+  transition: border 0.2s;
+}
+
+.task-input::placeholder {
+  color: #888;
+}
+
+.task-add-btn {
+  background: #1ccfcf;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-add-btn:hover {
+  background: #17b3b3;
+}

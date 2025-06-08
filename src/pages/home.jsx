@@ -77,10 +77,38 @@ function QuickActions() {
 }
 
 function OpenTasks() {
+  const [tasks, setTasks] = useState([
+    "Rezept vorbereiten",
+    "Versicherungsdaten überprüfen"
+  ]);
+  const [input, setInput] = useState("");
+
+  const handleAddTask = (e) => {
+    e.preventDefault();
+    if (input.trim()) {
+      setTasks([...tasks, input.trim()]);
+      setInput("");
+    }
+  };
+
   return (
-    <div className="dashboard-card">
+    <div className="dashboard-card offene-aufgaben-card">
       <h2>Offene Aufgaben</h2>
-      {/* ...content... */}
+      <ul className="tasks-list">
+        {tasks.map((task, idx) => (
+          <li key={idx}>{task}</li>
+        ))}
+      </ul>
+      <form className="task-form" onSubmit={handleAddTask}>
+        <input
+          type="text"
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          placeholder="Neue Aufgabe hinzufügen..."
+          className="task-input"
+        />
+        <button type="submit" className="task-add-btn">+</button>
+      </form>
     </div>
   );
 }
