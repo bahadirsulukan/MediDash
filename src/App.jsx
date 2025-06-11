@@ -3,8 +3,13 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
-import Home from './pages/home'; // Importing Dashboard page
-// Import other pages as needed
+import {
+  TodayAppointments,
+  QuickActions,
+  OpenTasks,
+  LabResults,
+  CurrentTasks
+} from './pages/home'; // Importiere alle Komponenten
 
 function App() {
   return (
@@ -15,7 +20,18 @@ function App() {
           <Header />
           <div style={{ padding: 24, marginTop: 0 }}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route
+                path="/"
+                element={
+                  <div className="dashboard-container">
+                    <TodayAppointments />
+                    <QuickActions />
+                    <OpenTasks />
+                    <LabResults />
+                    <CurrentTasks />
+                  </div>
+                }
+              />
               {/* Add other routes here */}
             </Routes>
           </div>
