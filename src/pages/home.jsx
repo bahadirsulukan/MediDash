@@ -1,8 +1,7 @@
-import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
-import './home.css'; // Assuming you have a CSS file for styling
+import './home.css';
 
-function TodayAppointments() {
+export function TodayAppointments() {
   return (
     <div className="dashboard-card today-appointments-card">
       <h2>Termine heute</h2>
@@ -47,8 +46,7 @@ function TodayAppointments() {
   );
 }
 
-
-function QuickActions() {
+export function QuickActions() {
   const [active, setActive] = useState(0);
 
   const actions = [
@@ -76,7 +74,7 @@ function QuickActions() {
   );
 }
 
-function OpenTasks() {
+export function OpenTasks() {
   const [tasks, setTasks] = useState([
     "Rezept vorbereiten",
     "Versicherungsdaten überprüfen"
@@ -126,8 +124,7 @@ function OpenTasks() {
   );
 }
 
-function LabResults() {
-  // Beispiel-Daten
+export function LabResults() {
   const results = [
     { name: "H. Schulz", status: "in Bearbeitung" },
     { name: "T. Müller", status: "in Bearbeitung" },
@@ -151,7 +148,7 @@ function LabResults() {
   );
 }
 
-function CurrentTasks() {
+export function CurrentTasks() {
   const tasks = [
     { time: "09:00", name: "John Doe", action: "Check-up" },
     { time: "09:15", name: "Maria Garcia", action: "Blutentnahme" },
@@ -172,18 +169,6 @@ function CurrentTasks() {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <div className="dashboard-container">
-      <TodayAppointments />
-      <QuickActions />
-      <OpenTasks />
-      <LabResults />
-      <CurrentTasks />
     </div>
   );
 }
