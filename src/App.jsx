@@ -1,6 +1,6 @@
 // src/App.jsx
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import {
@@ -14,7 +14,7 @@ import {
 function App() {
   return (
     <Router>
-      <div style={{ display: 'flex', width: '100vw' }}>
+      <div style={{ display: 'flex', width: '100vw',}}>
         <Sidebar />
         <div style={{ marginLeft: 270, flex: 1, minHeight: '100vh', background: '#f4f4f4' }}>
           <Header />
