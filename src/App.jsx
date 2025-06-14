@@ -1,5 +1,6 @@
 // src/App.jsx
 import React from 'react';
+import'./pages/home.css';
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -21,18 +22,45 @@ function App() {
           <div style={{ padding: 24, marginTop: 0 }}>
             <Routes>
               <Route
-                path="/"
-                element={
-                  <div className="dashboard-container">
-                    <TodayAppointments />
-                    <QuickActions />
-                    <OpenTasks />
-                    <LabResults />
-                    <CurrentTasks />
-                  </div>
-                }
+                  path="/"
+                  element={
+                    <div className="dashboard-container">
+                      <TodayAppointments />
+                      <QuickActions />
+                      <OpenTasks />
+                      <LabResults />
+                      <CurrentTasks />
+                    </div>
+                  }
               />
-              {/* Add other routes here */}
+              <Route
+                  path="/appointments"
+                  element={
+                    <div className="">
+                    </div>
+                  }
+              />
+              <Route
+                  path="/appointments"
+                  element={
+                    <div className="">
+                    </div>
+                  }
+              />
+              <Route
+                  path="/appointments"
+                  element={
+                    <div className="">
+                    </div>
+                  }
+              />
+              <Route
+                  path="/appointments"
+                  element={
+                    <div className="">
+                    </div>
+                  }
+              />
             </Routes>
           </div>
         </div>
