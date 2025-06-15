@@ -7,9 +7,10 @@
     height: 100%;
     border-width:1px;
     border-style:solid;
-    border-color:black;
+    border-color:#DDDDDD;
     margin-right: 10px;
-    background-color:white;
+    background-color:#EFEFEF;
     border-radius: 35px;
+    color: #2E2E2E;
 
 }

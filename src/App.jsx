@@ -16,7 +16,6 @@ import {Appointments} from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import { CssBaseline, Box, Toolbar, AppBar, IconButton, Typography } from '@mui/material';
 
-const drawerWidth = 240;
 
 function App() {
     const [open, setOpen] = useState(true);
@@ -54,9 +53,9 @@ function App() {
                     component="main"
                     sx={{
                         flexGrow: 1,
-                        backgroundColor: '#f4f4f4',
+                        backgroundColor: '#F9FAFB',
                         p: 3,
-                        marginLeft: open ? `${drawerWidth}px` : 0,
+
                         transition: 'margin 0.3s',
                         minHeight: '100vh',
                         minWidth:'100wh'
