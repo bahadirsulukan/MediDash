@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
@@ -9,7 +8,8 @@ import {
   OpenTasks,
   LabResults,
   CurrentTasks
-} from './pages/home'; // Importiere alle Komponenten
+} from './pages/home';
+import RechnungPage from './pages/Rechnungen';
 
 function App() {
   return (
@@ -32,7 +32,7 @@ function App() {
                   </div>
                 }
               />
-              {/* Add other routes here */}
+              <Route path="/invoices" element={<RechnungPage />} />
             </Routes>
           </div>
         </div>

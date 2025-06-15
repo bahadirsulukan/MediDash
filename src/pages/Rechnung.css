@@ -1,0 +1,107 @@
+.rechnung-page {
+  padding: 1.5rem;
+  max-width: 1000px;
+  margin: auto;
+  font-family: sans-serif;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"],
+input[type="date"],
+.search {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  min-width: 160px;
+  transform: .5s;
+  
+}
+.ser{
+  position: relative;
+}
+.ser::before
+{
+  
+}
+
+input[type="file"] {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  background: #1ccfcf;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #17b3b3;
+}
+
+.rechnungs-anzeige {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+.rechnung-pdf-box {
+ background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+
+  /* NEU hinzugefügt ↓ */
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.rechnung-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.rechnung-preview {
+ display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+}
+.text-center{
+  text-align: center;
+}
+.name{
+ border: 1px solid #ccc;
+  outline: none;
+  border-radius: 6px;
+  padding-left: 5px;
+ 
+  
+}
+.name:focus{
+  width: 300px;
+ border-color: #1ccfcf;
+}
+.name:focus::placeholder{
+  opacity: 0;
+}
