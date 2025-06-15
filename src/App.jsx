@@ -11,6 +11,7 @@ import {
   LabResults,
   CurrentTasks
 } from './pages/home'; // Importiere alle Komponenten
+import {Appointments} from './pages/appointments';
 
 function App() {
   return (
@@ -36,26 +37,27 @@ function App() {
               <Route
                   path="/appointments"
                   element={
-                    <div className="">
+                    <div style={{flex:1,width:'100%',height:'100vh',marginLeft:0}}>
+                        <Appointments/>
                     </div>
                   }
               />
               <Route
-                  path="/appointments"
+                  path="/patients"
                   element={
                     <div className="">
                     </div>
                   }
               />
               <Route
-                  path="/appointments"
+                  path="/invoices"
                   element={
                     <div className="">
                     </div>
                   }
               />
               <Route
-                  path="/appointments"
+                  path="/settings"
                   element={
                     <div className="">
                     </div>

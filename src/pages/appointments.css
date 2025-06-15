@@ -1,0 +1,15 @@
+
+
+
+.containerList
+{
+    display: flex;
+    height: 100%;
+    border-width:1px;
+    border-style:solid;
+    border-color:black;
+    margin-right: 10px;
+    background-color:white;
+    border-radius: 35px;
+
+}
