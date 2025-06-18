@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from 'react';
 import { useState } from 'react';
 import'./pages/home.css';
@@ -15,6 +14,7 @@ import {
 import {Appointments} from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import { CssBaseline, Box, Toolbar, AppBar, IconButton, Typography } from '@mui/material';
+import RechnungPage from './pages/Rechnungen';
 
 
 function App() {
@@ -84,7 +84,7 @@ function App() {
                             }
                         />
                         <Route path="/patients" element={<div className="">Patients</div>} />
-                        <Route path="/invoices" element={<div className="">Invoices</div>} />
+                        <Route path="/invoices" element={<RechnungPage />} />
                         <Route path="/settings" element={<div className="">Settings</div>} />
                     </Routes>
                 </Box>
