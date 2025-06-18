@@ -10,6 +10,7 @@ import {
   LabResults,
   CurrentTasks
 } from './pages/home'; // Importiere alle Komponenten
+import AddPatient from './pages/add_patient';
 
 function App() {
   return (
@@ -32,7 +33,7 @@ function App() {
                   </div>
                 }
               />
-              {/* Add other routes here */}
+              <Route path="/add" element={<AddPatient />} />
             </Routes>
           </div>
         </div>
