@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./rechnung.css";
+import { QuickActions, CurrentTasks } from "./home";
 
 export default function RechnungPage() {
   const [rechnungen, setRechnungen] = useState([]);
@@ -55,30 +56,34 @@ const handleLöschenEinzeln = (index) => {
   );
 
   return (
+   
     <div className="rechnung-page">
-      <h2 className="text-center">Rechnungen</h2>
-
+      <h2 className="text-center ">Rechnungen</h2>
+      
       <div className="form-row">
-        <input className="name" name="vorname" placeholder="Vorname" value={form.vorname} onChange={handleInputChange} />
-        <input className="name" name="nachname" placeholder="Nachname" value={form.nachname} onChange={handleInputChange} />
-        <input className="name" name="datum" type="date" value={form.datum} onChange={handleInputChange} />
-        <input type="file" accept=".pdf" onChange={handleFileChange} />
+        <input className="name padding" name="vorname" placeholder="Vorname" value={form.vorname} onChange={handleInputChange} />
+        <input className="name display-block padding " name="nachname" placeholder="Nachname" value={form.nachname} onChange={handleInputChange} />
+        <input className="name display-block padding" name="datum" type="date" value={form.datum} onChange={handleInputChange} />
+        <input  type="file" accept=".pdf" onChange={handleFileChange} />
       </div>
 
+
       {showSaveCancel && (
-        <div className="form-row">
-          <button onClick={handleSpeichern}>Speichern</button>
+        <div className="form-row text-center ">
+          <button className="ml" onClick={handleSpeichern}>Speichern</button>
           <button onClick={handleAbbrechen}>Abbrechen</button>
         </div>
       )}
-        <div className="ser">
+        <div className="text-center " >
           <input
-            className="search name"
+            className="search name "
             placeholder="Rechnungen durchsuchen..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
         />
         </div>
+          
+        
       
 
       <div className="rechnungs-anzeige">
@@ -99,6 +104,13 @@ const handleLöschenEinzeln = (index) => {
           </div>
         ))}
       </div>
+       
+      
+      
     </div>
+     
+    
+   
+    
   );
 }
