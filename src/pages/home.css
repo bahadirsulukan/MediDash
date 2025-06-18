@@ -16,9 +16,9 @@ body {
 }
 
 .dashboard-card {
-  background: #fff;
+  background: #EFEFEF;
   border-radius: 16px;
-  border: 1.5px solid #bdbdbd;
+  border: 1.5px solid #DDDDDD;
   padding: 20px 20px 16px 20px;
   min-height: 120px;
   display: flex;
@@ -109,8 +109,8 @@ body {
 .today-appointments-card {
   padding: 32px 24px 24px 24px;
   border-radius: 24px;
-  border: 1.5px solid #bdbdbd;
-  background: #fff;
+  border: 1.5px solid #DDDDDD;
+  background: #EFEFEF;
   max-width: 100%;
 }
 
@@ -119,7 +119,7 @@ body {
   font-weight: bold;
   margin-bottom: 18px;
   text-align: left;
-  color: #222;
+  color: #2E2E2E;
   margin-top: 0;
 }
 
@@ -145,12 +145,12 @@ body {
 
 .name {
   font-weight: 500;
-  color: #222;
+  color: #2E2E2E;
   flex: 1; /* This pushes the status and arrow to the right */
 }
 
 .status {
-  color: #222;
+  color: #2E2E2E;
   min-width: 140px; /* Adjust as needed for spacing */
   text-align: right;
   margin-right: 18px; /* Space between status and arrow */
@@ -158,20 +158,20 @@ body {
 }
 
 .status.in-treatment {
-  color: #1ccfcf;
+  color: #2E2E2E;
   font-weight: 500;
 }
 
 .arrow {
   font-size: 1.5rem;
-  color: #222;
+  color: #2E2E2E;
 }
 
 .quick-actions-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  color: #222;
+  color: #2E2E2E;
   font-size: 1.3rem;
 }
 
@@ -185,7 +185,7 @@ body {
 
 .quick-action-btn {
   background: #f4f4f4; /* grey background */
-  color: #1ccfcf;
+  color: #2E2E2E;
   border: 2px solid #e0e0e0;
   border-radius: 24px;
   padding: 20px 0;
@@ -201,7 +201,7 @@ body {
 
 .quick-action-btn.active {
   background: #1ccfcf;
-  color: #fff;
+  color: #2E2E2E;
   border: 2px solid #1ccfcf;
 }
 
@@ -213,7 +213,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 90%;
-  color: #222;
+  color: #2E2E2E;
   font-size: 1.2rem;
 }
 
