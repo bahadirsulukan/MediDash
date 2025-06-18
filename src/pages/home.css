@@ -68,7 +68,19 @@ body {
   overflow-wrap: break-word;
 }
 
+.tasks-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
 .tasks-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  transition: background 0.2s;
+  position: relative;
   overflow-wrap: break-word;
   word-break: break-word;
   min-width: 0;
@@ -227,6 +239,12 @@ body {
 
 .tasks-list li {
   margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  transition: background 0.2s;
+  position: relative;
 }
 
 .task-form {
@@ -399,6 +417,32 @@ body {
   color: #222;
   font-weight: 400;
   font-size: 1.1em;
+}
+
+.task-delete-btn {
+  background: none;
+  border: none;
+  color: #bdbdbd;
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: color 0.2s, opacity 0.2s;
+  margin-left: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  line-height: 1;
+  outline: none;
+}
+
+.tasks-list li:hover .task-delete-btn,
+.task-delete-btn:focus {
+  opacity: 1;
+  color: #ff5252;
+  background: #f7f7f7;
+}
+
+.task-delete-btn:active {
+  background: #ffeaea;
 }
 
 /* Responsive grid adjustments */
