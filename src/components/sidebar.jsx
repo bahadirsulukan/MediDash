@@ -1,56 +1,78 @@
-import { NavLink } from 'react-router-dom';
-import './Sidebar.css';
-import logo from './logo.jpg'; // Assuming you have a logo image
+import React from 'react';
+import {
+    Drawer,
+    List,
+    ListItem,
+    ListItemIcon,
+    ListItemText,
+    Toolbar,
+    Box,
+    Tooltip
+} from '@mui/material';
+import InboxIcon from '@mui/icons-material/Inbox';
+import PeopleIcon from '@mui/icons-material/People';
+import EventIcon from '@mui/icons-material/Event';
+import ReceiptIcon from '@mui/icons-material/Receipt';
+import SettingsIcon from '@mui/icons-material/Settings';
+import { Link, useLocation } from 'react-router-dom';
 
-export default function Sidebar() {
-  return (
-    <nav className="sidebar">
-      <div className="logo">
-        <img src={logo} alt="Logo" className="logo-img" />
-      </div>
-      <ul>
-        <li>
-          <NavLink
-            to="/"
-            className={({ isActive }) => 'nav-btn' + (isActive ? ' active' : '')}
-            end
-          >
-            <span role="img" aria-label="dashboard">🏠</span> Dashboard
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/patients"
-            className={({ isActive }) => 'nav-btn' + (isActive ? ' active' : '')}
-          >
-            <span role="img" aria-label="patients">👤</span> Patienten
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/appointments"
-            className={({ isActive }) => 'nav-btn' + (isActive ? ' active' : '')}
-          >
-            <span role="img" aria-label="appointments">📅</span> Termine
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/invoices"
-            className={({ isActive }) => 'nav-btn' + (isActive ? ' active' : '')}
-          >
-            <span role="img" aria-label="invoices">💸</span> Rechnungen
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="/settings"
-            className={({ isActive }) => 'nav-btn' + (isActive ? ' active' : '')}
-          >
-            <span role="img" aria-label="settings">⚙️</span> Einstellungen
-          </NavLink>
-        </li>
-      </ul>
-    </nav>
-  );
+const drawerWidth = 240;
+const collapsedWidth = 60;
+
+export default function Sidebar({ open }) {
+    const location = useLocation();
+
+    const navItems = [
+        { text: 'Dashboard', icon: <InboxIcon />, path: '/' },
+        { text: 'Appointments', icon: <EventIcon />, path: '/appointments' },
+        { text: 'Patients', icon: <PeopleIcon />, path: '/patients' },
+        { text: 'Invoices', icon: <ReceiptIcon />, path: '/invoices' },
+        { text: 'Settings', icon: <SettingsIcon />, path: '/settings' }
+    ];
+
+    return (
+        <Drawer
+            variant="permanent"
+            open={open}
+            sx={{
+                width: open ? drawerWidth : collapsedWidth,
+                flexShrink: 0,
+                whiteSpace: 'nowrap',
+                transition: 'width 0.3s',
+                '& .MuiDrawer-paper': {
+                    width: open ? drawerWidth : collapsedWidth,
+                    boxSizing: 'border-box',
+                    transition: 'width 0.3s',
+                    overflowX: 'hidden',
+                },
+            }}
+        >
+            <Toolbar />
+            <Box sx={{ overflow: 'auto' }}>
+                <List>
+                    {navItems.map((item) => (
+                        <Tooltip title={!open ? item.text : ''} placement="right" key={item.text}>
+                            <ListItem
+                                button
+                                component={Link}
+                                to={item.path}
+                                selected={location.pathname === item.path}
+
+                            >
+                                <ListItemIcon>{item.icon}</ListItemIcon>
+                                    {open && <ListItemText primary={item.text} primaryTypographyProps={{
+                                        fontFamily: 'Inter, Roboto, sans-serif',
+                                        fontSize: '1.4rem',
+                                        fontWeight: location.pathname === item.path ? 700 : 500,
+                                        letterSpacing: '0.3px',
+                                        color: '#008C9E',
+                                    }}
+                                     />}
+                            </ListItem>
+                        </Tooltip>
+                    ))}
+                </List>
+            </Box>
+        </Drawer>
+    );
 }

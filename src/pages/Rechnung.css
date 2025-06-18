@@ -1,0 +1,139 @@
+.rechnung-page {
+  padding: 1.5rem;
+ background-color: #ccc;
+  font-family: sans-serif;
+}
+*{box-sizing: border-box;}
+.form-row {
+  
+   
+   justify-items: center;
+    
+    display: block;
+   
+    background-color: white;
+   
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: 0 2px 25px rgb(0 0 0 / 20%);
+    padding: 20px;
+  
+    width: fit-content;
+  
+  
+    margin: 30px auto;
+}
+
+.ml{
+  margin-right: 10px;
+}
+
+input[type="text"],
+input[type="date"],
+.search {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 500px;
+
+  transform: .5s;
+  
+}
+.d-flex{
+  display: flex;
+}
+
+
+input[type="file"] {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 500px;
+}
+
+button {
+  background: #1ccfcf;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #17b3b3;
+}
+
+.rechnungs-anzeige {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+.rechnung-pdf-box {
+ background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+   box-shadow: 0 2px 25px rgb(0 0 0 / 20%);
+
+  /* NEU hinzugefügt ↓ */
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.rechnung-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.rechnung-preview {
+ display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+}
+.text-center{
+  text-align: center;
+}
+.name{
+ border: 1px solid #ccc;
+  outline: none;
+  border-radius: 6px;
+  padding-left: 5px;
+ 
+  
+}
+.name:focus{
+  width: 300px;
+ border-color: #1ccfcf;
+}
+.name:focus::placeholder{
+  opacity: 0;
+}
+.display-block{
+  display: block;
+}
+.padding{
+  margin-bottom: 10px;
+    padding: 5px 10px;
+    width: 500px;
+}
+.p-20{
+  padding: 20px;
+}
+@media (max-width:778px) {
+  .rechnung-page{
+    display: block;
+  }
+  
+}
