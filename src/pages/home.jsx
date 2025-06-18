@@ -89,11 +89,8 @@ export function OpenTasks() {
     }
   };
 
-  const handleRemoveLastTask = (e) => {
-    e.preventDefault();
-    if (tasks.length > 0) {
-      setTasks(tasks.slice(0, -1));
-    }
+  const handleDeleteTask = (idxToDelete) => {
+    setTasks(tasks.filter((_, idx) => idx !== idxToDelete));
   };
 
   return (
@@ -101,7 +98,18 @@ export function OpenTasks() {
       <h2>Offene Aufgaben</h2>
       <ul className="tasks-list">
         {tasks.map((task, idx) => (
-          <li key={idx}>{task}</li>
+          <li key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span>{task}</span>
+            <button
+              type="button"
+              className="task-delete-btn"
+              onClick={() => handleDeleteTask(idx)}
+              aria-label="Aufgabe löschen"
+              title="Aufgabe löschen"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </li>
         ))}
       </ul>
       <form className="task-form" onSubmit={handleAddTask}>
@@ -113,12 +121,6 @@ export function OpenTasks() {
           className="task-input"
         />
         <button type="submit" className="task-add-btn">+</button>
-        <button
-          type="button"
-          className="task-remove-btn"
-          onClick={handleRemoveLastTask}
-          disabled={tasks.length === 0}
-        >−</button>
       </form>
     </div>
   );
@@ -152,8 +154,7 @@ export function CurrentTasks() {
   const tasks = [
     { time: "09:00", name: "John Doe", action: "Check-up" },
     { time: "09:15", name: "Maria Garcia", action: "Blutentnahme" },
-    { time: "10:00", name: "John Doe", action: "Check-up" },
-    { time: "10:45", name: "John Doe", action: "Check-up" }
+    { time: "10:00", name: "John Doe", action: "Check-up" }
   ];
 
   return (
