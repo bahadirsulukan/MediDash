@@ -11,6 +11,9 @@ import {
   LabResults,
   CurrentTasks
 } from './pages/home'; // Importiere alle Komponenten
+import Settings from './pages/settings';
+import DocumentScan from './pages/document';
+
 import AddPatient from './pages/add_patient';
 
 import {Appointments} from './pages/appointments';
@@ -87,13 +90,15 @@ function App() {
                         />
                         <Route path="/patients" element={<div className="">Patients</div>} />
                         <Route path="/invoices" element={<RechnungPage />} />
-                        <Route path="/settings" element={<div className="">Settings</div>} />
+                        <Route path="/settings" element={<Settings />} />
                         <Route path="/add" element={<AddPatient />} />
+                        <Route path="/document" element={<DocumentScan />} />
                     </Routes>
                 </Box>
             </Box>
         </Router>
     );
+
 }
 
 export default App;

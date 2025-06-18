@@ -173,3 +173,15 @@ export function CurrentTasks() {
     </div>
   );
 }
+
+export default function Home() {
+  return (
+    <div className="dashboard-grid">
+      <TodayAppointments />
+      <div className="dashboard-row">
+        <OpenTasks />
+        <LabResults />
+      </div>
+    </div>
+  );
+}

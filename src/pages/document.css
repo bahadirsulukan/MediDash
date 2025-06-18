@@ -1,0 +1,79 @@
+.document-scan-page {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #f7f7f7;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.document-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 32px;
+  color: #222;
+  text-align: center;
+}
+
+.document-scan-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.document-preview {
+  width: 320px;
+  height: 420px;
+  background: #fff;
+  border: 2px dashed #1ccfcf;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.document-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.document-placeholder {
+  color: #aaa;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.document-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.scan-btn,
+.upload-btn {
+  background: #1ccfcf;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.scan-btn:hover,
+.upload-btn:hover {
+  background: #17b3b3;
+}
+
+.document-status {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: #1ccfcf;
+  text-align: center;
+}

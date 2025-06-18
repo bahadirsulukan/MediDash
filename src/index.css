@@ -54,6 +54,30 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dashboard-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  padding: 32px 28px;
+}
+
+.dashboard-row {
+  display: flex;
+  gap: 32px;
+}
+
+.offene-aufgaben-card,
+.lab-results-card {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
