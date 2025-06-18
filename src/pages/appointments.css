@@ -14,3 +14,15 @@
     color: #2E2E2E;
 
 }
+.containerListTransparent
+{
+    display: flex;
+    height: 100%;
+
+
+    margin-right: 10px;
+
+    border-radius: 35px;
+    color: #2E2E2E;
+
+}

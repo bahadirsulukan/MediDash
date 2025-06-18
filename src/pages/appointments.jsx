@@ -1,6 +1,8 @@
 import React from 'react';
 import './appointments.css'
 import {AppointmentList} from "../components/appointmentList.jsx";
+import {AppointmentListOfCheckedIn} from "../components/appointmentListOfCheckedIn.jsx";
+import {AppointmentListOfNotAttended} from "../components/AppointmentListOfNotAttended.jsx";
 
 export function Appointments()
 {
@@ -11,10 +13,16 @@ export function Appointments()
             </div>
             <div className={"containerList"} style={{display:'flex',flex:2.5}}>
 
+                <AppointmentListOfCheckedIn/>
 
             </div>
-            <div className={"containerList"} style={{display:'flex',flex:2}}>
+            <div className={"containerListTransparent"} style={{display: 'flex', flex: 2, flexDirection: "column"}}>
+                <div className={"containerList"} style={{flex:2,marginBottom:10}}>
 
+                </div>
+                <div className={"containerList"} style={{flex:2,overflow:"auto"}}>
+                    <AppointmentListOfNotAttended/>
+                </div>
 
             </div>
 
