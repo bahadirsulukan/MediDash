@@ -10,6 +10,8 @@ import {
   LabResults,
   CurrentTasks
 } from './pages/home'; // Importiere alle Komponenten
+import Settings from './pages/settings';
+import DocumentScan from './pages/document';
 
 function App() {
   return (
@@ -32,7 +34,9 @@ function App() {
                   </div>
                 }
               />
-              {/* Add other routes here */}
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/document" element={<DocumentScan />} />
+              {/* Weitere Routen falls nötig */}
             </Routes>
           </div>
         </div>
