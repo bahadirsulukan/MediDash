@@ -26,3 +26,12 @@
     color: #2E2E2E;
 
 }
+.containerOfDatePicker{
+    border-width:1px;
+    border-style:solid;
+    border-color:#DDDDDD;
+    margin-right: 10px;
+    background-color:#EFEFEF;
+    border-radius: 35px;
+    color: #2E2E2E;
+}

@@ -4,6 +4,10 @@ import {AppointmentList} from "../components/appointmentList.jsx";
 import {AppointmentListOfCheckedIn} from "../components/appointmentListOfCheckedIn.jsx";
 import {AppointmentListOfNotAttended} from "../components/AppointmentListOfNotAttended.jsx";
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+
 export function Appointments()
 {
     return(
@@ -17,10 +21,19 @@ export function Appointments()
 
             </div>
             <div className={"containerListTransparent"} style={{display: 'flex', flex: 2, flexDirection: "column"}}>
-                <div className={"containerList"} style={{flex:2,marginBottom:10}}>
-
+                <div  style={{marginBottom: 10,display:"flex",flexDirection:"column"}}>
+                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                            label="Helper text example"
+                            slotProps={{
+                                textField: {
+                                    helperText: 'MM/DD/YYYY',
+                                },
+                            }}
+                        />
+                    </LocalizationProvider>
                 </div>
-                <div className={"containerList"} style={{flex:2,overflow:"auto"}}>
+                <div className={"containerOfDatePicker"} style={{flex:2,overflow:"auto"}}>
                     <AppointmentListOfNotAttended/>
                 </div>
 
