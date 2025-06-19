@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import './appointments.css'
 import {AppointmentList} from "../components/appointmentList.jsx";
 import {AppointmentListOfCheckedIn} from "../components/appointmentListOfCheckedIn.jsx";
@@ -10,30 +10,46 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 export function Appointments()
 {
+    const [date,setDate] = useState(new Date());
+
     return(
         <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'100%'}}>
-            <div className={"containerList"} style={{display:'flex',flex:4,}}>
-            <AppointmentList/>
+            <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
+                <div className={"headerList"}>
+                    <h2 style={{marginBottom:1}}>Termine Heute</h2>
+                    <p style={{fontSize:12}}>{date.toDateString()}</p>
+                </div>
+                <AppointmentList/>
             </div>
-            <div className={"containerList"} style={{display:'flex',flex:2.5}}>
-
+            <div className={"containerList"} style={{display: 'flex', flex: 2.5, flexDirection: "column"}}>
+                <div className={"headerList"} style={{fontSize:17}}>
+                    <h2>Eingecheckte Personen</h2>
+                </div>
                 <AppointmentListOfCheckedIn/>
 
             </div>
             <div className={"containerListTransparent"} style={{display: 'flex', flex: 2, flexDirection: "column"}}>
-                <div  style={{marginBottom: 10,display:"flex",flexDirection:"column"}}>
+                <div style={{marginBottom: 10, display: "flex", flexDirection: "column", padding: 5,}}>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DatePicker
-                            label="Helper text example"
-                            slotProps={{
-                                textField: {
-                                    helperText: 'MM/DD/YYYY',
-                                },
+                    <DatePicker
+
+                            label="Datum auswählen"
+                            onChange={(newValue) => {
+                                setDate(newValue);
+                                console.log("Selected day:", newValue?.format("YYYY-MM-DD")); // 👈 Access the selected day
                             }}
+                            slotProps={{
+
+                            }}
+
+
                         />
                     </LocalizationProvider>
                 </div>
-                <div className={"containerOfDatePicker"} style={{flex:2,overflow:"auto"}}>
+                <div className={"containerOfDatePicker"} style={{flex: 2, overflow: "auto"}}>
+                    <div className={"headerList"} style={{fontSize:17}}>
+                        <h2>Nicht Erschienen</h2>
+                    </div>
                     <AppointmentListOfNotAttended/>
                 </div>
 
