@@ -1,6 +1,6 @@
 import React from 'react';
 import Checkbox from '@mui/material/Checkbox';
-
+import "./AppointmentListOfNotAttended.css";
 
 export function AppointmentListOfCheckedIn() {
     const [data,_setData] = React.useState([{name:"Osama Al Masalmeh",uhrzeit:"12.30 Uhr",behandlungsart:"OP"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"}]);
@@ -45,8 +45,8 @@ function Appointment({prop})
                     Termin heute um <strong>{prop.uhrzeit}</strong>
                 </div>
 
-                <div style={{
-                    fontSize: 26,
+                <div className={"shrink-text"} style={{
+                    fontSize:26,
                     fontWeight: "600",
                     marginBottom: 4
                 }}>

@@ -1,6 +1,6 @@
 import React from 'react';
 import Checkbox from '@mui/material/Checkbox';
-
+import "./AppointmentListOfNotAttended.css";
 
 export function AppointmentListOfNotAttended() {
     const [data,_setData] = React.useState([{name:"Osama Al Masalmeh",uhrzeit:"12.30 Uhr",behandlungsart:"OP"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"}]);
@@ -40,15 +40,15 @@ function Appointment({prop})
                 <div style={{
                     fontSize: 14,
                     color: "#555",
-                    marginBottom: 4
+                    marginBottom: 4,
                 }}>
                     Termin heute um <strong>{prop.uhrzeit}</strong>
                 </div>
 
-                <div style={{
-                    fontSize: 26,
+                <div className={"shrink-text"} style={{
                     fontWeight: "600",
-                    marginBottom: 4
+                    marginBottom: 4,
+
                 }}>
                     {prop.name}
                 </div>
@@ -56,7 +56,7 @@ function Appointment({prop})
                 <div style={{
                     fontSize: 16,
                     fontStyle: "italic",
-                    color: "#777"
+                    color: "#777",
                 }}>
                     {prop.behandlungsart}
                 </div>
