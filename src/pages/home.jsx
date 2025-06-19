@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // <--- HINZUGEFÜGT
 import './home.css';
 
 export function TodayAppointments() {
@@ -48,12 +49,21 @@ export function TodayAppointments() {
 
 export function QuickActions() {
   const [active, setActive] = useState(0);
+  const navigate = useNavigate(); // <--- HINZUGEFÜGT
 
   const actions = [
     "Patientenverwaltung",
     "Terminsverwaltung",
     "Dokument Scannen"
   ];
+
+  const handleActionClick = (idx) => {
+    setActive(idx);
+    if (actions[idx] === "Dokument Scannen") {
+      navigate("/document"); // <--- Navigiert zur Dokument-Seite
+    }
+    // Hier kannst du ggf. weitere Navigationen für andere Actions ergänzen
+  };
 
   return (
     <div className="dashboard-card quick-actions-card">
@@ -63,7 +73,7 @@ export function QuickActions() {
           <button
             key={label}
             className={`quick-action-btn${active === idx ? " active" : ""}`}
-            onClick={() => setActive(idx)}
+            onClick={() => handleActionClick(idx)}
             type="button"
           >
             {label}
