@@ -10,20 +10,21 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 export function Appointments()
 {
-    const [date,setDate] = useState(new Date());
+    const [date,setDate] = useState(null);
 
     return(
         <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'100%'}}>
             <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
                 <div className={"headerList"}>
-                    <h2 style={{marginBottom:1}}>Termine Heute</h2>
-                    <p style={{fontSize:12}}>{date.toDateString()}</p>
+                    <h2 style={{marginBottom:0}}>Termine Heute</h2>
+                    <p style={{fontSize:12}}>{date?.format("dddd, D MMMM YYYY")}</p>
                 </div>
                 <AppointmentList/>
             </div>
             <div className={"containerList"} style={{display: 'flex', flex: 2.5, flexDirection: "column"}}>
-                <div className={"headerList"} style={{fontSize:17}}>
-                    <h2>Eingecheckte Personen</h2>
+                <div className={"headerList"} style={{fontSize: 17}}>
+                    <h2 style={{marginBottom:0}}>Eingecheckte Personen</h2>
+                    <p style={{fontSize: 12}}>{date?.format("dddd, D MMMM YYYY")}</p>
                 </div>
                 <AppointmentListOfCheckedIn/>
 
@@ -47,8 +48,9 @@ export function Appointments()
                     </LocalizationProvider>
                 </div>
                 <div className={"containerOfDatePicker"} style={{flex: 2, overflow: "auto"}}>
-                    <div className={"headerList"} style={{fontSize:17}}>
-                        <h2>Nicht Erschienen</h2>
+                    <div className={"headerList"} style={{fontSize: 17}}>
+                        <h2 style={{marginBottom:0}}>Nicht Erschienen</h2>
+                        <p style={{fontSize: 12}}>{date?.format("dddd, D MMMM YYYY")}</p>
                     </div>
                     <AppointmentListOfNotAttended/>
                 </div>
