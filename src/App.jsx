@@ -15,7 +15,6 @@ import Settings from './pages/settings';
 import DocumentScan from './pages/document';
 
 import AddPatient from './pages/add_patient';
-
 import {Appointments} from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import { CssBaseline, Box, Toolbar, AppBar, IconButton, Typography } from '@mui/material';
@@ -24,7 +23,6 @@ import RechnungPage from './pages/Rechnungen';
 
 function App() {
     const [open, setOpen] = useState(true);
-
     return (
         <Router>
             <Box sx={{ display: 'flex', width: '100vw' }}>

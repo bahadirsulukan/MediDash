@@ -1,9 +1,10 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Checkbox from '@mui/material/Checkbox';
-
+import "./AppointmentListOfNotAttended.css";
+import {appointmentsData} from "../data/appointmentsData.js";
 
 export function AppointmentListOfNotAttended() {
-    const [data,_setData] = React.useState([{name:"Osama Al Masalmeh",uhrzeit:"12.30 Uhr",behandlungsart:"OP"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"},{name:"Samer Garas",uhrzeit:"12:50 Uhr",behandlungsart:"Untersuchung"}]);
+    const [data,_setData] =  useState(appointmentsData);
     return (
         <div style={{width:'100%',height:"100%", // or whatever fits your layout
             overflowY: 'auto',display:"flex", flexDirection:"column"}}>
@@ -40,25 +41,25 @@ function Appointment({prop})
                 <div style={{
                     fontSize: 14,
                     color: "#555",
-                    marginBottom: 4
+                    marginBottom: 4,
                 }}>
-                    Termin heute um <strong>{prop.uhrzeit}</strong>
+                    Termin heute um <strong>{prop.date.toString()}</strong>
                 </div>
 
-                <div style={{
-                    fontSize: 26,
+                <div className={"shrink-text"} style={{
                     fontWeight: "600",
-                    marginBottom: 4
+                    marginBottom: 4,
+
                 }}>
-                    {prop.name}
+                    {prop.patient.name}
                 </div>
 
                 <div style={{
                     fontSize: 16,
                     fontStyle: "italic",
-                    color: "#777"
+                    color: "#777",
                 }}>
-                    {prop.behandlungsart}
+                    {prop.description}
                 </div>
             </div>
 
