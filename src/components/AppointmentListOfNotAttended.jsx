@@ -7,13 +7,7 @@ export function AppointmentListOfNotAttended() {
     return (
         <div style={{width:'100%',height:"100%", // or whatever fits your layout
             overflowY: 'auto',display:"flex", flexDirection:"column"}}>
-            <h2 style={{alignSelf:"flex-start",fontSize: '24px',
-                fontWeight: '700',
-                marginBottom: '16px',
-                color: '#333',
-                paddingLeft:"8%",
-                paddingBottom: '8px',
-                letterSpacing: '0.5px'}}>Nicht Erschienen</h2>
+
             {data.map((item)=>{
                 return(<Appointment prop={item}/>)
             })}
