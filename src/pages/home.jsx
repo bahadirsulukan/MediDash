@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <--- HINZUGEFÜGT
+import { useNavigate } from "react-router-dom";
 import './home.css';
 
 export function TodayAppointments() {
@@ -49,7 +49,7 @@ export function TodayAppointments() {
 
 export function QuickActions() {
   const [active, setActive] = useState(0);
-  const navigate = useNavigate(); // <--- HINZUGEFÜGT
+  const navigate = useNavigate();
 
   const actions = [
     "Patientenverwaltung",
@@ -60,7 +60,7 @@ export function QuickActions() {
   const handleActionClick = (idx) => {
     setActive(idx);
     if (actions[idx] === "Dokument Scannen") {
-      navigate("/document"); // <--- Navigiert zur Dokument-Seite
+      navigate("/document-upload");
     }
     // Hier kannst du ggf. weitere Navigationen für andere Actions ergänzen
   };

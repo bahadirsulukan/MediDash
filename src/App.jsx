@@ -12,13 +12,17 @@ import {
   CurrentTasks
 } from './pages/home'; // Importiere alle Komponenten
 import Settings from './pages/settings';
-import DocumentScan from './pages/document';
+import DocumentScan from './pages/document_list';
 
 import AddPatient from './pages/add_patient';
 import {Appointments} from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import { CssBaseline, Box, Toolbar, AppBar, IconButton, Typography } from '@mui/material';
 import RechnungPage from './pages/Rechnungen';
+import DocumentList from './pages/document_list';
+import DocumentUpload from './pages/document_upload';
+import DescriptionIcon from '@mui/icons-material/Description';
+import { Link } from "react-router-dom";
 
 
 function App() {
@@ -91,6 +95,8 @@ function App() {
                         <Route path="/settings" element={<Settings />} />
                         <Route path="/add" element={<AddPatient />} />
                         <Route path="/document" element={<DocumentScan />} />
+                        <Route path="/document-upload" element={<DocumentUpload />} />
+                        <Route path="/documents" element={<DocumentList />} />
                     </Routes>
                 </Box>
             </Box>
