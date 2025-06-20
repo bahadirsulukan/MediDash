@@ -1,9 +1,11 @@
 import React, { useRef, useState } from "react";
 import "./document_upload.css";
 import {
-  Box, Button, Typography, Stack, Alert, FormControl, InputLabel, Select, MenuItem, Autocomplete, TextField
+  Box, Button, Typography, Stack, Alert, FormControl, InputLabel, Select, MenuItem, Autocomplete, TextField,
+  Dialog, DialogTitle, DialogContent, List, ListItem, ListItemButton, ListItemText, IconButton
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import CloseIcon from "@mui/icons-material/Close";
 import { useDocuments } from "../context/DocumentsContext";
 
 const DOKUMENT_TYPEN = [
@@ -23,6 +25,9 @@ export default function DocumentUpload() {
   const [docType, setDocType] = useState("");
   const [patient, setPatient] = useState(null);
   const [status, setStatus] = useState("");
+  const [showPatientSearch, setShowPatientSearch] = useState(false);
+  const [patientDialogOpen, setPatientDialogOpen] = useState(false);
+  const [patientSearch, setPatientSearch] = useState("");
   const { addDocument } = useDocuments();
 
   const handleFiles = (selectedFiles) => setFiles(selectedFiles);
@@ -115,17 +120,20 @@ export default function DocumentUpload() {
               {DOKUMENT_TYPEN.map(t => <MenuItem key={t} value={t}>{t}</MenuItem>)}
             </Select>
           </FormControl>
-          <Autocomplete
-            options={PATIENTEN}
-            getOptionLabel={option => option.name}
-            value={patient}
-            onChange={(_, newValue) => setPatient(newValue)}
-            renderInput={(params) => (
-              <TextField {...params} label="Patient suchen & auswählen" variant="outlined" />
-            )}
-            sx={{ mb: 3 }}
-            isOptionEqualToValue={(option, value) => option.id === value?.id}
-          />
+          <FormControl fullWidth sx={{ mb: 3 }}>
+            <InputLabel id="patient-label">Patient</InputLabel>
+            <Select
+              labelId="patient-label"
+              value={patient ? patient.id : ""}
+              label="Patient"
+              onClick={() => setPatientDialogOpen(true)}
+              renderValue={() => patient ? patient.name : "Patient auswählen"}
+              readOnly
+              sx={{ background: "#fff" }}
+            >
+              {/* Das eigentliche Select-Menü bleibt leer, Auswahl erfolgt im Dialog */}
+            </Select>
+          </FormControl>
           <Stack direction="row" spacing={2} justifyContent="center">
             <Button
               variant="outlined"
@@ -145,6 +153,48 @@ export default function DocumentUpload() {
           </Stack>
         </>
       )}
+
+      {/* Patientenauswahl-Dialog */}
+      <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)} fullWidth maxWidth="xs">
+        <DialogTitle>
+          Patient auswählen
+          <IconButton
+            aria-label="close"
+            onClick={() => setPatientDialogOpen(false)}
+            sx={{ position: 'absolute', right: 8, top: 8 }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          <TextField
+            fullWidth
+            placeholder="Patient suchen"
+            value={patientSearch}
+            onChange={e => setPatientSearch(e.target.value)}
+            sx={{ mb: 2 }}
+            size="small"
+          />
+          <List>
+            {PATIENTEN.filter(p =>
+              p.name.toLowerCase().includes(patientSearch.toLowerCase())
+            ).map(p => (
+              <ListItem key={p.id} disablePadding>
+                <ListItemButton
+                  selected={patient && patient.id === p.id}
+                  onClick={() => {
+                    setPatient(p);
+                    setPatientDialogOpen(false);
+                    setPatientSearch("");
+                  }}
+                >
+                  <ListItemText primary={p.name} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </DialogContent>
+      </Dialog>
 
       {status && (
         <Alert severity={status.includes("erfolgreich") ? "success" : "info"} sx={{ mt: 3 }}>

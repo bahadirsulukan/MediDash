@@ -2,8 +2,8 @@ import React from 'react';
 import { useState } from 'react';
 import'./pages/home.css';
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
-import Sidebar from './components/Sidebar';
-import Header from './components/Header';
+import Sidebar from './components/sidebar';
+import Header from './components/header';
 import {
   TodayAppointments,
   QuickActions,
@@ -23,12 +23,30 @@ import DocumentList from './pages/document_list';
 import DocumentUpload from './pages/document_upload';
 import DescriptionIcon from '@mui/icons-material/Description';
 import { Link } from "react-router-dom";
-
+import { useDarkMode } from "./context/DarkModeContext";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 function App() {
-    const [open, setOpen] = useState(true);
+    const { darkMode, setDarkMode } = useDarkMode();
+    const [open, setOpen] = useState(false); // <--- FEHLTE!
+
+    const theme = createTheme({
+      palette: {
+        mode: darkMode ? "dark" : "light",
+        primary: { main: "#1ccfcf" },
+        background: {
+          default: darkMode ? "#181c20" : "#f7f7f7",
+          paper: darkMode ? "#23272c" : "#fff"
+        },
+        text: {
+          primary: darkMode ? "#f5f5f5" : "#222"
+        }
+      }
+    });
+
     return (
         <Router>
+            <ThemeProvider theme={theme}>
             <Box sx={{ display: 'flex', width: '100vw' }}>
                 <CssBaseline />
 
@@ -92,7 +110,10 @@ function App() {
                         />
                         <Route path="/patients" element={<div className="">Patients</div>} />
                         <Route path="/invoices" element={<RechnungPage />} />
-                        <Route path="/settings" element={<Settings />} />
+                        <Route
+                            path="/settings"
+                            element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />}
+                        />
                         <Route path="/add" element={<AddPatient />} />
                         <Route path="/document" element={<DocumentScan />} />
                         <Route path="/document-upload" element={<DocumentUpload />} />
@@ -100,6 +121,7 @@ function App() {
                     </Routes>
                 </Box>
             </Box>
+            </ThemeProvider>
         </Router>
     );
 

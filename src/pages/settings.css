@@ -1,18 +1,19 @@
 .settings-page {
   max-width: 500px;
-  margin: 40px auto;
-  padding: 24px;
+  margin: 60px auto 0 auto;
+  padding: 32px 24px 40px 24px;
   background: #f7f7f7;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
 }
 
 .settings-title {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: bold;
-  margin-bottom: 24px;
-  color: #222;
+  margin-bottom: 32px;
+  color: #1ccfcf;
   text-align: center;
+  letter-spacing: 1px;
 }
 
 .settings-list {
@@ -23,18 +24,25 @@
 
 .settings-box {
   background: #fff;
-  border-radius: 12px;
-  padding: 24px 32px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border-radius: 14px;
+  padding: 22px 28px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 22px;
+  font-size: 1.13rem;
 }
 
-.settings-box h2 {
-  font-size: 1.2rem;
-  font-weight: 500;
-  margin: 0;
+.settings-box:last-child {
+  margin-bottom: 0;
+}
+
+.settings-box.logout {
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  margin-top: 36px;
 }
 
 .settings-btn {
@@ -42,431 +50,45 @@
   color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   font-weight: bold;
+  font-size: 1.08rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-.settings-btn:hover {
+.settings-btn:hover,
+.settings-logout-btn:hover {
   background: #17b3b3;
 }
 
-/* Switch */
-.settings-switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-}
-
-.settings-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.settings-slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: #ccc;
-  border-radius: 24px;
-  transition: background 0.2s;
-}
-
-.settings-switch input:checked + .settings-slider {
-  background-color: #1ccfcf;
-}
-
-.settings-slider:before {
-  position: absolute;
-  content: "";
-  height: 20px;
-  width: 20px;
-  left: 2px;
-  bottom: 2px;
-  background-color: #fff;
-  border-radius: 50%;
-  transition: transform 0.2s;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-}
-
-.settings-switch input:checked + .settings-slider:before {
-  transform: translateX(20px);
-}
-
-/* Logout Box */
-.settings-box.logout {
-  justify-content: center;
-}
-
 .settings-logout-btn {
-  background: #1ccfcf;
+  background: #ff4d4f;
   color: #fff;
   border: none;
   border-radius: 24px;
   padding: 12px 40px;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: 1.12em;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(28,207,207,0.08);
+  box-shadow: 0 2px 8px rgba(255,77,79,0.08);
   transition: background 0.2s;
-}
-
-.settings-logout-btn:hover {
-  background: #17b3b3;
-}
-
-/* Flex Layout */
-.settings-flex-layout {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 48px;
-  max-width: 1200px;
-  margin: 40px auto;
-  padding: 0 12px;
-}
-
-.settings-main {
-  flex: 1 1 840px;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.settings-container {
-  width: 680px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  padding: 60px 60px 48px 60px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.settings-header {
-  font-size: 1.5em;
-}
-.settings-row {
-  background: #f7f7f7;
-  border-radius: 10px;
-  padding: 28px 32px;
-  margin-bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 1.45rem;
-}
-
-.settings-row.logout {
-  justify-content: center;
-  background: transparent;
-  box-shadow: none;
-  padding-bottom: 0;
-}
-
-/* Side-Boxen */
-.settings-side {
-  flex: 1 1 320px;
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-  min-width: 480px;
-}
-
-.side-box {
-  background: #fff;
-  border-radius: 12px;
-  padding: 40px 40px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  margin-bottom: 0;
-  font-size: 1.60rem;
-  min-width: 430px;
-  max-width: 600px;
-}
-
-.side-box h2 {
-  font-size: 1.5em;
-  font-weight: bold;
-  color: #253046;
-  margin-bottom: 20px;
-  text-align: left;
-}
-
-.quick-actions-btns {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 24px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.quick-actions-btns button {
-  background: #f4f4f4;
-  color: #1ccfcf;
-  border: 2px solid #e0e0e0;
-  border-radius: 24px;
-  padding: 20px 0;
-  font-size: 1.45rem;
-  font-weight: 500;
-  cursor: pointer;
-  width: 100%;
-  transition: background 0.2s, color 0.2s, border 0.2s;
-  box-shadow: none;
-  outline: none;
-  text-align: center;
-}
-
-.quick-actions-btns button:hover {
-  background: #1ccfcf;
-  color: #fff;
-}
-
-/* Grid Layout */
-.settings-grid-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 32px 40px;
-  max-width: 1100px;
-  margin: 0;
-  margin-right: auto;
-  padding: 0 12px;
-}
-
-.settings-grid-main {
-  grid-column: 1 / 2;
-  grid-row: 1 / 3;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 56px 48px 40px 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 1020px;
-  max-width: 1300px;
-}
-
-.settings-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 24px;
-  color: #222;
-  text-align: center;
-}
-
-.settings-row {
-  background: #f7f7f7;
-  border-radius: 10px;
-  padding: 22px 24px;
-  margin-bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 1.18rem;
-}
-
-.settings-row.logout {
-  justify-content: center;
-  background: transparent;
-  box-shadow: none;
-  padding-bottom: 0;
-}
-
-.settings-btn {
-  background: #1ccfcf;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 28px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.settings-btn:hover {
-  background: #17b3b3;
-}
-
-/* Switch */
-.settings-switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-}
-
-.settings-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.settings-slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: #ccc;
-  border-radius: 24px;
-  transition: background 0.2s;
-}
-
-.settings-switch input:checked + .settings-slider {
-  background-color: #1ccfcf;
-}
-
-.settings-slider:before {
-  position: absolute;
-  content: "";
-  height: 20px;
-  width: 20px;
-  left: 2px;
-  bottom: 2px;
-  background-color: #fff;
-  border-radius: 50%;
-  transition: transform 0.2s;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-}
-
-.settings-switch input:checked + .settings-slider:before {
-  transform: translateX(20px);
-}
-
-.settings-logout-btn {
-  background: #1ccfcf;
-  color: #fff;
-  border: none;
-  border-radius: 24px;
-  padding: 14px 48px;
-  font-weight: bold;
-  font-size: 1.15em;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(28,207,207,0.08);
-  transition: background 0.2s;
-}
-
-.settings-logout-btn:hover {
-  background: #17b3b3;
-}
-
-/* Quick Actions bleibt wie gehabt */
-
-/* Aktuelle Aufgaben */
-.settings-grid-tasks {
-  grid-column: 2 / 3;
-  grid-row: 2 / 3;
-}
-
-.aktuelle-aufgaben-box {
-  padding: 32px 24px;
-}
-
-.aufgaben-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 24px;
-  color: #222;
-}
-
-.aufgaben-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.aufgaben-item {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid #ececec;
-  font-size: 1.15rem;
-}
-
-.aufgaben-item:last-child {
-  border-bottom: none;
-}
-
-.aufgaben-time {
-  color: #1ccfcf;
-  font-weight: bold;
-  font-size: 1.2rem;
-  min-width: 60px;
-}
-
-.aufgaben-name {
-  font-weight: 500;
-  color: #222;
-  min-width: 110px;
-}
-
-.aufgaben-arrow {
-  color: #222;
-  font-size: 1.2rem;
-  margin: 0 8px;
-}
-
-.aufgaben-action {
-  font-weight: 500;
-  color: #222;
-}
-
-.profile-role {
-  font-weight: bold;
-  color: #1ccfcf;
-  font-size: 1.15em;
 }
 
 /* Dark Mode Styles */
 body.darkmode {
-  background: #181c20;
-  color: #f5f5f5;
+  background: #181c20 !important;
 }
 
 body.darkmode .settings-page,
-body.darkmode .settings-container,
-body.darkmode .settings-box,
-body.darkmode .side-box,
-body.darkmode .aktuelle-aufgaben-box,
-body.darkmode .settings-grid-main {
-  background: #23272c;
-  color: #f5f5f5;
+body.darkmode .settings-box {
+  background: #23272c !important;
+  color: #f5f5f5 !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-}
-
-body.darkmode .settings-row {
-  background: #23272c;
-  color: #f5f5f5;
 }
 
 body.darkmode .settings-btn,
 body.darkmode .settings-logout-btn {
-  background: #1ccfcf;
-  color: #fff;
-}
-
-body.darkmode .aufgaben-time {
-  color: #1ccfcf;
-}
-
-body.darkmode .quick-actions-btns {
-  background: #22282f;
-}
-
-body.darkmode .quick-actions-btns button {
-  background: #23272c;
-  color: #1ccfcf;
-  border: 2px solid #1ccfcf;
-}
-
-body.darkmode .quick-actions-btns button:hover {
-  background: #1ccfcf;
-  color: #fff;
+  background: #333 !important;
+  color: #fff !important;
 }

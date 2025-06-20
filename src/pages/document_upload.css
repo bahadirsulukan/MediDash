@@ -3,12 +3,22 @@
   min-height: 700px;
   margin: 100px auto 0 auto;
   padding: 80px 64px 72px 64px;
-  background: #f4f8fb;
+  background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  color: #222;
+}
+
+.document-upload-title,
+.document-upload-page .MuiTypography-h5 {
+  color: #1ccfcf !important;
+  font-size: 2.3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 .document-upload-dropzone {
@@ -19,15 +29,87 @@
   text-align: center;
   cursor: pointer;
   margin-bottom: 32px;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
+  color: #1ccfcf;
+  font-size: 1.15rem;
 }
 
 .document-upload-dropzone:hover {
-  background: #d7f7f7;
+  background: #d0f6f6;
+  border-color: #17b3b3;
 }
 
 .document-upload-filelist {
   margin: 0;
   padding-left: 22px;
   font-size: 17px;
+  color: #1ccfcf;
+}
+
+/* Buttons */
+.document-upload-page .MuiButton-containedPrimary {
+  background: #1ccfcf;
+  color: #fff;
+}
+.document-upload-page .MuiButton-containedPrimary:hover {
+  background: #17b3b3;
+}
+
+/* Alert Farben */
+.document-upload-page .MuiAlert-root {
+  border-radius: 12px;
+  color: #1ccfcf;
+  background: #eafafd;
+  font-weight: 600;
+}
+
+.document-upload-page .MuiAutocomplete-option[aria-selected="true"] {
+  background-color: #eafafd !important;
+  color: #1ccfcf;
+}
+
+.document-upload-page .MuiInputLabel-root,
+.document-upload-page .MuiAutocomplete-root label,
+.document-upload-page .MuiFormLabel-root {
+  color: #1ccfcf;
+  font-weight: 600;
+}
+
+.document-upload-page .MuiFilledInput-root,
+.document-upload-page .MuiSelect-root {
+  background: #fafdff;
+  border-radius: 12px;
+}
+
+.document-upload-page .MuiFilledInput-underline:before,
+.document-upload-page .MuiFilledInput-underline:after {
+  border-bottom: none !important;
+}
+
+/* Schwarze Schrift für Select und Autocomplete */
+.document-upload-page .MuiInputBase-input,
+.document-upload-page .MuiInputLabel-root,
+.document-upload-page .MuiMenuItem-root {
+  color: #222 !important;
+}
+
+.document-upload-page .MuiFormControl-root,
+.document-upload-page .MuiAutocomplete-root {
+  margin-bottom: 28px;
+}
+
+.document-upload-page .MuiInputLabel-root {
+  color: #1ccfcf !important;
+  font-weight: 600;
+}
+
+.document-upload-page .MuiOutlinedInput-root {
+  background: #f7f7f7;
+  border-radius: 10px;
+  min-height: 48px;
+}
+
+.document-upload-page .MuiMenuItem-root {
+  color: #222;
+  font-weight: 500;
 }

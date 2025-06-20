@@ -5,6 +5,8 @@ import {
   Paper, IconButton, Button, TextField, Stack
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
+import SearchIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
 import { useDocuments } from "../context/DocumentsContext";
 
 export default function DocumentList() {
@@ -31,17 +33,30 @@ export default function DocumentList() {
 
   return (
     <Box className="document-list-page">
-      <Typography variant="h5" color="primary" fontWeight={700} mb={2} align="center">
-        Hochgeladene Dokumente
+      <Typography
+        variant="h5"
+        color="primary"
+        fontWeight={700}
+        mb={0} // Kein Abstand nach unten
+        align="center"
+      >
+        Dokumente
       </Typography>
-      <Stack direction="row" justifyContent="center" sx={{ mb: 2 }}>
+      <Stack direction="row" justifyContent="center" sx={{ mb: 2, mt: -2 }}>
         <TextField
           className="document-list-searchfield"
-          label="Datei suchen"
-          variant="outlined"
+          placeholder="Datei suchen"
           size="small"
           value={search}
           onChange={e => setSearch(e.target.value)}
+          variant="outlined"
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon sx={{ color: "#1ccfcf" }} />
+              </InputAdornment>
+            ),
+          }}
         />
       </Stack>
       <TableContainer component={Paper} className="document-list-tablecontainer">
