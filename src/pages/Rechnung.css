@@ -40,6 +40,8 @@
   box-shadow: 0 2px 25px rgb(0 0 0 / 20%);
   padding: 20px;
   width: fit-content;
+  justify-items: center;
+  transform: .5s;
 }
 
 .ml { margin-right: 10px; }
@@ -133,6 +135,7 @@ button:hover { background-color: #17b3b3; }
   margin-bottom: 10px;
   padding: 5px 10px;
   width: 500px;
+  transition: .5s;
 }
 
 .mt-10 { margin-top: -10px; }
