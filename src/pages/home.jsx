@@ -67,8 +67,8 @@ export function QuickActions() {
 
   return (
     <div className="dashboard-card quick-actions-card">
-      <h2>Quick Actions</h2>
-      <div className="quick-actions-buttons">
+      <h2 className="mt-0 text-center">Quick Actions</h2>
+      <div className="quick-actions-buttons mt-0">
         {actions.map((label, idx) => (
           <button
             key={label}
@@ -169,10 +169,10 @@ export function CurrentTasks() {
 
   return (
     <div className="dashboard-card current-tasks-card">
-      <h2>Aktuelle Aufgaben</h2>
+      <h2 className="mt-0 text-center">Aktuelle Aufgaben</h2>
       <div className="current-tasks-list">
         {tasks.map((t, idx) => (
-          <div className="current-task-row" key={idx}>
+          <div className="current-task-row mt-0" key={idx}>
             <span className="current-task-time">{t.time}</span>
             <span className="current-task-name">{t.name}</span>
             <span className="current-task-arrow">→</span>
