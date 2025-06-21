@@ -1,7 +1,9 @@
 .rechnung-page {
   padding: 1.5rem;
- background-color: #ccc;
+
   font-family: sans-serif;
+  max-width: 100%;
+  ;
 }
 *{box-sizing: border-box;}
 .form-row {
@@ -59,6 +61,9 @@ button {
   padding: 0.5rem 1rem;
   cursor: pointer;
 }
+.bg-g{
+  background-color: #1ccfcf;
+}
 
 button:hover {
   background-color: #17b3b3;
@@ -72,8 +77,9 @@ button:hover {
   align-items: center;
 }
 
+
 .rechnung-pdf-box {
- background: #fff;
+ background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 10px;
   padding: 1rem;
@@ -132,8 +138,41 @@ button:hover {
   padding: 20px;
 }
 @media (max-width:778px) {
-  .rechnung-page{
-    display: block;
+  .rechnungs-anzeige{
+    display: flex;
+   flex-direction: column;
+
   }
   
+}
+.mt-10{
+  margin-top: -10px;
+}
+@media (max-width:778px) {
+  .rechnung-page{
+   max-width: 100%;
+
+  }
+  
+}
+.pdf-thumbnail {
+  text-align: center;
+  cursor: pointer;
+  padding-top: 10px;
+}
+
+.pdf-thumbnail img {
+  width: 80px;
+  height: auto;
+  transition: transform 0.2s;
+}
+
+.pdf-thumbnail:hover img {
+  transform: scale(1.1);
+}
+
+.pdf-open-hint {
+  font-size: 0.9rem;
+  color: #333;
+  margin-top: 0.5rem;
 }

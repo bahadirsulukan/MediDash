@@ -39,15 +39,13 @@ export default function RechnungPage() {
     setShowSaveCancel(false);
   };
 
-const handleLöschenEinzeln = (index) => {
-  const bestätigen = window.confirm("Willst du diese Rechnung wirklich löschen?");
-  if (!bestätigen) return;
-
-  const newList = [...rechnungen];
-  newList.splice(index, 1);
-  setRechnungen(newList);
-};
-
+  const handleLöschenEinzeln = (index) => {
+    const bestätigen = window.confirm("Willst du diese Rechnung wirklich löschen?");
+    if (!bestätigen) return;
+    const newList = [...rechnungen];
+    newList.splice(index, 1);
+    setRechnungen(newList);
+  };
 
   const gefiltert = rechnungen.filter(
     (r) =>
@@ -56,61 +54,51 @@ const handleLöschenEinzeln = (index) => {
   );
 
   return (
-   
     <div className="rechnung-page">
       <h2 className="text-center ">Rechnungen</h2>
-      
+
       <div className="form-row">
         <input className="name padding" name="vorname" placeholder="Vorname" value={form.vorname} onChange={handleInputChange} />
         <input className="name display-block padding " name="nachname" placeholder="Nachname" value={form.nachname} onChange={handleInputChange} />
         <input className="name display-block padding" name="datum" type="date" value={form.datum} onChange={handleInputChange} />
-        <input  type="file" accept=".pdf" onChange={handleFileChange} />
+        <input type="file" accept=".pdf" onChange={handleFileChange} />
       </div>
-
 
       {showSaveCancel && (
         <div className="form-row text-center ">
-          <button className="ml" onClick={handleSpeichern}>Speichern</button>
-          <button onClick={handleAbbrechen}>Abbrechen</button>
+          <button  className="ml bg-g" onClick={handleSpeichern}>Speichern</button>
+          <button className="bg-g" onClick={handleAbbrechen}>Abbrechen</button>
         </div>
       )}
-        <div className="text-center " >
-          <input
-            className="search name "
-            placeholder="Rechnungen durchsuchen..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+
+      <div className="text-center" >
+        <input
+          className="search name"
+          placeholder="Rechnungen durchsuchen..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
         />
-        </div>
-          
-        
-      
+      </div>
 
       <div className="rechnungs-anzeige">
         {gefiltert.map((r, i) => (
           <div className="rechnung-pdf-box" key={i}>
             <div className="rechnung-meta">
-              <p><strong>{r.vorname} {r.nachname}</strong></p>
-              <p>{r.datum}</p>
-              <button onClick={() => handleLöschenEinzeln(i)}>Löschen</button>
+              <div>
+                <p><strong>{r.vorname} {r.nachname}</strong></p>
+                <p className="display-block mt-10">{r.datum}</p>
+              </div>
+              <button className="bg-g" onClick={() => handleLöschenEinzeln(i)}>Löschen</button>
             </div>
-            <iframe
-              title={`Rechnung-${i}`}
-              src={URL.createObjectURL(r.datei)}
-              width="100%"
-              height="400px"
-              className="rechnung-preview"
-            />
+            <div className="pdf-thumbnail" onClick={() => window.open(URL.createObjectURL(r.datei), "_blank")}>
+              <img src="/PDF_file_icon.svg" alt="PDF Vorschau" />
+              <p className="pdf-open-hint">PDF anzeigen</p>
+            </div>
           </div>
         ))}
       </div>
-       
-      
+
       
     </div>
-     
-    
-   
-    
   );
 }
