@@ -171,6 +171,7 @@ button:hover { background-color: #17b3b3; }
   .rechnung-sidebar {
     flex-direction: column;
     margin-top: 30px;
+    justify-items: center;
   }
 
   .rechnungs-anzeige {
