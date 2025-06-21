@@ -9,6 +9,7 @@ const patients = [
     { id: 1, name: 'Anna Müller' },
     { id: 2, name: 'Lukas Schmidt' },
     { id: 3, name: 'Fatima Alami' },
+    { id: 3, name: 'Bahadir Sulukan' }
 ];
 
 
