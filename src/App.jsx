@@ -17,6 +17,7 @@ import DocumentScan from './pages/document_list';
 import AddPatient from './pages/add_patient';
 import {Appointments} from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { CssBaseline, Box, Toolbar, AppBar, IconButton, Typography } from '@mui/material';
 import RechnungPage from './pages/Rechnungen';
 import DocumentList from './pages/document_list';
@@ -25,10 +26,12 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import { Link } from "react-router-dom";
 import { useDarkMode } from "./context/DarkModeContext";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+import RightSidebar from './components/RightSidebar';
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
-    const [open, setOpen] = useState(false); // <--- FEHLTE!
+    const [open, setOpen] = useState(false);
+    const [rightOpen, setRightOpen] = useState(false); // <-- add this
 
     const theme = createTheme({
       palette: {
@@ -67,12 +70,20 @@ function App() {
                         <Typography variant="h6" noWrap>
                             MediDash
                         </Typography>
+                        {/* Add this IconButton to the right */}
+                        <IconButton
+                            color="inherit"
+                            edge="end"
+                            sx={{ ml: 'auto' }}
+                            onClick={() => setRightOpen(!rightOpen)}
+                        >
+                            <ChevronLeftIcon /> {/* or any icon you prefer */}
+                        </IconButton>
                     </Toolbar>
                 </AppBar>
 
                 {/* Sidebar */}
                 <Sidebar open={open} />
-
                 {/* Main content */}
                 <Box
                     component="main"
@@ -80,7 +91,6 @@ function App() {
                         flexGrow: 1,
                         backgroundColor: '#F9FAFB',
                         p: 3,
-
                         transition: 'margin 0.3s',
                         minHeight: '100vh',
                         minWidth:'100wh'
@@ -120,6 +130,7 @@ function App() {
                         <Route path="/documents" element={<DocumentList />} />
                     </Routes>
                 </Box>
+                <RightSidebar open={rightOpen} />
             </Box>
             </ThemeProvider>
         </Router>
