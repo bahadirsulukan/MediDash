@@ -13,7 +13,7 @@ export default function QuickActions() {
         <button className="rs-quick-btn">Terminsverwaltung</button>
         <button
           className="rs-quick-btn"
-          onClick={() => navigate("/document_upload.jsx")}
+          onClick={() => navigate("/document-upload")}
         >
           Dokument Scannnen
         </button>
