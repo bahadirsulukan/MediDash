@@ -1,7 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./RightSidebar.css";
-// import "./document_upload.jsx";
 
 export default function QuickActions() {
   const navigate = useNavigate();
@@ -17,6 +16,7 @@ export default function QuickActions() {
           className="rs-quick-btn"
           onClick={() => navigate("/document-upload")}
         >
+          onClick={() => navigate("/document-upload")}>
           Dokument Scannnen
         </button>
       </div>
