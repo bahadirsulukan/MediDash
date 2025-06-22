@@ -1,27 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
+import "./RightSidebar.css";
 
 export default function QuickActions() {
-  const [collapsed, setCollapsed] = useState(false);
-
   return (
-    <div className={`side-box quick-actions-box${collapsed ? " collapsed" : ""}`}>
-      <div className="side-box-header">
-        <h2 className="quick-actions-title">{!collapsed && "Quick Actions"}</h2>
-        <button
-          className="side-box-toggle"
-          onClick={() => setCollapsed((c) => !c)}
-          aria-label={collapsed ? "Quick Actions ausklappen" : "Quick Actions zuklappen"}
-        >
-          {collapsed ? "◀" : "▶"}
-        </button>
+    <div className="rs-section rs-section-quick">
+      <div className="rs-title">Quick Actions</div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <button className="rs-quick-btn">Patientenverwaltung</button>
+        <button className="rs-quick-btn">Terminsverwaltung</button>
+        <button className="rs-quick-btn">Dokument Scannnen</button>
       </div>
-      {!collapsed && (
-        <div className="quick-actions-btns">
-          <button>Patientenverwaltung</button>
-          <button>Terminverwaltung</button>
-          <button>Dokument scannen</button>
-        </div>
-      )}
     </div>
   );
 }

@@ -15,20 +15,17 @@ import ContactMailIcon from "@mui/icons-material/ContactMail";
 import QuickActions from "./QuickActions";
 import AktuelleAufgaben from "./AktuelleAufgaben";
 
-const drawerWidth = 240;
+const drawerWidth = 400; // Wider when open
 const collapsedWidth = 60;
 
 export default function RightSidebar({ open, onClose }) {
   const navItems = [
-    { text: "Info", icon: <InfoIcon /> },
-    { text: "Hilfe", icon: <HelpIcon /> },
-    { text: "Kontakt", icon: <ContactMailIcon /> },
   ];
 
   return (
     <Drawer
       anchor="right"
-      variant="permanent"
+      variant="persistent"
       open={open}
       sx={{
         width: open ? drawerWidth : collapsedWidth,
@@ -42,6 +39,7 @@ export default function RightSidebar({ open, onClose }) {
           overflowX: "hidden",
         },
       }}
+      onClick={onClose}
     >
       <Toolbar />
       <Box sx={{ overflow: "auto" }}>
@@ -67,3 +65,4 @@ export default function RightSidebar({ open, onClose }) {
     </Drawer>
   );
 }
+

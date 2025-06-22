@@ -130,7 +130,7 @@ function App() {
                         <Route path="/documents" element={<DocumentList />} />
                     </Routes>
                 </Box>
-                <RightSidebar open={rightOpen} />
+                <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />
             </Box>
             </ThemeProvider>
         </Router>

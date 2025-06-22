@@ -1,0 +1,67 @@
+.rs-section {
+  border: 2px solid #d1d5db;
+  border-radius: 24px;
+  background: #f5f5f5;
+  padding: 24px 20px 20px 20px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.rs-section-quick,
+.rs-section-tasks {
+  max-height: none;
+  overflow: visible;
+}
+
+.rs-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.rs-quick-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+  background: #ededed;
+  color: #1ccfcf;
+  font-size: 1.4rem;
+  border-radius: 20px;
+  border: 2px solid #d1d5db;
+  padding: 18px 0;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.rs-quick-btn:last-child {
+  margin-bottom: 0;
+}
+
+.rs-quick-btn:hover {
+  background: #e0f7fa;
+}
+
+.rs-task-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 1.2rem;
+}
+
+.rs-task-time {
+  color: #1ccfcf;
+  font-weight: bold;
+  margin-right: 10px;
+  min-width: 60px;
+}
+
+.rs-task-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0;
+}
+
+.Box {
+  flex: 1;
+  overflow: auto;
+}
