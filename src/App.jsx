@@ -93,10 +93,10 @@ function App() {
                             element={
                                 <div className="dashboard-container">
                                     <TodayAppointments />
-                                    <QuickActions />
+                                    
                                     <OpenTasks />
                                     <LabResults />
-                                    <CurrentTasks />
+                                    
                                 </div>
                             }
                         />
