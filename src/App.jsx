@@ -92,7 +92,7 @@ function App() {
                         backgroundColor: '#F9FAFB',
                         p: 3,
                         transition: 'margin 0.3s',
-                        minHeight: '100vh',
+                        maxHeight: '100vh',
                         minWidth:'100wh'
                     }}
                 >
