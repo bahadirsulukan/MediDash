@@ -1,0 +1,100 @@
+import { makeAutoObservable } from "mobx";
+import {Patient} from "../classes/PatientClass.js";
+import dayjs from "dayjs";
+
+class PatientStore {
+    patients = [];
+
+    constructor() {
+        makeAutoObservable(this);
+
+        this.patients = [
+            new Patient({
+                vorname: "Lena",
+                nachname: "Schmidt",
+                versicherungsNummer: "A123456",
+                geburtsdatum: dayjs("1985-03-12"),
+                id: 1,
+                krankehiten: ["Bluthochdruck"]
+            }),
+            new Patient({
+                vorname: "Tom",
+                nachname: "Meier",
+                versicherungsNummer: "B654321",
+                geburtsdatum: dayjs("1992-07-25"),
+                id: 2,
+                krankehiten: []
+            }),
+            new Patient({
+                vorname: "Mia",
+                nachname: "Fischer",
+                versicherungsNummer: "C111222",
+                geburtsdatum: dayjs("1978-11-03"),
+                id: 3,
+                krankehiten: ["Diabetes Typ 2"]
+            }),
+            new Patient({
+                vorname: "Jonas",
+                nachname: "Becker",
+                versicherungsNummer: "D333444",
+                geburtsdatum: dayjs("2000-01-15"),
+                id: 4,
+                krankehiten: ["Asthma", "Heuschnupfen"]
+            }),
+            new Patient({
+                vorname: "Emma",
+                nachname: "Wagner",
+                versicherungsNummer: "E555666",
+                geburtsdatum: dayjs("1999-06-22"),
+                id: 5,
+                krankehiten: []
+            }),
+            new Patient({
+                vorname: "Felix",
+                nachname: "Neumann",
+                versicherungsNummer: "F777888",
+                geburtsdatum: dayjs("1968-09-09"),
+                id: 6,
+                krankehiten: ["Arthrose"]
+            })
+        ];
+
+
+
+
+
+    }
+
+    // Einen Patienten hinzufügen
+    addPatient(patientData) {
+        const patient = new Patient(patientData);
+        this.patients.push(patient);
+    }
+
+    // Patienten per ID entfernen
+    removePatient(id) {
+        this.patients = this.patients.filter(p => p.id !== id);
+    }
+
+
+    loadFromJSON(jsonArray) {
+        this.patients = jsonArray.map(json => Patient.fromJSON(json));
+    }
+
+    // Ein Patient anhand der ID finden
+    getPatientById(id) {
+        return this.patients.find(p => p.id === id);
+    }
+
+    // Alle Patienten, die heute Geburtstag haben
+    get patientsWithBirthdayToday() {
+        const today = dayjs();
+        return this.patients.filter(p =>
+            p.geburtsdatum.date() === today.date() &&
+            p.geburtsdatum.month() === today.month()
+        );
+    }
+}
+
+const patientStore = new PatientStore();
+export default patientStore;
