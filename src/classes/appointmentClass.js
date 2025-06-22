@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-
+import { makeAutoObservable } from 'mobx';
 export class Appointment {
     /**
      * @param {Object} options
@@ -8,20 +8,25 @@ export class Appointment {
      * @param {boolean} [options.checkedIn=false]
      * @param {string} [options.description='']
      */
-    constructor({ date, patient, checkedIn = false, description = '' }) {
+    constructor({ date, patient, checkedIn = false,checkedInAt = null, description = '' ,id}) {
         this.date = dayjs(date);             // Will be a dayjs object
         this.patient = patient;
         this.checkedIn = checkedIn;
         this.description = description;
+        this.checkedInAt = checkedInAt; // New property
+        this.id = id;
+        makeAutoObservable(this);
+    }
+    toggleCheckIn() {
+        this.checkedIn = !this.checkedIn;
+        this.checkedInAt = this.checkedIn ? dayjs() : null;
     }
 
     getFormattedDate(format = 'YYYY-MM-DD') {
         return this.date.format(format);
     }
 
-    toggleCheckIn() {
-        this.checkedIn = !this.checkedIn;
-    }
+
 
     toJSON() {
         return {
@@ -31,6 +36,7 @@ export class Appointment {
             description: this.description
         };
     }
+
 
     static fromJSON(json) {
         return new Appointment({
