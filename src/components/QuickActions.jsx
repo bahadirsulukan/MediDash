@@ -16,6 +16,7 @@ export default function QuickActions() {
           className="rs-quick-btn"
           onClick={() => navigate("/document-upload")}
         >
+          onClick={() => navigate("/document-upload")}>
           Dokument Scannnen
         </button>
       </div>
