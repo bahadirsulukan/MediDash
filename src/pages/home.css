@@ -106,6 +106,12 @@ html, body {
   font-weight:  500;
   color:        #2E2E2E;
 }
+.name, .name span {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 .status {
   min-width:    120px;
   text-align:   right;
@@ -169,6 +175,21 @@ html, body {
   padding:   0 16px;
   height:    36px;
   font-size: 1.2rem;
+}
+
+/* Make patient name black and Krankheiten left-aligned */
+.name-link {
+  color: #222 !important;
+  text-align: left;
+}
+
+.krankheiten {
+  margin-left: 0;
+  margin-right: 16px;
+  color: #1ccfcf;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
 }
 
 /* Your quick-actions / current-tasks rules follow unchanged… */

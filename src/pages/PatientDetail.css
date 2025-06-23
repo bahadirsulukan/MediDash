@@ -1,0 +1,63 @@
+.patient-detail-outer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+  background: transparent;
+}
+
+.patient-detail-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px #0002;
+  max-width: 540px;
+  width: 100%;
+  margin: 48px 0;
+  padding: 0 0 32px 0;
+}
+
+.patient-detail-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1.5px solid #e6e6e6;
+  padding: 40px 40px 24px 40px;
+  gap: 24px;
+}
+
+.patient-detail-header h2 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.patient-detail-fields {
+  padding: 32px 40px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.patient-detail-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: #f7fafd;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px #0001;
+}
+
+.field-label {
+  font-size: 1.07rem;
+  color: #1ccfcf;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.field-value {
+  font-size: 1.18rem;
+  color: #222;
+  font-weight: 500;
+  word-break: break-word;
+}

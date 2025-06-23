@@ -1,51 +1,122 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { observer } from "mobx-react-lite";
+import dayjs from "dayjs";
+import patientStore from "../data/PatientStore";
 import './home.css';
 
-export function TodayAppointments() {
+export const TodayAppointments = observer(() => {
+  const today = dayjs();
+  const navigate = useNavigate();
+
+  // Aktuelle Zeit als State, wird jede Sekunde aktualisiert
+  const [now, setNow] = useState(dayjs());
+  useEffect(() => {
+    const interval = setInterval(() => setNow(dayjs()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Only show patients with an appointment today
+  const todaysPatients = patientStore.patients
+    .filter(patient =>
+      patient.naechsterTermin &&
+      dayjs(patient.naechsterTermin).isSame(today, "day")
+    )
+    .sort((a, b) => dayjs(a.naechsterTermin).valueOf() - dayjs(b.naechsterTermin).valueOf());
+
+  // Hilfsfunktion für Zeitdifferenz
+  function getTimeDiffText(termin) {
+    const diffMs = dayjs(termin).diff(now);
+    if (diffMs < 0) {
+      return (
+        <span style={{ color: "red", fontWeight: 500 }}>
+          Termin vorbei
+        </span>
+      );
+    }
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return (
+      <span style={{ color: "#888", fontWeight: 500 }}>
+        {minutes} Min {seconds < 10 ? "0" : ""}{seconds} Sek
+      </span>
+    );
+  }
+
   return (
     <div className="dashboard-card today-appointments-card">
-      <h2>Termine heute</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <h2 style={{ margin: 0 }}>Termine heute</h2>
+        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem" }}>
+          {now.format("HH:mm:ss")}
+        </span>
+      </div>
+      <div className="appointments-header" style={{
+        display: "flex",
+        alignItems: "center",
+        fontWeight: 600,
+        fontSize: "1.05rem",
+        color: "#888",
+        padding: "0 0 8px 0"
+      }}>
+        <span style={{ flex: 1, textAlign: "left" }}>Name</span>
+        <span style={{ flex: 2, textAlign: "center" }}>Terminzeit</span>
+        <span style={{ flex: 1, textAlign: "right" }}>Krankheiten</span>
+        <span style={{ width: 32 }}></span>
+      </div>
       <div className="appointments-list">
-        <div className="appointment-row">
-          <span className="name">John Doe</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Maria Garcia</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Robert Smith</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Emily Johnson</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Michael Brown</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Michael Katrin</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Abdelhafid Mrhailaf</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
+        {todaysPatients.map((patient) => (
+          <div className="appointment-row" key={patient.id}>
+            <button
+              className="name-link"
+              onClick={() => navigate(`/patient/${patient.id}`)}
+              style={{
+                background: "none",
+                border: "none",
+                color: "#222",
+                cursor: "pointer",
+                fontSize: "inherit",
+                fontWeight: 500,
+                padding: 0,
+                flex: 1,
+                textAlign: "left"
+              }}
+            >
+              {patient.vorname} {patient.nachname}
+            </button>
+            <span style={{
+              flex: 2,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 16
+            }}>
+              <span
+                className="termin-zeit"
+                style={{
+                  color: patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0 ? "red" : "#888",
+                  fontSize: "1.1rem"
+                }}
+              >
+                {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
+              </span>
+              <span>
+                {getTimeDiffText(patient.naechsterTermin)}
+              </span>
+            </span>
+            <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
+              {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
+                ? patient.krankheiten.join(", ")
+                : "Keine Krankheiten"}
+            </span>
+            <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
-}
+});
 
 export function QuickActions() {
   const [active, setActive] = useState(0);

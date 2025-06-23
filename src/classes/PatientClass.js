@@ -2,13 +2,15 @@ import { makeAutoObservable } from 'mobx';
 import dayjs from "dayjs";
 
 export class Patient {
-    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankehiten }) {
+    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten, naechsterTermin, terminZeit }) {
         this.vorname = vorname;
         this.nachname = nachname;
         this.versicherungsNummer = versicherungsNummer;
         this.geburtsdatum = geburtsdatum; // erwartet ein dayjs-Objekt
         this.id = id;
-        this.krankehiten = krankehiten || []; // falls keine Krankheiten übergeben werden
+        this.krankheiten = krankheiten || [];
+        this.naechsterTermin = naechsterTermin;
+        this.terminZeit = terminZeit; // <-- hinzugefügt
 
         makeAutoObservable(this);
     }
@@ -20,7 +22,9 @@ export class Patient {
             versicherungsNummer: this.versicherungsNummer,
             geburtsdatum: this.geburtsdatum.toISOString(),
             id: this.id,
-            krankehiten: this.krankehiten
+            krankheiten: this.krankheiten,
+            naechsterTermin: this.naechsterTermin ? this.naechsterTermin.toISOString() : null,
+            terminZeit: this.terminZeit // <-- hinzugefügt
         };
     }
 
@@ -31,7 +35,9 @@ export class Patient {
             versicherungsNummer: json.versicherungsNummer,
             geburtsdatum: dayjs(json.geburtsdatum),
             id: json.id,
-            krankehiten: json.krankehiten
+            krankheiten: json.krankheiten,
+            naechsterTermin: json.naechsterTermin ? dayjs(json.naechsterTermin) : null,
+            terminZeit: json.terminZeit // <-- hinzugefügt
         });
     }
 }
