@@ -177,6 +177,21 @@ html, body {
   font-size: 1.2rem;
 }
 
+/* Make patient name black and Krankheiten left-aligned */
+.name-link {
+  color: #222 !important;
+  text-align: left;
+}
+
+.krankheiten {
+  margin-left: 0;
+  margin-right: 16px;
+  color: #1ccfcf;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+}
+
 /* Your quick-actions / current-tasks rules follow unchanged… */
 
 /* Responsive adjustments */
@@ -206,11 +221,4 @@ html, body {
     grid-column: 1;
     grid-row:    auto;
   }
-}
-
-.krankheiten {
-  margin-left: 16px;
-  color: #1ccfcf;
-  font-size: 0.95rem;
-  font-weight: 500;
 }

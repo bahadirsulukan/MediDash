@@ -27,21 +27,23 @@ export const TodayAppointments = observer(() => {
               style={{
                 background: "none",
                 border: "none",
-                color: "#1ccfcf",
+                color: "#222",
                 cursor: "pointer",
                 fontSize: "inherit",
                 fontWeight: 500,
                 padding: 0,
+                flex: 1, // Name nimmt den Platz links ein
+                textAlign: "left"
               }}
             >
               {patient.vorname} {patient.nachname}
             </button>
-            <span className="krankheiten">
+            <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
               {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
                 ? patient.krankheiten.join(", ")
                 : "Keine Krankheiten"}
             </span>
-            <span className="arrow">{'>'}</span>
+            <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
           </div>
         ))}
       </div>
