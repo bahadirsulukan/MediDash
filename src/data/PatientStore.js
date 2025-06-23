@@ -16,7 +16,8 @@ class PatientStore {
                 geburtsdatum: dayjs("1985-03-12"),
                 id: 1,
                 krankheiten: ["Bluthochdruck"],
-                naechsterTermin: dayjs() // today
+                terminZeit: "09:00",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 09:00`)
             }),
             new Patient({
                 vorname: "Tom",
@@ -25,7 +26,8 @@ class PatientStore {
                 geburtsdatum: dayjs("1992-07-25"),
                 id: 2,
                 krankheiten: [],
-                naechsterTermin: dayjs().add(1, "day") // tomorrow
+                terminZeit: "10:30",
+                naechsterTermin: dayjs(`${dayjs().add(1, "day").format("YYYY-MM-DD")} 10:30`)
             }),
             new Patient({
                 vorname: "Mia",
@@ -34,7 +36,8 @@ class PatientStore {
                 geburtsdatum: dayjs("1978-11-03"),
                 id: 3,
                 krankheiten: ["Diabetes Typ 2"],
-                naechsterTermin: dayjs() // today
+                terminZeit: "11:15",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 11:15`)
             }),
             new Patient({
                 vorname: "Jonas",
@@ -43,7 +46,8 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-01-15"),
                 id: 4,
                 krankheiten: ["Asthma", "Heuschnupfen"],
-                naechsterTermin: dayjs().add(2, "day") // in 2 days
+                terminZeit: "14:00",
+                naechsterTermin: dayjs(`${dayjs().add(2, "day").format("YYYY-MM-DD")} 14:00`)
             }),
             new Patient({
                 vorname: "Emma",
@@ -52,7 +56,8 @@ class PatientStore {
                 geburtsdatum: dayjs("1999-06-22"),
                 id: 5,
                 krankheiten: [],
-                naechsterTermin: dayjs() // today
+                terminZeit: "15:30",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 15:30`)
             }),
             new Patient({
                 vorname: "Felix",
@@ -61,18 +66,19 @@ class PatientStore {
                 geburtsdatum: dayjs("1968-09-09"),
                 id: 6,
                 krankheiten: ["Arthrose"],
-                naechsterTermin: dayjs().add(1, "day") // tomorrow
+                terminZeit: "16:45",
+                naechsterTermin: dayjs(`${dayjs().add(1, "day").format("YYYY-MM-DD")} 16:45`)
             }),
             new Patient({
                 vorname: "Abdelhafid",
                 nachname: "Mrhailaf",
                 versicherungsNummer: "F767888",
                 geburtsdatum: dayjs("2000-09-09"),
-                id: 6,
+                id: 7,
                 krankheiten: [],
-                naechsterTermin: dayjs() // Today
+                terminZeit: "17:00",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 17:00`)
             })
-
         ];
     }
 
