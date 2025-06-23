@@ -10,10 +10,12 @@ export const TodayAppointments = observer(() => {
   const navigate = useNavigate();
 
   // Only show patients with an appointment today
-  const todaysPatients = patientStore.patients.filter(patient =>
-    patient.naechsterTermin &&
-    dayjs(patient.naechsterTermin).isSame(today, "day")
-  );
+  const todaysPatients = patientStore.patients
+    .filter(patient =>
+      patient.naechsterTermin &&
+      dayjs(patient.naechsterTermin).isSame(today, "day")
+    )
+    .sort((a, b) => dayjs(a.naechsterTermin).valueOf() - dayjs(b.naechsterTermin).valueOf());
 
   return (
     <div className="dashboard-card today-appointments-card">
@@ -32,12 +34,15 @@ export const TodayAppointments = observer(() => {
                 fontSize: "inherit",
                 fontWeight: 500,
                 padding: 0,
-                flex: 1, // Name nimmt den Platz links ein
+                flex: 1,
                 textAlign: "left"
               }}
             >
               {patient.vorname} {patient.nachname}
             </button>
+            <span className="termin-zeit" style={{ flex: 1, textAlign: "center", color: "#888", fontSize: "1.1rem" }}>
+              {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
+            </span>
             <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
               {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
                 ? patient.krankheiten.join(", ")
