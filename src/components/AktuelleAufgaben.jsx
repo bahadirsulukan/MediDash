@@ -17,7 +17,7 @@ export default function AktuelleAufgaben() {
         <React.Fragment key={task.time + task.name}>
           <div className="rs-task-row">
             <span className="rs-task-time">{task.time}</span>
-            <span style={{ fontWeight: 600 }}>{task.name}</span>
+            <span style={{ fontWeight: 400 }}>{task.name}</span>
             <span style={{ margin: "0 10px" }}>--&gt;</span>
             <span>{task.action}</span>
           </div>
