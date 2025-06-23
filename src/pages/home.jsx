@@ -7,6 +7,7 @@ import './home.css';
 
 export const TodayAppointments = observer(() => {
   const today = dayjs();
+  const navigate = useNavigate();
 
   // Only show patients with an appointment today
   const todaysPatients = patientStore.patients.filter(patient =>
@@ -20,13 +21,27 @@ export const TodayAppointments = observer(() => {
       <div className="appointments-list">
         {todaysPatients.map((patient) => (
           <div className="appointment-row" key={patient.id}>
-            <span className="name">{patient.vorname} {patient.nachname}</span>
+            <button
+              className="name-link"
+              onClick={() => navigate(`/patient/${patient.id}`)}
+              style={{
+                background: "none",
+                border: "none",
+                color: "#1ccfcf",
+                cursor: "pointer",
+                fontSize: "inherit",
+                fontWeight: 500,
+                padding: 0,
+              }}
+            >
+              {patient.vorname} {patient.nachname}
+            </button>
             <span className="krankheiten">
               {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
                 ? patient.krankheiten.join(", ")
                 : "Keine Krankheiten"}
             </span>
-            <span className="arrow"> {'>'}</span>
+            <span className="arrow">{'>'}</span>
           </div>
         ))}
       </div>

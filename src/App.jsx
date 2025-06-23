@@ -27,6 +27,7 @@ import { Link } from "react-router-dom";
 import { useDarkMode } from "./context/DarkModeContext";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import RightSidebar from './components/RightSidebar';
+import PatientDetail from "./pages/PatientDetail";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
@@ -128,6 +129,7 @@ function App() {
                         <Route path="/document" element={<DocumentScan />} />
                         <Route path="/document-upload" element={<DocumentUpload />} />
                         <Route path="/documents" element={<DocumentList />} />
+                        <Route path="/patient/:id" element={<PatientDetail />} />
                     </Routes>
                 </Box>
                 <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />
