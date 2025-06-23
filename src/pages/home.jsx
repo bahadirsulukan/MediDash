@@ -38,7 +38,7 @@ export const TodayAppointments = observer(() => {
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
     return (
-      <span style={{ color: "#1ccfcf", fontWeight: 500 }}>
+      <span style={{ color: "#888", fontWeight: 500 }}>
         {minutes} Min {seconds < 10 ? "0" : ""}{seconds} Sek
       </span>
     );
@@ -95,24 +95,13 @@ export const TodayAppointments = observer(() => {
               <span
                 className="termin-zeit"
                 style={{
-                  color:
-                    patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0
-                      ? "red"
-                      : "#1ccfcf", // grün/türkis für zukünftige Termine
+                  color: patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0 ? "red" : "#888",
                   fontSize: "1.1rem"
                 }}
               >
                 {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
               </span>
-              <span
-                style={{
-                  color:
-                    patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0
-                      ? "red"
-                      : "#1ccfcf", // grün/türkis für zukünftige Termine
-                  fontWeight: 500
-                }}
-              >
+              <span>
                 {getTimeDiffText(patient.naechsterTermin)}
               </span>
             </span>
