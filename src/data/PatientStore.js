@@ -50,26 +50,6 @@ class PatientStore {
                 naechsterTermin: dayjs(`${dayjs().add(2, "day").format("YYYY-MM-DD")} 14:00`)
             }),
             new Patient({
-                vorname: "Emma",
-                nachname: "Wagner",
-                versicherungsNummer: "E555666",
-                geburtsdatum: dayjs("1999-06-22"),
-                id: 5,
-                krankheiten: [],
-                terminZeit: "15:30",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 15:30`)
-            }),
-            new Patient({
-                vorname: "Felix",
-                nachname: "Neumann",
-                versicherungsNummer: "F777888",
-                geburtsdatum: dayjs("1968-09-09"),
-                id: 6,
-                krankheiten: ["Arthrose"],
-                terminZeit: "16:45",
-                naechsterTermin: dayjs(`${dayjs().add(1, "day").format("YYYY-MM-DD")} 16:45`)
-            }),
-            new Patient({
                 vorname: "Abdelhafid",
                 nachname: "Mrhailaf",
                 versicherungsNummer: "F767888",
@@ -78,6 +58,16 @@ class PatientStore {
                 krankheiten: [],
                 terminZeit: "17:00",
                 naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 17:00`)
+            }),
+            new Patient({
+                vorname: "Karl",
+                nachname: "Muster",
+                versicherungsNummer: "G999999",
+                geburtsdatum: dayjs("1980-05-10"),
+                id: 8,
+                krankheiten: ["Migräne"],
+                terminZeit: "23:00",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 23:00`)
             })
         ];
     }

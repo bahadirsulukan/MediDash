@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import dayjs from "dayjs";
@@ -9,6 +9,13 @@ export const TodayAppointments = observer(() => {
   const today = dayjs();
   const navigate = useNavigate();
 
+  // Aktuelle Zeit als State, wird jede Sekunde aktualisiert
+  const [now, setNow] = useState(dayjs());
+  useEffect(() => {
+    const interval = setInterval(() => setNow(dayjs()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   // Only show patients with an appointment today
   const todaysPatients = patientStore.patients
     .filter(patient =>
@@ -17,9 +24,34 @@ export const TodayAppointments = observer(() => {
     )
     .sort((a, b) => dayjs(a.naechsterTermin).valueOf() - dayjs(b.naechsterTermin).valueOf());
 
+  // Hilfsfunktion für Zeitdifferenz
+  function getTimeDiffText(termin) {
+    const diffMs = dayjs(termin).diff(now);
+    if (diffMs < 0) {
+      return (
+        <span style={{ color: "red", fontWeight: 500 }}>
+          Termin vorbei
+        </span>
+      );
+    }
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return (
+      <span style={{ color: "#1ccfcf", fontWeight: 500 }}>
+        {minutes} Min {seconds < 10 ? "0" : ""}{seconds} Sek
+      </span>
+    );
+  }
+
   return (
     <div className="dashboard-card today-appointments-card">
-      <h2>Termine heute</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <h2 style={{ margin: 0 }}>Termine heute</h2>
+        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem" }}>
+          {now.format("HH:mm:ss")}
+        </span>
+      </div>
       <div className="appointments-header" style={{
         display: "flex",
         alignItems: "center",
@@ -29,7 +61,7 @@ export const TodayAppointments = observer(() => {
         padding: "0 0 8px 0"
       }}>
         <span style={{ flex: 1, textAlign: "left" }}>Name</span>
-        <span style={{ flex: 1, textAlign: "center" }}>Terminzeit</span>
+        <span style={{ flex: 2, textAlign: "center" }}>Terminzeit</span>
         <span style={{ flex: 1, textAlign: "right" }}>Krankheiten</span>
         <span style={{ width: 32 }}></span>
       </div>
@@ -53,8 +85,36 @@ export const TodayAppointments = observer(() => {
             >
               {patient.vorname} {patient.nachname}
             </button>
-            <span className="termin-zeit" style={{ flex: 1, textAlign: "center", color: "#888", fontSize: "1.1rem" }}>
-              {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
+            <span style={{
+              flex: 2,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 16
+            }}>
+              <span
+                className="termin-zeit"
+                style={{
+                  color:
+                    patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0
+                      ? "red"
+                      : "#1ccfcf", // grün/türkis für zukünftige Termine
+                  fontSize: "1.1rem"
+                }}
+              >
+                {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
+              </span>
+              <span
+                style={{
+                  color:
+                    patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0
+                      ? "red"
+                      : "#1ccfcf", // grün/türkis für zukünftige Termine
+                  fontWeight: 500
+                }}
+              >
+                {getTimeDiffText(patient.naechsterTermin)}
+              </span>
             </span>
             <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
               {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
