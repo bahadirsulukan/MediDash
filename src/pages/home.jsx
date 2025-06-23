@@ -20,6 +20,19 @@ export const TodayAppointments = observer(() => {
   return (
     <div className="dashboard-card today-appointments-card">
       <h2>Termine heute</h2>
+      <div className="appointments-header" style={{
+        display: "flex",
+        alignItems: "center",
+        fontWeight: 600,
+        fontSize: "1.05rem",
+        color: "#888",
+        padding: "0 0 8px 0"
+      }}>
+        <span style={{ flex: 1, textAlign: "left" }}>Name</span>
+        <span style={{ flex: 1, textAlign: "center" }}>Terminzeit</span>
+        <span style={{ flex: 1, textAlign: "right" }}>Krankheiten</span>
+        <span style={{ width: 32 }}></span>
+      </div>
       <div className="appointments-list">
         {todaysPatients.map((patient) => (
           <div className="appointment-row" key={patient.id}>
