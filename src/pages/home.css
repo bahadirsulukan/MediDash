@@ -207,3 +207,10 @@ html, body {
     grid-row:    auto;
   }
 }
+
+.krankheiten {
+  margin-left: 16px;
+  color: #1ccfcf;
+  font-size: 0.95rem;
+  font-weight: 500;
+}

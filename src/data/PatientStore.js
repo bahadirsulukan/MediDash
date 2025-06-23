@@ -15,7 +15,7 @@ class PatientStore {
                 versicherungsNummer: "A123456",
                 geburtsdatum: dayjs("1985-03-12"),
                 id: 1,
-                krankehiten: ["Bluthochdruck"]
+                krankheiten: ["Bluthochdruck"]
             }),
             new Patient({
                 vorname: "Tom",
@@ -23,7 +23,7 @@ class PatientStore {
                 versicherungsNummer: "B654321",
                 geburtsdatum: dayjs("1992-07-25"),
                 id: 2,
-                krankehiten: []
+                krankheiten: []
             }),
             new Patient({
                 vorname: "Mia",
@@ -31,7 +31,7 @@ class PatientStore {
                 versicherungsNummer: "C111222",
                 geburtsdatum: dayjs("1978-11-03"),
                 id: 3,
-                krankehiten: ["Diabetes Typ 2"]
+                krankheiten: ["Diabetes Typ 2"]
             }),
             new Patient({
                 vorname: "Jonas",
@@ -39,7 +39,7 @@ class PatientStore {
                 versicherungsNummer: "D333444",
                 geburtsdatum: dayjs("2000-01-15"),
                 id: 4,
-                krankehiten: ["Asthma", "Heuschnupfen"]
+                krankheiten: ["Asthma", "Heuschnupfen"]
             }),
             new Patient({
                 vorname: "Emma",
@@ -47,7 +47,7 @@ class PatientStore {
                 versicherungsNummer: "E555666",
                 geburtsdatum: dayjs("1999-06-22"),
                 id: 5,
-                krankehiten: []
+                krankheiten: []
             }),
             new Patient({
                 vorname: "Felix",
@@ -55,7 +55,7 @@ class PatientStore {
                 versicherungsNummer: "F777888",
                 geburtsdatum: dayjs("1968-09-09"),
                 id: 6,
-                krankehiten: ["Arthrose"]
+                krankheiten: ["Arthrose"]
             })
         ];
 

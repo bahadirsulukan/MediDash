@@ -1,51 +1,29 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { observer } from "mobx-react-lite";
+import patientStore from "../data/PatientStore";
 import './home.css';
 
-export function TodayAppointments() {
+export const TodayAppointments = observer(() => {
   return (
     <div className="dashboard-card today-appointments-card">
       <h2>Termine heute</h2>
       <div className="appointments-list">
-        <div className="appointment-row">
-          <span className="name">John Doe</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Maria Garcia</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Robert Smith</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Emily Johnson</span>
-          <span className="status">wartet</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Michael Brown</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Michael Katrin</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
-        <div className="appointment-row">
-          <span className="name">Abdelhafid Mrhailaf</span>
-          <span className="status in-treatment">in Behandlung</span>
-          <span className="arrow">{'>'}</span>
-        </div>
+        {patientStore.patients.map((patient) => (
+          <div className="appointment-row" key={patient.id}>
+            <span className="name">{patient.vorname} {patient.nachname}</span>
+            <span className="krankheiten">
+              {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
+                ? patient.krankheiten.join(", ")
+                : "Keine Krankheiten"}
+            </span>
+            <span className="arrow"> {'>'}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
-}
+});
 
 export function QuickActions() {
   const [active, setActive] = useState(0);
