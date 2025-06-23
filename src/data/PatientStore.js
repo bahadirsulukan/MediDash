@@ -15,7 +15,8 @@ class PatientStore {
                 versicherungsNummer: "A123456",
                 geburtsdatum: dayjs("1985-03-12"),
                 id: 1,
-                krankheiten: ["Bluthochdruck"]
+                krankheiten: ["Bluthochdruck"],
+                naechsterTermin: dayjs() // today
             }),
             new Patient({
                 vorname: "Tom",
@@ -23,7 +24,8 @@ class PatientStore {
                 versicherungsNummer: "B654321",
                 geburtsdatum: dayjs("1992-07-25"),
                 id: 2,
-                krankheiten: []
+                krankheiten: [],
+                naechsterTermin: dayjs().add(1, "day") // tomorrow
             }),
             new Patient({
                 vorname: "Mia",
@@ -31,7 +33,8 @@ class PatientStore {
                 versicherungsNummer: "C111222",
                 geburtsdatum: dayjs("1978-11-03"),
                 id: 3,
-                krankheiten: ["Diabetes Typ 2"]
+                krankheiten: ["Diabetes Typ 2"],
+                naechsterTermin: dayjs() // today
             }),
             new Patient({
                 vorname: "Jonas",
@@ -39,7 +42,8 @@ class PatientStore {
                 versicherungsNummer: "D333444",
                 geburtsdatum: dayjs("2000-01-15"),
                 id: 4,
-                krankheiten: ["Asthma", "Heuschnupfen"]
+                krankheiten: ["Asthma", "Heuschnupfen"],
+                naechsterTermin: dayjs().add(2, "day") // in 2 days
             }),
             new Patient({
                 vorname: "Emma",
@@ -47,7 +51,8 @@ class PatientStore {
                 versicherungsNummer: "E555666",
                 geburtsdatum: dayjs("1999-06-22"),
                 id: 5,
-                krankheiten: []
+                krankheiten: [],
+                naechsterTermin: dayjs() // today
             }),
             new Patient({
                 vorname: "Felix",
@@ -55,14 +60,20 @@ class PatientStore {
                 versicherungsNummer: "F777888",
                 geburtsdatum: dayjs("1968-09-09"),
                 id: 6,
-                krankheiten: ["Arthrose"]
+                krankheiten: ["Arthrose"],
+                naechsterTermin: dayjs().add(1, "day") // tomorrow
+            }),
+            new Patient({
+                vorname: "Abdelhafid",
+                nachname: "Mrhailaf",
+                versicherungsNummer: "F767888",
+                geburtsdatum: dayjs("2000-09-09"),
+                id: 6,
+                krankheiten: [],
+                naechsterTermin: dayjs() // Today
             })
+
         ];
-
-
-
-
-
     }
 
     // Einen Patienten hinzufügen

@@ -2,13 +2,14 @@ import { makeAutoObservable } from 'mobx';
 import dayjs from "dayjs";
 
 export class Patient {
-    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten }) {
+    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten, naechsterTermin }) {
         this.vorname = vorname;
         this.nachname = nachname;
         this.versicherungsNummer = versicherungsNummer;
         this.geburtsdatum = geburtsdatum; // erwartet ein dayjs-Objekt
         this.id = id;
         this.krankheiten = krankheiten || []; // falls keine Krankheiten übergeben werden
+        this.naechsterTermin = naechsterTermin; // <-- Diese Zeile hinzufügen!
 
         makeAutoObservable(this);
     }

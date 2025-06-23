@@ -1,15 +1,24 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
+import dayjs from "dayjs";
 import patientStore from "../data/PatientStore";
 import './home.css';
 
 export const TodayAppointments = observer(() => {
+  const today = dayjs();
+
+  // Only show patients with an appointment today
+  const todaysPatients = patientStore.patients.filter(patient =>
+    patient.naechsterTermin &&
+    dayjs(patient.naechsterTermin).isSame(today, "day")
+  );
+
   return (
     <div className="dashboard-card today-appointments-card">
       <h2>Termine heute</h2>
       <div className="appointments-list">
-        {patientStore.patients.map((patient) => (
+        {todaysPatients.map((patient) => (
           <div className="appointment-row" key={patient.id}>
             <span className="name">{patient.vorname} {patient.nachname}</span>
             <span className="krankheiten">
