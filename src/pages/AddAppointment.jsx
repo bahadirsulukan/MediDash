@@ -48,6 +48,7 @@ const AddAppointment = () => {
                             value={dateTime}
                             onChange={(newValue) => setDateTime(newValue)}
                             minutesStep={30}
+                            ampm={false}
                             renderInput={(params) => (
                                 <TextField fullWidth {...params} />
                             )}
