@@ -98,6 +98,15 @@ class PatientStore {
     getPatientById(id) {
         return this.patients.find(p => p.id === id);
     }
+    getPatientByVersicherungsId(id) {
+        return this.patients.find(p => p.versicherungsNummer === id);
+    }
+    getAllVersicherungIds()
+    {
+        return this.patients
+            .filter(p => p.versicherungsNummer)
+            .map(p => p.versicherungsNummer);
+    }
 
     // Alle Patienten, die heute Geburtstag haben
     get patientsWithBirthdayToday() {

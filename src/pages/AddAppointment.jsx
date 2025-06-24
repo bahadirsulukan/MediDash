@@ -2,16 +2,15 @@ import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import {useState} from "react";
 import dayjs from "dayjs";
-
+import patientStore from "../data/PatientStore.js"
 import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
-import Box from "@mui/material/Box";
+import {  TextField, Button, Box, Autocomplete,} from "@mui/material";
 
 const AddAppointment = () => {
+    const [versicherungsIds,setVersicherungsIds] = useState(patientStore.getAllVersicherungIds());
     const [dateTime, setDateTime] = useState(dayjs());
-
+    const [selectedPatient, setSelectedPatient] = useState(null);
     return (
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <Box
@@ -29,11 +28,17 @@ const AddAppointment = () => {
 
                 <form>
                     <Box mb={2}>
-                        <TextField
-                            fullWidth
-                            label="Patientenname"
-                            placeholder="Name des Patienten"
-                            variant="outlined"
+                        <Autocomplete
+                            options={versicherungsIds}
+                            value={selectedPatient}
+                            onChange={(event, newValue) => setSelectedPatient(newValue)}
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    label="Patientenname"
+                                    placeholder="Wähle einen Patienten"
+                                />
+                            )}
                         />
                     </Box>
 
