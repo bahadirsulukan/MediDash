@@ -1,12 +1,13 @@
 import { makeAutoObservable } from 'mobx';
 import { Appointment } from '../classes/appointmentClass.js';
+import { LabResult } from '../classes/LabResultClass.js'; // Importiere die Laborergebnis-Klasse
 import dayjs from 'dayjs';
 
 class AppointmentStore {
     appointments = [];
 
     constructor() {
-        makeAutoObservable(this); // Automatically makes properties observable and methods actions
+        makeAutoObservable(this);
         this.loadInitialAppointments();
     }
 
@@ -22,7 +23,16 @@ class AppointmentStore {
                 krankheiten: ['Asthma'],
                 naechsterTermin: dayjs().add(7, 'day'),
                 terminZeit: '09:00',
-                art: 'Kontrolle'
+                art: 'Kontrolle',
+                laborErgebnis: new LabResult({
+                    id: 101,
+                    patientId: 1,
+                    datum: dayjs().subtract(2, 'day'),
+                    typ: 'Blutbild',
+                    status: 'fertig',
+                    ergebnisse: { HB: '13.2', Leuko: '5.4', CRP: '0.3' },
+                    bemerkung: 'Alle Werte im Normbereich'
+                })
             },
             {
                 id: 2,
@@ -34,7 +44,16 @@ class AppointmentStore {
                 krankheiten: ['Diabetes'],
                 naechsterTermin: dayjs().add(14, 'day'),
                 terminZeit: '10:30',
-                art: 'Impfung'
+                art: 'Impfung',
+                laborErgebnis: new LabResult({
+                    id: 102,
+                    patientId: 2,
+                    datum: dayjs().subtract(1, 'day'),
+                    typ: 'Urin',
+                    status: 'in Bearbeitung',
+                    ergebnisse: {},
+                    bemerkung: 'Ergebnis folgt'
+                })
             },
             {
                 id: 3,
@@ -46,7 +65,8 @@ class AppointmentStore {
                 krankheiten: ['Bluthochdruck', 'Migräne'],
                 naechsterTermin: dayjs().add(21, 'day'),
                 terminZeit: '11:15',
-                art: 'OP-Vorbereitung'
+                art: 'OP-Vorbereitung',
+                laborErgebnis: null
             },
             {
                 id: 4,
@@ -58,9 +78,15 @@ class AppointmentStore {
                 krankheiten: [],
                 naechsterTermin: dayjs().add(30, 'day'),
                 terminZeit: '17:00',
-                art: 'Beratung'
+                art: 'Beratung',
+                laborErgebnis: null
             }
-        ];
+        ].map(p => ({
+            ...p,
+            laborStatus: p.laborErgebnis
+                ? (p.laborErgebnis.status === 'fertig' ? 'fertig' : 'in Bearbeitung')
+                : 'nicht vorhanden'
+        }));
 
         this.appointments = patients.map(
             (patient, index) =>
@@ -72,7 +98,7 @@ class AppointmentStore {
                     checkedIn: false,
                     description: 'Kontrolluntersuchung',
                     id: index,
-                    art: patient.art // Art auch im Appointment speichern
+                    art: patient.art
                 })
         );
     }

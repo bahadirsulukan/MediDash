@@ -2,7 +2,7 @@ import { makeAutoObservable } from 'mobx';
 import dayjs from "dayjs";
 
 export class Patient {
-    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten, naechsterTermin, terminZeit, art }) {
+    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten, naechsterTermin, terminZeit, art, laborErgebnis = null }) {
         this.vorname = vorname;
         this.nachname = nachname;
         this.versicherungsNummer = versicherungsNummer;
@@ -12,6 +12,7 @@ export class Patient {
         this.naechsterTermin = naechsterTermin;
         this.terminZeit = terminZeit; // <-- hinzugefügt
         this.art = art; // <-- hinzugefügt
+        this.laborErgebnis = laborErgebnis; // LabResult-Objekt oder null
 
         makeAutoObservable(this);
     }
@@ -26,7 +27,8 @@ export class Patient {
             krankheiten: this.krankheiten,
             naechsterTermin: this.naechsterTermin ? this.naechsterTermin.toISOString() : null,
             terminZeit: this.terminZeit, // <-- hinzugefügt
-            art: this.art // <-- hinzugefügt
+            art: this.art, // <-- hinzugefügt
+            laborErgebnis: this.laborErgebnis ? this.laborErgebnis.toJSON() : null
         };
     }
 
@@ -40,7 +42,8 @@ export class Patient {
             krankheiten: json.krankheiten,
             naechsterTermin: json.naechsterTermin ? dayjs(json.naechsterTermin) : null,
             terminZeit: json.terminZeit, // <-- hinzugefügt
-            art: json.art // <-- hinzugefügt
+            art: json.art, // <-- hinzugefügt
+            laborErgebnis: json.laborErgebnis ? LabResult.fromJSON(json.laborErgebnis) : null
         });
     }
 }

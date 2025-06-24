@@ -229,12 +229,27 @@ export function OpenTasks() {
   );
 }
 
-export function LabResults() {
-  const results = [
-    { name: "H. Schulz", status: "in Bearbeitung" },
-    { name: "T. Müller", status: "in Bearbeitung" },
-    { name: "A. Schmidt", status: "Fertig" }
-  ];
+export const LabResults = observer(() => {
+  // Hole alle Patienten mit Laborergebnis ≠ null
+  const results = appointmentStore.appointments
+    .map(appt => appt.patient)
+    .filter(patient => patient.laborErgebnis)
+    .map(patient => ({
+      name: `${patient.vorname} ${patient.nachname}`,
+      status: patient.laborErgebnis.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"
+    }));
+
+  // Falls keine Laborergebnisse vorhanden sind
+  if (results.length === 0) {
+    return (
+      <div className="dashboard-card lab-results-card">
+        <h2>Ausstehende Laborergebnisse</h2>
+        <div className="lab-results-list" style={{ color: "#888", fontStyle: "italic" }}>
+          Keine Laborergebnisse vorhanden.
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard-card lab-results-card">
@@ -251,7 +266,7 @@ export function LabResults() {
       </div>
     </div>
   );
-}
+});
 
 export function CurrentTasks() {
   const tasks = [
