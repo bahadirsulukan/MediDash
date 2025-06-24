@@ -6,8 +6,9 @@ import patientStore from "../data/PatientStore.js"
 import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import {  TextField, Button, Box, Autocomplete,} from "@mui/material";
-
+import { useNavigate } from "react-router-dom";
 const AddAppointment = () => {
+    const navigate = useNavigate();
     const [versicherungsIds,setVersicherungsIds] = useState(patientStore.getAllVersicherungIds());
     const [dateTime, setDateTime] = useState(dayjs());
     const [selectedPatient, setSelectedPatient] = useState(null);
@@ -66,9 +67,12 @@ const AddAppointment = () => {
                         />
                     </Box>
 
-                    <Box mt={4}>
+                    <Box mt={4} style={{justifyContent:"space-between",display:"flex"}}>
                         <Button type="submit" variant="contained" color="success">
                             Termin speichern
+                        </Button>
+                        <Button variant="contained" color="warning" onClick={() => navigate(-1)}>
+                            Verwerfen
                         </Button>
                     </Box>
                 </form>
