@@ -16,8 +16,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1985-03-12"),
                 id: 1,
                 krankheiten: ["Bluthochdruck"],
-                terminZeit: "09:00",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 09:00`)
+
             }),
             new Patient({
                 vorname: "Tom",
@@ -26,8 +25,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1992-07-25"),
                 id: 2,
                 krankheiten: [],
-                terminZeit: "10:30",
-                naechsterTermin: dayjs(`${dayjs().add(1, "day").format("YYYY-MM-DD")} 10:30`)
+
             }),
             new Patient({
                 vorname: "Mia",
@@ -36,8 +34,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1978-11-03"),
                 id: 3,
                 krankheiten: ["Diabetes Typ 2"],
-                terminZeit: "11:15",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 11:15`)
+
             }),
             new Patient({
                 vorname: "Jonas",
@@ -46,8 +43,7 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-01-15"),
                 id: 4,
                 krankheiten: ["Asthma", "Heuschnupfen"],
-                terminZeit: "14:00",
-                naechsterTermin: dayjs(`${dayjs().add(2, "day").format("YYYY-MM-DD")} 14:00`)
+
             }),
             new Patient({
                 vorname: "Abdelhafid",
@@ -56,8 +52,7 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-09-09"),
                 id: 7,
                 krankheiten: [],
-                terminZeit: "17:00",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 17:00`)
+
             }),
             new Patient({
                 vorname: "Karl",
@@ -66,8 +61,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1980-05-10"),
                 id: 8,
                 krankheiten: ["Migräne"],
-                terminZeit: "23:00",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 23:00`)
+
             })
         ];
     }

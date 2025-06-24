@@ -1,13 +1,7 @@
 import dayjs from 'dayjs';
 import { makeAutoObservable } from 'mobx';
-export class Appointment {
-    /**
-     * @param {Object} options
-     * @param {dayjs.Dayjs | string | Date} options.date - date (as dayjs, string, or Date)
-     * @param {Object} options.patient - e.g. { id: 1, name: "John Doe" }
-     * @param {boolean} [options.checkedIn=false]
-     * @param {string} [options.description='']
-     */
+export  class Appointment {
+
     constructor({ date, patient, checkedIn = false,checkedInAt = null, description = '' ,id}) {
         this.date = dayjs(date);             // Will be a dayjs object
         this.patient = patient;
@@ -30,19 +24,22 @@ export class Appointment {
 
     toJSON() {
         return {
+            id: this.id,
             date: this.date.toISOString(),
             patient: this.patient,
             checkedIn: this.checkedIn,
+            checkedInAt: this.checkedInAt,
             description: this.description
         };
     }
 
-
     static fromJSON(json) {
         return new Appointment({
-            date: dayjs(json.date),
+            id: json.id,
+            date: json.date,
             patient: json.patient,
             checkedIn: json.checkedIn,
+            checkedInAt: json.checkedInAt,
             description: json.description
         });
     }

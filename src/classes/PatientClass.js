@@ -1,18 +1,41 @@
 import { makeAutoObservable } from 'mobx';
 import dayjs from "dayjs";
+import {Appointment} from "./appointmentClass.js"
 
 export class Patient {
-    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten, naechsterTermin, terminZeit }) {
+    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten = [], termine = [] }) {
         this.vorname = vorname;
         this.nachname = nachname;
         this.versicherungsNummer = versicherungsNummer;
-        this.geburtsdatum = geburtsdatum; // erwartet ein dayjs-Objekt
+        this.geburtsdatum = geburtsdatum;
         this.id = id;
-        this.krankheiten = krankheiten || [];
-        this.naechsterTermin = naechsterTermin;
-        this.terminZeit = terminZeit; // <-- hinzugefügt
+        this.krankheiten = krankheiten;
+        this.termine = termine.map(t => t instanceof Appointment ? t : Appointment.fromJSON(t));
 
         makeAutoObservable(this);
+    }
+
+    addTermin(termin) {
+        this.termine.push(termin);
+        this.sortiereTermine();
+    }
+
+    removeTermin(terminId) {
+        this.termine = this.termine.filter(t => t.id !== terminId);
+    }
+
+    sortiereTermine() {
+        this.termine.sort((a, b) => a.date.valueOf() - b.date.valueOf());
+    }
+
+    get naechsterTermin() {
+        const jetzt = dayjs();
+        return this.termine.find(t => t.date.isAfter(jetzt));
+    }
+
+    get terminZeit() {
+        const termin = this.naechsterTermin;
+        return termin ? termin.getFormattedDate('HH:mm') : null;
     }
 
     toJSON() {
@@ -20,24 +43,14 @@ export class Patient {
             vorname: this.vorname,
             nachname: this.nachname,
             versicherungsNummer: this.versicherungsNummer,
-            geburtsdatum: this.geburtsdatum.toISOString(),
+            geburtsdatum: this.geburtsdatum,
             id: this.id,
             krankheiten: this.krankheiten,
-            naechsterTermin: this.naechsterTermin ? this.naechsterTermin.toISOString() : null,
-            terminZeit: this.terminZeit // <-- hinzugefügt
+            termine: this.termine.map(t => t.toJSON())
         };
     }
 
     static fromJSON(json) {
-        return new Patient({
-            vorname: json.vorname,
-            nachname: json.nachname,
-            versicherungsNummer: json.versicherungsNummer,
-            geburtsdatum: dayjs(json.geburtsdatum),
-            id: json.id,
-            krankheiten: json.krankheiten,
-            naechsterTermin: json.naechsterTermin ? dayjs(json.naechsterTermin) : null,
-            terminZeit: json.terminZeit // <-- hinzugefügt
-        });
+        return new Patient(json);
     }
 }

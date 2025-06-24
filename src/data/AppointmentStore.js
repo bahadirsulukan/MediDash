@@ -1,7 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { Appointment } from '../classes/appointmentClass.js';
 import dayjs from 'dayjs';
-
+import patientStore from './patientStore';
 class AppointmentStore {
     appointments = [];
 
@@ -11,65 +11,25 @@ class AppointmentStore {
     }
 
     loadInitialAppointments() {
-        const patients = [
-            {
-                id: 1,
-                vorname: 'Anna',
-                nachname: 'Müller',
-                name: 'Anna Müller',
-                versicherungsNummer: 'A123456',
-                geburtsdatum: dayjs('1990-05-12'),
-                krankheiten: ['Asthma'],
-                naechsterTermin: dayjs().add(7, 'day'),
-                terminZeit: '09:00'
-            },
-            {
-                id: 2,
-                vorname: 'Lukas',
-                nachname: 'Schmidt',
-                name: 'Lukas Schmidt',
-                versicherungsNummer: 'B654321',
-                geburtsdatum: dayjs('1985-11-23'),
-                krankheiten: ['Diabetes'],
-                naechsterTermin: dayjs().add(14, 'day'),
-                terminZeit: '10:30'
-            },
-            {
-                id: 3,
-                vorname: 'Fatima',
-                nachname: 'Alami',
-                name: 'Fatima Alami',
-                versicherungsNummer: 'C789012',
-                geburtsdatum: dayjs('1978-03-17'),
-                krankheiten: ['Bluthochdruck', 'Migräne'],
-                naechsterTermin: dayjs().add(21, 'day'),
-                terminZeit: '11:15'
-            },
-            {
-                id: 4,
-                vorname: 'Bahadir',
-                nachname: 'Sulukan',
-                name: 'Bahadir Sulukan',
-                versicherungsNummer: 'D345678',
-                geburtsdatum: dayjs('1992-08-05'),
-                krankheiten: [],
-                naechsterTermin: dayjs().add(30, 'day'),
-                terminZeit: '17:00'
-            }
-        ];
 
-        this.appointments = patients.map(
-            (patient,index) =>
-                new Appointment({
+
+        this.appointments = patientStore.patients.map((patient,index) => {
+             const appoint=    new Appointment({
                     date: index === 3
                         ? dayjs().subtract(20, 'minute')  // overdue only for index 4
                         : dayjs().add(index * 10, 'minute'),
                     patient,
                     checkedIn: false,
                     description: 'Kontrolluntersuchung',
-                    id:index,
-                })
+                    id: index,
+                });
+             patient.addTermin(appoint);
+             return appoint;
+
+
+            }
         );
+
     }
     get overdueAppointments() {
         const now = dayjs();

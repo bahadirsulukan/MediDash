@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+
 import Checkbox from '@mui/material/Checkbox';
 import "./AppointmentListOfNotAttended.css";
 import {appointmentStore} from "../data/AppointmentStore.js";
@@ -63,7 +63,7 @@ export const Appointment = observer(({ prop }) => {
                     fontSize: 22,
                     marginBottom: 4,
                 }}>
-                    {prop.patient.name}
+                    {prop.patient.vorname +" " +prop.patient.nachname}
                 </div>
 
                 <div style={{
