@@ -46,7 +46,7 @@ class AppointmentStore {
                 krankheiten: ['Bluthochdruck', 'Migräne'],
                 naechsterTermin: dayjs().add(21, 'day'),
                 terminZeit: '11:15',
-                art: 'Beratung'
+                art: 'OP-Vorbereitung'
             },
             {
                 id: 4,
@@ -58,7 +58,7 @@ class AppointmentStore {
                 krankheiten: [],
                 naechsterTermin: dayjs().add(30, 'day'),
                 terminZeit: '17:00',
-                art: 'Operation'
+                art: 'Beratung'
             }
         ];
 

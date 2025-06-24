@@ -1,11 +1,15 @@
 import { useParams } from "react-router-dom";
-import patientStore from "../data/PatientStore";
+import { appointmentStore } from "../data/AppointmentStore";
 import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "react-icons/fa";
-import "./PatientDetail.css"; // CSS nicht vergessen!
+import "./PatientDetail.css";
 
 export default function PatientDetail() {
   const { id } = useParams();
-  const patient = patientStore.patients.find(p => String(p.id) === String(id));
+  // Suche das erste Appointment mit passender Patient-ID
+  const appointment = appointmentStore.appointments.find(
+    appt => String(appt.patient.id) === String(id)
+  );
+  const patient = appointment ? appointment.patient : null;
 
   if (!patient) return <div>Patient nicht gefunden.</div>;
 
