@@ -7,11 +7,15 @@ import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import {  TextField, Button, Box, Autocomplete,} from "@mui/material";
 import { useNavigate } from "react-router-dom";
-const AddAppointment = () => {
+import {appointmentStore} from "../data/AppointmentStore";
+import { observer } from "mobx-react-lite";
+
+const AddAppointment =observer(()=>{
     const navigate = useNavigate();
     const [versicherungsIds,setVersicherungsIds] = useState(patientStore.getAllVersicherungIds());
-    const [dateTime, setDateTime] = useState(dayjs());
+    const [dateTime, setDateTime] = useState(null);
     const [selectedPatient, setSelectedPatient] = useState(null);
+    const [beschreibung, setBeschreibung] = useState("");
     return (
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <Box
@@ -27,7 +31,21 @@ const AddAppointment = () => {
             >
                 <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Termin hinzufügen</h1>
 
-                <form>
+                <form onSubmit={(e) => {
+                    e.preventDefault(); // prevents page reload
+                    if (selectedPatient && dateTime) {
+                        const patient = patientStore.getPatientByVersicherungsId(selectedPatient);
+                        const randomInt = Math.floor(Math.random() * 10000);
+                        appointmentStore.addAppointment({
+                            id: randomInt,
+                            date: dateTime,
+                            patient,
+                            description: beschreibung,
+                            checkedIn: false,
+                        });
+
+                    }
+                }}>
                     <Box mb={2}>
                         <Autocomplete
                             options={versicherungsIds}
@@ -36,7 +54,7 @@ const AddAppointment = () => {
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
-                                    label="Patientenname"
+                                    label="Versicherungsnummer"
                                     placeholder="Wähle einen Patienten"
                                 />
                             )}
@@ -64,21 +82,25 @@ const AddAppointment = () => {
                             multiline
                             rows={3}
                             variant="outlined"
+                            onChange={(e) => setBeschreibung(e.target.value)}
                         />
                     </Box>
 
-                    <Box mt={4} style={{justifyContent:"space-between",display:"flex"}}>
-                        <Button type="submit" variant="contained" color="success">
+                    <Box mt={4} style={{justifyContent: "space-between", display: "flex"}}>
+                        <Button type="submit" variant="contained" color="success"
+                                disabled={selectedPatient === null || dateTime === null}
+
+                        >
                             Termin speichern
                         </Button>
                         <Button variant="contained" color="warning" onClick={() => navigate(-1)}>
-                            Verwerfen
+                            Zurück
                         </Button>
                     </Box>
                 </form>
             </Box>
         </LocalizationProvider>
     );
-};
+})
 
 export default AddAppointment;
