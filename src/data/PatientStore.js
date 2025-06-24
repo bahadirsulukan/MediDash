@@ -37,6 +37,16 @@ class PatientStore {
 
             }),
             new Patient({
+                vorname: "Bahadir",
+                nachname: "Sul",
+                versicherungsNummer: "F767888",
+                geburtsdatum: dayjs("2000-09-09"),
+                id: 7,
+                krankheiten: [],
+                terminZeit: "17:00",
+                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 17:00`)
+            }),
+            new Patient({
                 vorname: "Jonas",
                 nachname: "Becker",
                 versicherungsNummer: "D333444",

@@ -2,20 +2,30 @@ import React, { useState } from "react";
 import "./document_list.css";
 import {
   Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
-  Paper, IconButton, Button, TextField, Stack
+  Paper, IconButton, Button, TextField, Stack, Dialog, DialogTitle, DialogContent, DialogActions, List, ListItem, ListItemButton, ListItemText
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDocuments } from "../context/DocumentsContext";
+import patientStore from "../data/PatientStore"; // Importiere PatientStore
 
 export default function DocumentList() {
   const { documents, deleteDocument } = useDocuments();
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("date");
   const [sortDir, setSortDir] = useState("desc");
+  const [deleteIdx, setDeleteIdx] = useState(null);
+  const [patientDialogOpen, setPatientDialogOpen] = useState(true); // Dialog beim Start offen
+  const [selectedPatient, setSelectedPatient] = useState(null);
+  const [patientSearch, setPatientSearch] = useState("");
 
-  const sortedDocs = [...documents].sort((a, b) => {
+  // Nur Dokumente des gewählten Patienten anzeigen
+  const patientDocs = selectedPatient
+    ? documents.filter(doc => doc.patientId === selectedPatient.id)
+    : [];
+
+  const sortedDocs = [...patientDocs].sort((a, b) => {
     if (sortBy === "name") return sortDir === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
     if (sortBy === "date") return sortDir === "asc"
       ? new Date(a.date) - new Date(b.date)
@@ -28,19 +38,53 @@ export default function DocumentList() {
   const filteredDocs = sortedDocs.filter(doc =>
     doc.name.toLowerCase().includes(search.toLowerCase()) ||
     doc.docType.toLowerCase().includes(search.toLowerCase()) ||
-    doc.patient.toLowerCase().includes(search.toLowerCase())
+    (doc.patient || "").toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <Box className="document-list-page">
+      {/* Patientenauswahl-Dialog */}
+      <Dialog open={patientDialogOpen} onClose={() => {}}>
+        <DialogTitle>Patient auswählen</DialogTitle>
+        <DialogContent>
+          <TextField
+            fullWidth
+            placeholder="Patient suchen"
+            value={patientSearch}
+            onChange={e => setPatientSearch(e.target.value)}
+            sx={{ mb: 2 }}
+            size="small"
+          />
+          <List>
+            {patientStore.patients
+              .filter(p =>
+                `${p.vorname} ${p.nachname}`.toLowerCase().includes(patientSearch.toLowerCase())
+              )
+              .map(p => (
+                <ListItem key={p.id} disablePadding>
+                  <ListItemButton
+                    selected={selectedPatient && selectedPatient.id === p.id}
+                    onClick={() => {
+                      setSelectedPatient({ id: p.id, name: `${p.vorname} ${p.nachname}` });
+                      setPatientDialogOpen(false);
+                    }}
+                  >
+                    <ListItemText primary={`${p.vorname} ${p.nachname}`} />
+                  </ListItemButton>
+                </ListItem>
+              ))}
+          </List>
+        </DialogContent>
+      </Dialog>
+
       <Typography
         variant="h5"
         color="primary"
         fontWeight={700}
-        mb={0} // Kein Abstand nach unten
+        mb={0}
         align="center"
       >
-        Dokumente
+        Dokumente {selectedPatient ? `von ${selectedPatient.name}` : ""}
       </Typography>
       <Stack direction="row" justifyContent="center" sx={{ mb: 2, mt: -2 }}>
         <TextField
@@ -116,7 +160,10 @@ export default function DocumentList() {
                   {doc.date ? new Date(doc.date).toLocaleString("de-DE") : ""}
                 </TableCell>
                 <TableCell>
-                  <IconButton color="error" onClick={() => deleteDocument(idx)}>
+                  <IconButton
+                    color="error"
+                    onClick={() => setDeleteIdx(idx)}
+                  >
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
@@ -125,6 +172,32 @@ export default function DocumentList() {
           </TableBody>
         </Table>
       </TableContainer>
+
+      {/* Bestätigungsdialog */}
+      <Dialog
+        open={deleteIdx !== null}
+        onClose={() => setDeleteIdx(null)}
+      >
+        <DialogTitle>Dokument löschen?</DialogTitle>
+        <DialogContent>
+          Möchten Sie dieses Dokument wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDeleteIdx(null)} color="primary">
+            Abbrechen
+          </Button>
+          <Button
+            onClick={() => {
+              deleteDocument(deleteIdx);
+              setDeleteIdx(null);
+            }}
+            color="error"
+            variant="contained"
+          >
+            Löschen
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }

@@ -7,15 +7,10 @@ import {
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import CloseIcon from "@mui/icons-material/Close";
 import { useDocuments } from "../context/DocumentsContext";
+import patientStore from "../data/PatientStore"; // PatientStore importieren
 
 const DOKUMENT_TYPEN = [
   "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
-];
-
-const PATIENTEN = [
-  { id: 1, name: "Anna Müller" },
-  { id: 2, name: "Lukas Schmidt" },
-  { id: 3, name: "Fatima Alami" }
 ];
 
 export default function DocumentUpload() {
@@ -23,16 +18,52 @@ export default function DocumentUpload() {
   const [step, setStep] = useState(1);
   const [files, setFiles] = useState([]);
   const [docType, setDocType] = useState("");
-  const [patient, setPatient] = useState(null);
   const [status, setStatus] = useState("");
   const [showPatientSearch, setShowPatientSearch] = useState(false);
   const [patientDialogOpen, setPatientDialogOpen] = useState(false);
   const [patientSearch, setPatientSearch] = useState("");
+  const [patient, setPatient] = useState(null);
   const { addDocument } = useDocuments();
 
   const handleFiles = (selectedFiles) => setFiles(selectedFiles);
 
   const handleFileChange = (e) => handleFiles(Array.from(e.target.files));
+
+  // Patientenauswahl-Dialog
+  const renderPatientDialog = (
+    <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)}>
+      <DialogTitle>Patient auswählen</DialogTitle>
+      <DialogContent>
+        <TextField
+          fullWidth
+          placeholder="Patient suchen"
+          value={patientSearch}
+          onChange={e => setPatientSearch(e.target.value)}
+          sx={{ mb: 2 }}
+          size="small"
+        />
+        <List>
+          {patientStore.patients
+            .filter(p =>
+              `${p.vorname} ${p.nachname}`.toLowerCase().includes(patientSearch.toLowerCase())
+            )
+            .map(p => (
+              <ListItem key={p.id} disablePadding>
+                <ListItemButton
+                  selected={patient && patient.id === p.id}
+                  onClick={() => {
+                    setPatient({ id: p.id, name: `${p.vorname} ${p.nachname}` });
+                    setPatientDialogOpen(false);
+                  }}
+                >
+                  <ListItemText primary={`${p.vorname} ${p.nachname}`} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+        </List>
+      </DialogContent>
+    </Dialog>
+  );
 
   const handleUpload = () => {
     setStatus("Hochladen...");
@@ -42,6 +73,7 @@ export default function DocumentUpload() {
           name: file.name,
           docType,
           patient: patient ? patient.name : "Unbekannt",
+          patientId: patient ? patient.id : null, // <-- Patient-ID speichern
           date: new Date().toISOString()
         });
       });
@@ -154,47 +186,7 @@ export default function DocumentUpload() {
         </>
       )}
 
-      {/* Patientenauswahl-Dialog */}
-      <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)} fullWidth maxWidth="xs">
-        <DialogTitle>
-          Patient auswählen
-          <IconButton
-            aria-label="close"
-            onClick={() => setPatientDialogOpen(false)}
-            sx={{ position: 'absolute', right: 8, top: 8 }}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent>
-          <TextField
-            fullWidth
-            placeholder="Patient suchen"
-            value={patientSearch}
-            onChange={e => setPatientSearch(e.target.value)}
-            sx={{ mb: 2 }}
-            size="small"
-          />
-          <List>
-            {PATIENTEN.filter(p =>
-              p.name.toLowerCase().includes(patientSearch.toLowerCase())
-            ).map(p => (
-              <ListItem key={p.id} disablePadding>
-                <ListItemButton
-                  selected={patient && patient.id === p.id}
-                  onClick={() => {
-                    setPatient(p);
-                    setPatientDialogOpen(false);
-                    setPatientSearch("");
-                  }}
-                >
-                  <ListItemText primary={p.name} />
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-        </DialogContent>
-      </Dialog>
+      {renderPatientDialog}
 
       {status && (
         <Alert severity={status.includes("erfolgreich") ? "success" : "info"} sx={{ mt: 3 }}>
