@@ -54,7 +54,7 @@ class AppointmentStore {
             const isToday = appt.date.isSame(this.selectedDate, 'day');
             const isOverdue = time.diff(appt.date, 'minute') > 15;
             return isToday && isOverdue && !appt.checkedIn;
-        }).sort((a, b) => a.date.valueOf() - b.date.valueOf());;
+        }).sort((a, b) => a.date.valueOf() - b.date.valueOf());
     }
 
     get overdueButCheckedInAppointments() {
@@ -69,10 +69,11 @@ class AppointmentStore {
     get notCheckedInAppointments() {
 
         return this.appointments.filter(appt => {
+            let time = new dayjs();
             const isToday = appt.date.isSame(this.selectedDate, 'day');
-            const notOverdue = this.selectedDate.diff(appt.date, 'minute') <= 15;
+            const notOverdue = time.diff(appt.date, 'minute') <= 15;
             return isToday && !appt.checkedIn && notOverdue;
-        }).sort((a, b) => a.date.valueOf() - b.date.valueOf());;
+        }).sort((a, b) => a.date.valueOf() - b.date.valueOf());
     }
     get CheckedInAppointments() {
         return this.appointments.filter(appt => {
