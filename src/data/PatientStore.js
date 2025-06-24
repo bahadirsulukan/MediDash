@@ -16,6 +16,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1985-03-12"),
                 id: 1,
                 krankheiten: ["Bluthochdruck"],
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
 
             }),
             new Patient({
@@ -25,6 +26,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1992-07-25"),
                 id: 2,
                 krankheiten: [],
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
 
             }),
             new Patient({
@@ -34,6 +36,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1978-11-03"),
                 id: 3,
                 krankheiten: ["Diabetes Typ 2"],
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
 
             }),
             new Patient({
@@ -43,8 +46,7 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-09-09"),
                 id: 7,
                 krankheiten: [],
-                terminZeit: "17:00",
-                naechsterTermin: dayjs(`${dayjs().format("YYYY-MM-DD")} 17:00`)
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Jonas",
@@ -53,7 +55,7 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-01-15"),
                 id: 4,
                 krankheiten: ["Asthma", "Heuschnupfen"],
-
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Abdelhafid",
@@ -62,7 +64,7 @@ class PatientStore {
                 geburtsdatum: dayjs("2000-09-09"),
                 id: 7,
                 krankheiten: [],
-
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Karl",
@@ -71,7 +73,7 @@ class PatientStore {
                 geburtsdatum: dayjs("1980-05-10"),
                 id: 8,
                 krankheiten: ["Migräne"],
-
+                //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             })
         ];
     }
