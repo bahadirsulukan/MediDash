@@ -10,7 +10,7 @@ export class Patient {
         this.geburtsdatum = geburtsdatum;
         this.id = id;
         this.krankheiten = krankheiten;
-        this.termine = termine.map(t => t instanceof Appointment ? t : Appointment.fromJSON(t)); // sicherstellen, dass es echte Appointment-Objekte sind
+        this.termine = termine.map(t => t instanceof Appointment ? t : Appointment.fromJSON(t));
 
         makeAutoObservable(this);
     }
