@@ -61,7 +61,7 @@ export const Appointment = observer(({ prop }) => {
                     fontWeight: "600",
                     marginBottom: 4
                 }}>
-                    {prop.patient.name}
+                    {prop.patient.vorname +" " +prop.patient.nachname}
                 </div>
 
                 <div style={{

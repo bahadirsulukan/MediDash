@@ -95,7 +95,7 @@ export const Appointment = observer(({ prop }) => {
                         marginBottom: 4,
                     }}
                 >
-                    {prop.patient.name}
+                    {prop.patient.vorname +" " +prop.patient.nachname}
                 </div>
 
                 <div
