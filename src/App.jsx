@@ -28,12 +28,13 @@ import { useDarkMode } from "./context/DarkModeContext";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import RightSidebar from './components/RightSidebar';
 import PatientDetail from "./pages/PatientDetail";
+import dayjs from "dayjs";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
     const [open, setOpen] = useState(false);
     const [rightOpen, setRightOpen] = useState(false); // <-- add this
-
+    dayjs.locale('de');
     const theme = createTheme({
       palette: {
         mode: darkMode ? "dark" : "light",

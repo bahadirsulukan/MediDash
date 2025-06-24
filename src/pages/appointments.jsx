@@ -12,8 +12,7 @@ import {appointmentStore} from "../data/AppointmentStore.js";
 import 'dayjs/locale/de';
 
 export const Appointments = observer(()=>
-
-    {    dayjs.locale('de');
+    {
         const [date,setDate] = useState(new dayjs());
 
         return(
