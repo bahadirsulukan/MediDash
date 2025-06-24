@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import patientStore from './patientStore';
 class AppointmentStore {
     appointments = [];
-
+    selectedDate = new dayjs();
     constructor() {
         makeAutoObservable(this); // Automatically makes properties observable and methods actions
         this.loadInitialAppointments();
@@ -14,7 +14,7 @@ class AppointmentStore {
 
 
         this.appointments = patientStore.patients.map((patient,index) => {
-             const appoint=    new Appointment({
+             const appoint= new Appointment({
                     date: index === 3
                         ? dayjs().subtract(20, 'minute')  // overdue only for index 4
                         : dayjs().add(index * 10, 'minute'),
@@ -32,33 +32,38 @@ class AppointmentStore {
 
     }
     get overdueAppointments() {
-        const now = dayjs();
+
         return this.appointments.filter(appt => {
-            const isToday = appt.date.isSame(now, 'day');
-            const isOverdue = now.diff(appt.date, 'minute') > 15;
+            const isToday = appt.date.isSame(this.selectedDate, 'day');
+            const isOverdue = this.selectedDate.diff(appt.date, 'minute') > 15;
             return isToday && isOverdue && !appt.checkedIn;
         });
     }
 
     get overdueButCheckedInAppointments() {
-        const now = dayjs();
+
         return this.appointments.filter(appt => {
-            const isToday = appt.date.isSame(now, 'day');
-            const isOverdue = now.diff(appt.date, 'minute') > 15;
+            const isToday = appt.date.isSame(this.selectedDate, 'day');
+            const isOverdue = this.selectedDate.diff(appt.date, 'minute') > 15;
             const checkedInAfterOverdue = appt.checkedInAt && appt.checkedInAt.isAfter(appt.date.add(15, 'minute'));
             return isToday && isOverdue && appt.checkedIn && checkedInAfterOverdue;
         });
     }
     get notCheckedInAppointments() {
-        const now = dayjs();
+
         return this.appointments.filter(appt => {
-            const isToday = appt.date.isSame(now, 'day');
-            const notOverdue = now.diff(appt.date, 'minute') <= 15;
+            const isToday = appt.date.isSame(this.selectedDate, 'day');
+            const notOverdue = this.selectedDate.diff(appt.date, 'minute') <= 15;
             return isToday && !appt.checkedIn && notOverdue;
         });
     }
     get CheckedInAppointments() {
-        return this.appointments.filter(appt => appt.checkedIn);
+        return this.appointments.filter(appt => {
+            const isToday = appt.date.isSame(this.selectedDate, 'day');
+            return appt.checkedIn && isToday;
+
+
+        });
     }
     checkIn(id) {
         const appt = this.appointments.find(a => a.id === id);

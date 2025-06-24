@@ -7,25 +7,26 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { observer } from 'mobx-react-lite';
-
+import dayjs from "dayjs";
+import {appointmentStore} from "../data/AppointmentStore.js";
+import 'dayjs/locale/de';
+dayjs.locale('de');
 export const Appointments = observer(()=>
 
     {
-        const [date,setDate] = useState(null);
+        const [date,setDate] = useState(new dayjs());
 
         return(
             <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'100%'}}>
                 <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
                     <div className={"headerList"}>
-                        <h2 style={{marginBottom:0}}>Termine Heute</h2>
-                        <p style={{fontSize:12}}>{date?.format("dddd, D MMMM YYYY")}</p>
+                        <h2>Termine von {date?.format("D MMMM YYYY")} </h2>
                     </div>
                     <AppointmentList/>
                 </div>
                 <div className={"containerList"} style={{display: 'flex', flex: 2.5, flexDirection: "column"}}>
                     <div className={"headerList"} style={{fontSize: 17}}>
-                        <h2 style={{marginBottom:0}}>Eingecheckte Personen</h2>
-                        <p style={{fontSize: 12}}>{date?.format("dddd, D MMMM YYYY")}</p>
+                        <h2 >Eingecheckte Personen</h2>
                     </div>
                     <AppointmentListOfCheckedIn/>
 
@@ -38,7 +39,7 @@ export const Appointments = observer(()=>
                                 label="Datum auswählen"
                                 onChange={(newValue) => {
                                     setDate(newValue);
-                                    console.log("Selected day:", newValue?.format("YYYY-MM-DD")); // 👈 Access the selected day
+                                    appointmentStore.selectedDate=newValue;
                                 }}
                                 slotProps={{
 
@@ -50,8 +51,7 @@ export const Appointments = observer(()=>
                     </div>
                     <div className={"containerOfDatePicker"} style={{flex: 2}}>
                         <div className={"headerList"} style={{fontSize: 17}}>
-                            <h2 style={{marginBottom:0}}>Nicht Erschienen</h2>
-                            <p style={{fontSize: 12}}>{date?.format("dddd, D MMMM YYYY")}</p>
+                            <h2>Nicht Erschienen</h2>
                         </div>
                         <AppointmentListOfNotAttended/>
                     </div>
