@@ -12,23 +12,39 @@ class AppointmentStore {
 
     loadInitialAppointments() {
 
+        patientStore.patients.forEach((patient, index) => {
+            const appoint = new Appointment({
+                date: index === 3
+                    ? dayjs().subtract(20, 'minute').add(1, 'day')  // overdue only for index 4
+                    : dayjs().add(index * 10, 'minute').add(1, 'day'),
+                patient,
+                checkedIn: false,
+                description: 'Kontrolluntersuchung',
+                id: index+100,
+            });
 
-        this.appointments = patientStore.patients.map((patient,index) => {
-             const appoint= new Appointment({
-                    date: index === 3
-                        ? dayjs().subtract(20, 'minute')  // overdue only for index 4
-                        : dayjs().add(index * 10, 'minute'),
-                    patient,
-                    checkedIn: false,
-                    description: 'Kontrolluntersuchung',
-                    id: index,
-                });
-             patient.addTermin(appoint);
-             return appoint;
+            patient.addTermin(appoint);
+            this.appointments.push(appoint);
+        });
 
 
-            }
-        );
+        patientStore.patients.forEach((patient, index) => {
+            const appoint = new Appointment({
+                date: index === 3
+                    ? dayjs().subtract(20, 'minute')  // overdue only for index 3
+                    : dayjs().add(index * 10, 'minute'),
+                patient,
+                checkedIn: false,
+                description: 'Kontrolluntersuchung',
+                id: index,
+            });
+
+            patient.addTermin(appoint);
+            this.appointments.push(appoint);
+        });
+
+
+
 
     }
     get overdueAppointments() {
