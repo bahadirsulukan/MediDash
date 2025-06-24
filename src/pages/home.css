@@ -222,3 +222,8 @@ html, body {
     grid-row:    auto;
   }
 }
+
+.art {
+  color: inherit !important;
+  font-weight: 700;
+}

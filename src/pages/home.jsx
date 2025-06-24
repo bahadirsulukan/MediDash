@@ -25,20 +25,16 @@ export const TodayAppointments = observer(() => {
   function getTimeDiffText(termin) {
     const diffMs = dayjs(termin).diff(now);
     if (diffMs < 0) {
-      return (
-        <span style={{ color: "red", fontWeight: 500 }}>
-          Termin vorbei
-        </span>
-      );
+      return "Termin vorbei";
     }
     const totalSeconds = Math.floor(diffMs / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
-    return (
-      <span style={{ color: "#888", fontWeight: 500 }}>
-        {minutes} Min {seconds < 10 ? "0" : ""}{seconds} Sek
-      </span>
-    );
+    if (hours > 0) {
+      return `${hours} Std ${minutes < 10 ? "0" : ""}${minutes} Min ${seconds < 10 ? "0" : ""}${seconds} Sek`;
+    }
+    return `${minutes} Min ${seconds < 10 ? "0" : ""}${seconds} Sek`;
   }
 
   return (
@@ -59,7 +55,7 @@ export const TodayAppointments = observer(() => {
       }}>
         <span style={{ flex: 1, textAlign: "left" }}>Name</span>
         <span style={{ flex: 2, textAlign: "center" }}>Terminzeit</span>
-        <span style={{ flex: 1, textAlign: "right" }}>Krankheiten</span>
+        <span style={{ flex: 1, textAlign: "right" }}>Art des Termins</span>
         <span style={{ width: 32 }}></span>
       </div>
       <div className="appointments-list">
@@ -94,20 +90,47 @@ export const TodayAppointments = observer(() => {
               <span
                 className="termin-zeit"
                 style={{
-                  color: appointment.date.diff(now, "minute") < 0 ? "red" : "#888",
+                  color:
+                    appointment.date.diff(now, "minute") < 0
+                      ? "red"
+                      : "green", // Noch nicht vorbei: grün
                   fontSize: "1.1rem"
                 }}
               >
                 {appointment.date.format("HH:mm")}
               </span>
-              <span>
+              <span
+                style={{
+                  color:
+                    appointment.date.diff(now, "minute") < 0
+                      ? "red"
+                      : "green", // Noch nicht vorbei: grün
+                  fontWeight: 500
+                }}
+              >
                 {getTimeDiffText(appointment.date)}
               </span>
             </span>
-            <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
-              {appointment.patient.krankheiten && appointment.patient.krankheiten.length > 0
-                ? appointment.patient.krankheiten.join(", ")
-                : "Keine Krankheiten"}
+            {/* Art des Termins im Dashboard-Farbstil */}
+            <span
+              style={{
+                flex: 1,
+                textAlign: "right",
+                fontWeight: 700,
+                fontSize: "1.15rem",
+                color:
+                  appointment.art === "Operation"
+                    ? "#e74c3c"
+                    : appointment.art === "Impfung"
+                    ? "#27ae60"
+                    : appointment.art === "Beratung"
+                    ? "#2980b9"
+                    : appointment.art === "Kontrolle"
+                    ? "#f1c40f"
+                    : "#888"
+              }}
+            >
+              {appointment.art || appointment.patient.art || "—"}
             </span>
             <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
           </div>
@@ -265,3 +288,10 @@ export default function Home() {
     </div>
   );
 }
+
+/* CSS-in-JS für die .art-Klasse */
+const styles = {
+  art: {
+    color: "inherit !important"
+  }
+};

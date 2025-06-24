@@ -21,7 +21,8 @@ class AppointmentStore {
                 geburtsdatum: dayjs('1990-05-12'),
                 krankheiten: ['Asthma'],
                 naechsterTermin: dayjs().add(7, 'day'),
-                terminZeit: '09:00'
+                terminZeit: '09:00',
+                art: 'Kontrolle'
             },
             {
                 id: 2,
@@ -32,7 +33,8 @@ class AppointmentStore {
                 geburtsdatum: dayjs('1985-11-23'),
                 krankheiten: ['Diabetes'],
                 naechsterTermin: dayjs().add(14, 'day'),
-                terminZeit: '10:30'
+                terminZeit: '10:30',
+                art: 'Impfung'
             },
             {
                 id: 3,
@@ -43,7 +45,8 @@ class AppointmentStore {
                 geburtsdatum: dayjs('1978-03-17'),
                 krankheiten: ['Bluthochdruck', 'Migräne'],
                 naechsterTermin: dayjs().add(21, 'day'),
-                terminZeit: '11:15'
+                terminZeit: '11:15',
+                art: 'Beratung'
             },
             {
                 id: 4,
@@ -54,20 +57,22 @@ class AppointmentStore {
                 geburtsdatum: dayjs('1992-08-05'),
                 krankheiten: [],
                 naechsterTermin: dayjs().add(30, 'day'),
-                terminZeit: '17:00'
+                terminZeit: '17:00',
+                art: 'Operation'
             }
         ];
 
         this.appointments = patients.map(
-            (patient,index) =>
+            (patient, index) =>
                 new Appointment({
                     date: index === 3
-                        ? dayjs().subtract(20, 'minute')  // overdue only for index 4
+                        ? dayjs().subtract(20, 'minute')
                         : dayjs().add(index * 10, 'minute'),
                     patient,
                     checkedIn: false,
                     description: 'Kontrolluntersuchung',
-                    id:index,
+                    id: index,
+                    art: patient.art // Art auch im Appointment speichern
                 })
         );
     }
