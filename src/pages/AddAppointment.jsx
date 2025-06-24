@@ -1,7 +1,6 @@
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import {useState} from "react";
-import dayjs from "dayjs";
 import patientStore from "../data/PatientStore.js"
 import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
