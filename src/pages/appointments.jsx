@@ -11,15 +11,23 @@ import dayjs from "dayjs";
 import {appointmentStore} from "../data/AppointmentStore.js";
 import 'dayjs/locale/de';
 
+import 'dayjs/locale/de';
+
 export const Appointments = observer(()=>
     {
+        dayjs.locale('de');
         const [date,setDate] = useState(new dayjs());
 
         return(
             <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'100%'}}>
                 <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
                     <div className={"headerList"} style={{fontSize:18}}>
-                        <h2>Termine von {date?.format("D MMMM YYYY")} </h2>
+                        <h2>Termine von <p style={{  // light red background
+                            color: '#c0392b',             // muted red text
+                            fontWeight: '600',
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            fontFamily: 'sans-serif',display:"inline"}}>{dayjs(date)?.format("D MMMM YYYY")}</p> </h2>
                     </div>
                     <AppointmentList/>
                 </div>

@@ -34,7 +34,6 @@ function App() {
     const { darkMode, setDarkMode } = useDarkMode();
     const [open, setOpen] = useState(false);
     const [rightOpen, setRightOpen] = useState(false); // <-- add this
-    dayjs.locale('de');
     const theme = createTheme({
       palette: {
         mode: darkMode ? "dark" : "light",
