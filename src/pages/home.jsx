@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import dayjs from "dayjs";
-import patientStore from "../data/PatientStore";
+import { appointmentStore } from "../data/AppointmentStore"; // <-- use appointmentStore
 import './home.css';
 
 export const TodayAppointments = observer(() => {
@@ -16,13 +16,10 @@ export const TodayAppointments = observer(() => {
     return () => clearInterval(interval);
   }, []);
 
-  // Only show patients with an appointment today
-  const todaysPatients = patientStore.patients
-    .filter(patient =>
-      patient.naechsterTermin &&
-      dayjs(patient.naechsterTermin).isSame(today, "day")
-    )
-    .sort((a, b) => dayjs(a.naechsterTermin).valueOf() - dayjs(b.naechsterTermin).valueOf());
+  // Only show appointments for today
+  const todaysAppointments = appointmentStore.appointments
+    .filter(appt => appt.date.isSame(today, "day"))
+    .sort((a, b) => a.date.valueOf() - b.date.valueOf());
 
   // Hilfsfunktion für Zeitdifferenz
   function getTimeDiffText(termin) {
@@ -66,11 +63,11 @@ export const TodayAppointments = observer(() => {
         <span style={{ width: 32 }}></span>
       </div>
       <div className="appointments-list">
-        {todaysPatients.map((patient) => (
-          <div className="appointment-row" key={patient.id}>
+        {todaysAppointments.map((appointment) => (
+          <div className="appointment-row" key={appointment.id}>
             <button
               className="name-link"
-              onClick={() => navigate(`/patient/${patient.id}`)}
+              onClick={() => navigate(`/patient/${appointment.patient.id}`)}
               style={{
                 background: "none",
                 border: "none",
@@ -83,7 +80,9 @@ export const TodayAppointments = observer(() => {
                 textAlign: "left"
               }}
             >
-              {patient.vorname} {patient.nachname}
+              {appointment.patient.vorname
+                ? `${appointment.patient.vorname} ${appointment.patient.nachname}`
+                : appointment.patient.name}
             </button>
             <span style={{
               flex: 2,
@@ -95,19 +94,19 @@ export const TodayAppointments = observer(() => {
               <span
                 className="termin-zeit"
                 style={{
-                  color: patient.naechsterTermin && dayjs(patient.naechsterTermin).diff(now, "minute") < 0 ? "red" : "#888",
+                  color: appointment.date.diff(now, "minute") < 0 ? "red" : "#888",
                   fontSize: "1.1rem"
                 }}
               >
-                {patient.naechsterTermin ? dayjs(patient.naechsterTermin).format("HH:mm") : ""}
+                {appointment.date.format("HH:mm")}
               </span>
               <span>
-                {getTimeDiffText(patient.naechsterTermin)}
+                {getTimeDiffText(appointment.date)}
               </span>
             </span>
             <span className="krankheiten" style={{ flex: 1, textAlign: "right" }}>
-              {Array.isArray(patient.krankheiten) && patient.krankheiten.length > 0
-                ? patient.krankheiten.join(", ")
+              {appointment.patient.krankheiten && appointment.patient.krankheiten.length > 0
+                ? appointment.patient.krankheiten.join(", ")
                 : "Keine Krankheiten"}
             </span>
             <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
