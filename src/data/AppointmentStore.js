@@ -66,7 +66,10 @@ class AppointmentStore {
     }
 
     addAppointment(apptData) {
-        this.appointments.push(new Appointment(apptData));
+        let appoi = new Appointment(apptData);
+        this.appointments.push(appoi);
+        appoi.patient.addTermin(appoi);
+
     }
     deleteAppointment(id) {
         this.appointments = this.appointments.filter(appt => appt.id !== id);
