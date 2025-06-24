@@ -80,7 +80,7 @@ class AppointmentStore {
             return appt.checkedIn && isToday;
 
 
-        }).sort((a, b) => a.date.valueOf() - b.date.valueOf());
+        })
     }
     checkIn(id) {
         const appt = this.appointments.find(a => a.id === id);
