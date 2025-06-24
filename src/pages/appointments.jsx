@@ -10,16 +10,16 @@ import { observer } from 'mobx-react-lite';
 import dayjs from "dayjs";
 import {appointmentStore} from "../data/AppointmentStore.js";
 import 'dayjs/locale/de';
-dayjs.locale('de');
+
 export const Appointments = observer(()=>
 
-    {
+    {    dayjs.locale('de');
         const [date,setDate] = useState(new dayjs());
 
         return(
             <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'100%'}}>
                 <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
-                    <div className={"headerList"}>
+                    <div className={"headerList"} style={{fontSize:18}}>
                         <h2>Termine von {date?.format("D MMMM YYYY")} </h2>
                     </div>
                     <AppointmentList/>
