@@ -25,7 +25,7 @@ export const Appointments = observer(()=>
                     <AppointmentList/>
                 </div>
                 <div className={"containerList"} style={{display: 'flex', flex: 2.5, flexDirection: "column"}}>
-                    <div className={"headerList"} style={{fontSize: 17}}>
+                    <div className={"headerList"} style={{fontSize: 14}}>
                         <h2 >Eingecheckte Personen</h2>
                     </div>
                     <AppointmentListOfCheckedIn/>
@@ -50,7 +50,7 @@ export const Appointments = observer(()=>
                         </LocalizationProvider>
                     </div>
                     <div className={"containerOfDatePicker"} style={{flex: 2}}>
-                        <div className={"headerList"} style={{fontSize: 17}}>
+                        <div className={"headerList"} style={{fontSize: 14}}>
                             <h2>Nicht Erschienen</h2>
                         </div>
                         <AppointmentListOfNotAttended/>
