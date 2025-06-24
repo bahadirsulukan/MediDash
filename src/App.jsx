@@ -28,7 +28,7 @@ import { useDarkMode } from "./context/DarkModeContext";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import RightSidebar from './components/RightSidebar';
 import PatientDetail from "./pages/PatientDetail";
-import dayjs from "dayjs";
+import AddAppointment from "./pages/AddAppointment";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
@@ -136,6 +136,7 @@ function App() {
                         <Route path="/document-upload" element={<DocumentUpload />} />
                         <Route path="/documents" element={<DocumentList />} />
                         <Route path="/patient/:id" element={<PatientDetail />} />
+                        <Route path="/add-appointment" element={<AddAppointment />} />
                     </Routes>
                 </Box>
                 <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />

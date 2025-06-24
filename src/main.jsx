@@ -4,7 +4,9 @@ import App from "./App";
 import { DocumentsProvider } from "./context/DocumentsContext";
 import { DarkModeProvider } from "./context/DarkModeContext";
 import "./index.css";
-
+import dayjs from 'dayjs';
+import 'dayjs/locale/de';
+dayjs.locale("de");
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <DarkModeProvider>
