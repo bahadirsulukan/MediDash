@@ -41,37 +41,37 @@ class PatientStore {
             }),
             new Patient({
                 vorname: "Bahadir",
-                nachname: "Sul",
-                versicherungsNummer: "F767888",
+                nachname: "Sulukan",
+                versicherungsNummer: "D7678896",
                 geburtsdatum: dayjs("2000-09-09"),
-                id: 7,
+                id: 4,
                 krankheiten: [],
                 //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Jonas",
                 nachname: "Becker",
-                versicherungsNummer: "D333444",
+                versicherungsNummer: "F333444",
                 geburtsdatum: dayjs("2000-01-15"),
-                id: 4,
+                id: 5,
                 krankheiten: ["Asthma", "Heuschnupfen"],
                 //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Abdelhafid",
                 nachname: "Mrhailaf",
-                versicherungsNummer: "F767888",
+                versicherungsNummer: "G767888",
                 geburtsdatum: dayjs("2000-09-09"),
-                id: 7,
+                id: 6,
                 krankheiten: [],
                 //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             }),
             new Patient({
                 vorname: "Karl",
                 nachname: "Muster",
-                versicherungsNummer: "G999999",
+                versicherungsNummer: "H999999",
                 geburtsdatum: dayjs("1980-05-10"),
-                id: 8,
+                id: 7,
                 krankheiten: ["Migräne"],
                 //Termine Hinzufügen könnt ihr auch durch eine Methode in patient
             })
