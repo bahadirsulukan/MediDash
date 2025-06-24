@@ -34,8 +34,9 @@ class AppointmentStore {
     get overdueAppointments() {
 
         return this.appointments.filter(appt => {
+            let time = new dayjs();
             const isToday = appt.date.isSame(this.selectedDate, 'day');
-            const isOverdue = this.selectedDate.diff(appt.date, 'minute') > 15;
+            const isOverdue = time.diff(appt.date, 'minute') > 15;
             return isToday && isOverdue && !appt.checkedIn;
         });
     }
