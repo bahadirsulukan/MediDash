@@ -1,27 +1,73 @@
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import {useState} from "react";
+import dayjs from "dayjs";
+
+import React from "react";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
+
 const AddAppointment = () => {
+    const [dateTime, setDateTime] = useState(dayjs());
+
     return (
-        <div className="page-container">
-            <h1>Termin hinzufügen</h1>
-            <form>
-                <div>
-                    <label>Patientenname:</label>
-                    <input type="text" placeholder="Name des Patienten" />
-                </div>
-                <div>
-                    <label>Datum:</label>
-                    <input type="date" />
-                </div>
-                <div>
-                    <label>Uhrzeit:</label>
-                    <input type="time" />
-                </div>
-                <div>
-                    <label>Beschreibung:</label>
-                    <textarea placeholder="Beschreibung des Termins"></textarea>
-                </div>
-                <button type="submit">Termin speichern</button>
-            </form>
-        </div>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <Box
+                sx={{
+                    maxWidth: 600,
+                    mx: "auto",
+                    mt: 6,
+                    p: 4,
+                    boxShadow: 3,
+                    borderRadius: 2,
+                    backgroundColor: "#fff",
+                }}
+            >
+                <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Termin hinzufügen</h1>
+
+                <form>
+                    <Box mb={2}>
+                        <TextField
+                            fullWidth
+                            label="Patientenname"
+                            placeholder="Name des Patienten"
+                            variant="outlined"
+                        />
+                    </Box>
+
+                    <Box mb={2}>
+                        <DateTimePicker
+                            label="Datum & Uhrzeit"
+                            value={dateTime}
+                            onChange={(newValue) => setDateTime(newValue)}
+                            minutesStep={30}
+                            renderInput={(params) => (
+                                <TextField fullWidth {...params} />
+                            )}
+                        />
+                    </Box>
+
+                    <Box mb={2}>
+                        <TextField
+                            fullWidth
+                            label="Beschreibung"
+                            placeholder="Beschreibung des Termins"
+                            multiline
+                            rows={3}
+                            variant="outlined"
+                        />
+                    </Box>
+
+                    <Box mt={4}>
+                        <Button type="submit" variant="contained" color="success">
+                            Termin speichern
+                        </Button>
+                    </Box>
+                </form>
+            </Box>
+        </LocalizationProvider>
     );
 };
 
