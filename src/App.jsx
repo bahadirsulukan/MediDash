@@ -114,7 +114,13 @@ function App() {
                         <Route
                             path="/appointments"
                             element={
-                                <div style={{ flex: 1, width: '100%', height: '100vh', marginLeft: 0 }}>
+                                <div style={{
+                                    flex: 1,
+                                    width: '100%',
+                                    height: '100vh',
+                                    marginLeft: 0,
+                                    marginTop: '85px'
+                                }}>
                                     <Appointments />
                                 </div>
                             }
