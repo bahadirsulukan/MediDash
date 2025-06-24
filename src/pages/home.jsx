@@ -198,7 +198,7 @@ export function OpenTasks() {
 
   return (
     <div className="dashboard-card offene-aufgaben-card">
-      <h2>Offene Aufgaben</h2>
+      <h2>To-Do List</h2>
       <ul className="tasks-list">
         {tasks.map((task, idx) => (
           <li key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

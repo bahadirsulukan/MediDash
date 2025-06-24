@@ -165,15 +165,69 @@ html, body {
   margin-top: 8px;
 }
 .task-input {
-  flex:          1;
-  padding:       6px 12px;
-  border:        1.5px solid #bdbdbd;
+  flex: 1;
+  padding: 6px 12px;
+  border: 1.5px solid #bdbdbd;
   border-radius: 12px;
-  font-size:     1rem;
+  font-size: 1rem;
+  background: #EFEFEF;      /* gleiche Farbe wie das Dashboard-Panel */
+  color: #222;
+  transition: border 0.2s;
+}
+.task-input:focus {
+  border: 1.5px solid #1ccfcf;
+  outline: none;
+  background: #fff;
 }
 .task-add-btn {
-  padding:   0 16px;
-  height:    36px;
+  padding: 0 12px;
+  height: 38px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 8px;
+  background: #1ccfcf;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-add-btn:hover, .task-add-btn:focus {
+  background: #17b3b3;
+}
+
+/* Make delete button smaller and more subtle */
+.task-delete-btn {
+  background: #fff;
+  color: #1ccfcf;
+  border: 2px solid #1ccfcf;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-left: 8px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.task-delete-btn:hover, .task-delete-btn:focus {
+  background: #e6fcfc;
+  border-color: #17b3b3;
+  color: #17b3b3;
+}
+.task-delete-btn span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
   font-size: 1.2rem;
 }
 
