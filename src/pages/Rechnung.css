@@ -1,181 +1,42 @@
-* { box-sizing: border-box; }
-
-.rechnung-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 32px;
-  align-items: flex-start;
-  padding: 20px;
-}
-
-.rechnung-main {
-  width: 100%;
-}
-
-.rechnung-sidebar {
+/* Styles für RechnungList */
+.document-list-page {
+  max-width: 1200px;
+  min-height: 700px;
+  margin: 100px auto 0 auto;
+  padding: 80px 64px 72px 64px;
+  background: #f7f7f7;
+  border-radius: 40px;
+  box-shadow: 0 12px 60px rgba(0,0,0,0.12);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  justify-content: center;
+  color: #222;
 }
 
-.rechnung-sidebar .dashboard-card {
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-  padding: 20px;
-}
-
-/* Formular & Layout */
-.rechnung-page {
-  padding: 1.5rem;
-  font-family: sans-serif;
+.document-list-searchfield {
+  width: 600px;
   max-width: 100%;
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  border-radius: 18px;
+  background: #fafdff;
+  box-shadow: 0 2px 12px rgba(28, 207, 207, 0.10);
 }
 
-.form-row {
-  display: block;
-  background-color: white;
-  margin: 30px auto 20px;
-  border-radius: 20px;
-  box-shadow: 0 2px 25px rgb(0 0 0 / 20%);
-  padding: 20px;
-  width: fit-content;
-  justify-items: center;
-  transform: .5s;
+.document-list-tablecontainer {
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  background: #fff;
 }
 
-.ml { margin-right: 10px; }
-
-input[type="text"],
-input[type="date"],
-.search {
-  padding: 0.5rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  width: 500px;
-  transition: 0.5s;
+.document-list-tablecontainer .MuiButton-root {
+  border-radius: 18px !important;
+  color: #1ccfcf;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s;
 }
 
-input[type="file"] {
-  padding: 0.4rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  width: 500px;
-}
-
-button {
+.document-list-tablecontainer .MuiButton-root:hover {
   background: #1ccfcf;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-}
-
-.bg-g { background-color: #1ccfcf; }
-
-button:hover { background-color: #17b3b3; }
-
-.rechnungs-anzeige {
-  margin-top: 2rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
-  gap: 40px;
-  align-items: center;
-}
-
-.rechnung-pdf-box {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 1rem;
-  box-shadow: 0 2px 25px rgb(0 0 0 / 20%);
-  max-width: 900px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.rechnung-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.rechnung-preview {
-  display: block;
-  margin: 0 auto;
-  width: 100%;
-  max-width: 800px;
-  height: 300px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.text-center { text-align: center; }
-
-.name {
-  border: 1px solid #ccc;
-  outline: none;
-  border-radius: 6px;
-  padding-left: 5px;
-}
-
-.name:focus {
-  width: 300px;
-  border-color: #1ccfcf;
-}
-
-.name:focus::placeholder { opacity: 0; }
-
-.display-block { display: block; }
-
-.padding {
-  margin-bottom: 10px;
-  padding: 5px 10px;
-  width: 500px;
-  transition: .5s;
-}
-
-.mt-10 { margin-top: -10px; }
-
-.pdf-thumbnail {
-  text-align: center;
-  cursor: pointer;
-  padding-top: 10px;
-}
-
-.pdf-thumbnail img {
-  width: 80px;
-  height: auto;
-  transition: transform 0.2s;
-}
-
-.pdf-thumbnail:hover img {
-  transform: scale(1.1);
-}
-
-.pdf-open-hint {
-  font-size: 0.9rem;
-  color: #333;
-  margin-top: 0.5rem;
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .rechnung-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .rechnung-sidebar {
-    flex-direction: column;
-    margin-top: 30px;
-    justify-items: center;
-  }
-
-  .rechnungs-anzeige {
-    display: flex;
-    flex-direction: column;
-  }
+  color: #fff;
 }

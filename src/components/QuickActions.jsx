@@ -11,13 +11,16 @@ export default function QuickActions() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <button onClick={() => navigate("/add-patient")} className="rs-quick-btn">Patient hinzufügen</button>
         <button onClick={() => navigate("/add-appointment")} className="rs-quick-btn">Termin hinzufügen</button>
-        <button className="rs-quick-btn">Rechnung hinzufügen</button>
+        <button  onClick={() => navigate("/rechnung-upload")} className="rs-quick-btn">Rechnung hinzufügen</button>
         <button
           className="rs-quick-btn"
           onClick={() => navigate("/document-upload")}
         >
           Dokument Scannnen
         </button>
+        
+        
+
         <button
           className="rs-quick-btn"
           onClick={() => navigate("/lab-request")}
