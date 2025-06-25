@@ -1,8 +1,8 @@
 .document-list-page {
-  max-width: 1200px;
-  min-height: 700px;
-  margin: 100px auto 0 auto;
-  padding: 64px 48px 56px 48px;
+  max-width: 1400px;      /* vorher z.B. 1200px */
+  min-height: 900px;      /* vorher z.B. 700px */
+  margin: 60px auto 0 auto;
+  padding: 64px 48px 64px 48px;
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
@@ -221,6 +221,9 @@
 }
 
 .document-list-tablecontainer {
+  max-height: 600px;      /* maximale Höhe, nach Bedarf anpassen */
+  overflow-y: auto;       /* vertikales Scrollen aktivieren */
+  min-width: 1100px;
   border-radius: 14px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   background: #fff;
@@ -228,7 +231,15 @@
 
 .document-list-tablecontainer th,
 .document-list-tablecontainer td {
-  border-radius: 14px;
+  border-radius: 0 !important;
+}
+
+.document-list-tablecontainer thead th,
+.document-list-tablecontainer .MuiTableHead-root th {
+  position: sticky;
+  top: 0;
+  background: #fff;   /* Hintergrund jetzt weiß */
+  z-index: 2;
 }
 
 .document-list-searchfield {
@@ -308,4 +319,67 @@
 .document-list-tablecontainer .MuiButton-root[aria-pressed="true"] {
   color: #fff !important;
   background: #1ccfcf !important;
+}
+
+/* Tabellenzeile beim Hover wie ein Block ohne Zwischenräume */
+.document-list-tablecontainer tr:hover,
+.document-list-tablecontainer .MuiTableRow-hover:hover {
+  background-color: #1ccfcf !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.document-list-tablecontainer tr:hover td,
+.document-list-tablecontainer .MuiTableRow-hover:hover td {
+  background-color: #1ccfcf !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+
+/* Optional: Abstand zwischen den Zellen beim Hover entfernen */
+.document-list-tablecontainer td {
+  transition: none !important;
+  /* border-radius: 14px;  // nur wenn du es sonst brauchst */
+}
+
+/* Optional: Entferne border-spacing, falls noch vorhanden */
+.document-list-tablecontainer table {
+  border-spacing: 0 !important;
+  border-collapse: separate !important;
+}
+
+.document-list-searchbar {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0 2.5rem 0;
+}
+
+.document-list-search {
+  background: #f9fcfd;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  width: 100%;
+  max-width: 500px;
+}
+
+.document-list-search .MuiInputBase-root {
+  border-radius: 16px;
+  background: transparent;
+}
+
+.document-list-search .MuiInputAdornment-root .MuiSvgIcon-root {
+  color: #5fd1d8; /* Türkis wie im Screenshot */
+  font-size: 2rem;
+}
+
+.document-list-search input {
+  font-size: 1.2rem;
+  padding: 0.8rem 1rem;
+  color: #888;
+}
+
+.restore-btn:hover .MuiSvgIcon-root {
+  color: #2ec4b6 !important; /* kräftiges Türkis/Grün, gut sichtbar */
+  transition: color 0.2s;
 }

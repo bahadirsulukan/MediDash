@@ -1,8 +1,8 @@
 .document-upload-page {
-  max-width: 1200px;
-  min-height: 700px;
-  margin: 100px auto 0 auto;
-  padding: 80px 64px 72px 64px;
+  max-width: 1400px;      /* vorher 1200px */
+  min-height: 900px;      /* vorher 700px */
+  margin: 60px auto 0 auto;
+  padding: 96px 80px 96px 80px; /* mehr Innenabstand */
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);

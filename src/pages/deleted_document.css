@@ -1,0 +1,5 @@
+/* IconButton für Wiederherstellen */
+.restore-btn:hover .MuiSvgIcon-root {
+  color: #ffffff; /* z.B. ein schönes Grün */
+  transition: color 0.2s;
+}

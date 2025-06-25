@@ -67,22 +67,29 @@ export default function DocumentUpload() {
 
   const handleUpload = () => {
     setStatus("Hochladen...");
-    setTimeout(() => {
-      files.forEach(file => {
+    let uploads = 0;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
         addDocument({
           name: file.name,
           docType,
           patient: patient ? patient.name : "Unbekannt",
-          patientId: patient ? patient.id : null, // <-- Patient-ID speichern
-          date: new Date().toISOString()
+          patientId: patient ? patient.id : null,
+          date: new Date().toISOString(),
+          url: e.target.result // <-- Datei als Data-URL speichern!
         });
-      });
-      setStatus("Upload erfolgreich!");
-      setFiles([]);
-      setDocType("");
-      setPatient(null);
-      setStep(1);
-    }, 1200);
+        uploads++;
+        if (uploads === files.length) {
+          setStatus("Upload erfolgreich!");
+          setFiles([]);
+          setDocType("");
+          setPatient(null);
+          setStep(1);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
   };
 
   return (

@@ -29,6 +29,7 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import RightSidebar from './components/RightSidebar';
 import PatientDetail from "./pages/PatientDetail";
 import AddAppointment from "./pages/AddAppointment";
+import DeletedDocuments from "./pages/deleted_documents";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
@@ -137,6 +138,7 @@ function App() {
                         <Route path="/documents" element={<DocumentList />} />
                         <Route path="/patient/:id" element={<PatientDetail />} />
                         <Route path="/add-appointment" element={<AddAppointment />} />
+                        <Route path="/deleted-documents" element={<DeletedDocuments />} />
                     </Routes>
                 </Box>
                 <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />

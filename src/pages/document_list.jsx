@@ -1,14 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./document_list.css";
 import {
   Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
-  Paper, IconButton, Button, TextField, Stack, Dialog, DialogTitle, DialogContent, DialogActions, List, ListItem, ListItemButton, ListItemText
+  Paper, IconButton, Button, TextField, Stack, Dialog, DialogTitle, DialogContent, DialogActions, List, ListItem, ListItemButton, ListItemText,
+  MenuItem, FormControl, InputLabel, Select, Tooltip // Tooltip hier ergänzen
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDocuments } from "../context/DocumentsContext";
 import patientStore from "../data/PatientStore"; // Importiere PatientStore
+import { useNavigate } from "react-router-dom";
+import CloseIcon from "@mui/icons-material/Close";
+import Autocomplete from "@mui/material/Autocomplete";
+import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
+
+const DOKUMENT_TYPEN = [
+  "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
+];
 
 export default function DocumentList() {
   const { documents, deleteDocument } = useDocuments();
@@ -19,6 +28,11 @@ export default function DocumentList() {
   const [patientDialogOpen, setPatientDialogOpen] = useState(true); // Dialog beim Start offen
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [patientSearch, setPatientSearch] = useState("");
+  const [openDoc, setOpenDoc] = useState(null);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+  const [editValues, setEditValues] = useState({});
+  const navigate = useNavigate();
 
   // Nur Dokumente des gewählten Patienten anzeigen
   const patientDocs = selectedPatient
@@ -41,10 +55,60 @@ export default function DocumentList() {
     (doc.patient || "").toLowerCase().includes(search.toLowerCase())
   );
 
+  useEffect(() => {
+    if (openDoc) {
+      setEditValues({
+        name: openDoc.name || "",
+        docType: openDoc.docType || "", // <-- immer setzen!
+        patient: openDoc.patient || "",
+        patientId: openDoc.patientId || "",
+        date: openDoc.date ? new Date(openDoc.date).toISOString().slice(0, 16) : "",
+      });
+      setEditMode(false);
+    }
+  }, [openDoc]);
+
+  const handleEditChange = (field, value) => {
+    setEditValues(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSaveEdit = () => {
+    const idx = documents.findIndex(doc => doc === openDoc);
+    if (idx !== -1) {
+      // Ursprüngliche Dateiendung extrahieren
+      const originalExtension = openDoc.name.includes(".")
+        ? openDoc.name.substring(openDoc.name.lastIndexOf("."))
+        : "";
+
+      // Prüfen, ob der neue Name eine Endung hat
+      let newName = editValues.name;
+      if (!newName.toLowerCase().endsWith(originalExtension.toLowerCase())) {
+        newName += originalExtension;
+      }
+
+      documents[idx] = {
+        ...openDoc,
+        ...editValues,
+        name: newName, // Name ggf. mit Endung
+        docType: editValues.docType || openDoc.docType,
+        date: new Date(editValues.date).toISOString(),
+      };
+      // Falls du eine updateDocument-Funktion hast, nutze diese!
+    }
+    setOpenDoc(null);
+    setEditMode(false);
+  };
+
   return (
     <Box className="document-list-page">
       {/* Patientenauswahl-Dialog */}
-      <Dialog open={patientDialogOpen} onClose={() => {}}>
+      <Dialog
+        open={patientDialogOpen}
+        onClose={() => {
+          setPatientDialogOpen(false);
+          navigate("/"); // Zur Dashboard-Seite weiterleiten
+        }}
+      >
         <DialogTitle>Patient auswählen</DialogTitle>
         <DialogContent>
           <TextField
@@ -152,14 +216,21 @@ export default function DocumentList() {
           </TableHead>
           <TableBody>
             {filteredDocs.map((doc, idx) => (
-              <TableRow key={idx}>
+              <TableRow
+                key={idx}
+                hover
+                style={{ cursor: "pointer" }}
+                onClick={() => setOpenDoc(doc)}
+              >
                 <TableCell>{doc.name}</TableCell>
                 <TableCell>{doc.docType}</TableCell>
                 <TableCell>{doc.patient}</TableCell>
                 <TableCell>
                   {doc.date ? new Date(doc.date).toLocaleString("de-DE") : ""}
                 </TableCell>
-                <TableCell>
+                <TableCell
+                  onClick={e => e.stopPropagation()} // verhindert, dass beim Löschen der Dialog aufgeht
+                >
                   <IconButton
                     color="error"
                     onClick={() => setDeleteIdx(idx)}
@@ -173,7 +244,143 @@ export default function DocumentList() {
         </Table>
       </TableContainer>
 
-      {/* Bestätigungsdialog */}
+      {/* Dokument-Detail-Dialog */}
+      <Dialog open={!!openDoc} onClose={() => setOpenDoc(null)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pr: 6 }}>
+          <span>Dokumentdetails</span>
+          <span>
+            <IconButton
+              aria-label="delete"
+              color="error"
+              onClick={() => setConfirmDeleteOpen(true)}
+              sx={{ mr: 1 }}
+            >
+              <DeleteIcon />
+            </IconButton>
+            <IconButton
+              aria-label="close"
+              onClick={() => setOpenDoc(null)}
+            >
+              <CloseIcon />
+            </IconButton>
+          </span>
+        </DialogTitle>
+        <DialogContent dividers>
+          {openDoc && (
+            <div>
+              {editMode ? (
+                <>
+                  <TextField
+                    label="Name"
+                    value={editValues.name}
+                    onChange={e => handleEditChange("name", e.target.value)}
+                    fullWidth
+                    sx={{ mb: 2 }}
+                  />
+                  {/* Dokument-Typ nur anzeigen, nicht bearbeitbar */}
+                  <TextField
+                    label="Typ"
+                    value={editValues.docType}
+                    fullWidth
+                    sx={{ mb: 2 }}
+                    InputProps={{
+                      readOnly: true,
+                    }}
+                  />
+                  <TextField
+                    label="Datum"
+                    type="datetime-local"
+                    value={editValues.date}
+                    onChange={e => handleEditChange("date", e.target.value)}
+                    fullWidth
+                    sx={{ mb: 2 }}
+                  />
+                  <Autocomplete
+                    options={patientStore.patients}
+                    getOptionLabel={p => `${p.vorname} ${p.nachname}`}
+                    value={patientStore.patients.find(p => p.id === editValues.patientId) || null}
+                    onChange={(_, newValue) => {
+                      handleEditChange("patient", newValue ? `${newValue.vorname} ${newValue.nachname}` : "");
+                      handleEditChange("patientId", newValue ? newValue.id : null);
+                    }}
+                    renderInput={params => <TextField {...params} label="Patient" fullWidth sx={{ mb: 2 }} />}
+                  />
+                </>
+              ) : (
+                <>
+                  <p><b>Name:</b> {openDoc.name}</p>
+                  <p><b>Typ:</b> {openDoc.docType}</p>
+                  <p><b>Patient:</b> {openDoc.patient}</p>
+                  <p><b>Datum:</b> {openDoc.date ? new Date(openDoc.date).toLocaleString("de-DE") : ""}</p>
+                </>
+              )}
+              {openDoc.url && (
+                <>
+                  {openDoc.name.match(/\.(jpg|jpeg|png|gif)$/i) && (
+                    <img
+                      src={openDoc.url}
+                      alt={openDoc.name}
+                      style={{ maxWidth: "100%", maxHeight: 400, marginTop: 16, borderRadius: 8 }}
+                    />
+                  )}
+                  {openDoc.name.match(/\.pdf$/i) && (
+                    <iframe
+                      src={openDoc.url}
+                      title={openDoc.name}
+                      style={{ width: "100%", height: 500, marginTop: 16, border: "none", borderRadius: 8 }}
+                    />
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </DialogContent>
+        <DialogActions>
+          {editMode ? (
+            <>
+              <Button onClick={handleSaveEdit} color="primary" variant="contained">
+                Speichern
+              </Button>
+              <Button onClick={() => setEditMode(false)} color="inherit">
+                Abbrechen
+              </Button>
+            </>
+          ) : (
+            <Button onClick={() => setEditMode(true)} color="primary" variant="contained">
+              Bearbeiten
+            </Button>
+          )}
+        </DialogActions>
+      </Dialog>
+
+      {/* Bestätigungsdialog für Löschen im Detail-Dialog */}
+      <Dialog
+        open={confirmDeleteOpen}
+        onClose={() => setConfirmDeleteOpen(false)}
+      >
+        <DialogTitle>Dokument löschen?</DialogTitle>
+        <DialogContent>
+          Möchten Sie dieses Dokument wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmDeleteOpen(false)} color="primary">
+            Abbrechen
+          </Button>
+          <Button
+            onClick={() => {
+              if (openDoc) deleteDocument(openDoc.id);
+              setConfirmDeleteOpen(false);
+              setOpenDoc(null);
+            }}
+            color="error"
+            variant="contained"
+          >
+            Löschen
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Bestätigungsdialog für das Löschen aus der Liste */}
       <Dialog
         open={deleteIdx !== null}
         onClose={() => setDeleteIdx(null)}
@@ -188,7 +395,8 @@ export default function DocumentList() {
           </Button>
           <Button
             onClick={() => {
-              deleteDocument(deleteIdx);
+              const doc = filteredDocs[deleteIdx];
+              if (doc) deleteDocument(doc.id);
               setDeleteIdx(null);
             }}
             color="error"
@@ -198,6 +406,18 @@ export default function DocumentList() {
           </Button>
         </DialogActions>
       </Dialog>
+
+      <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
+        <Tooltip title="Gelöschte Dokumente">
+          <IconButton
+            color="primary"
+            onClick={() => navigate("/deleted-documents")}
+            size="large"
+          >
+            <DeleteSweepIcon />
+          </IconButton>
+        </Tooltip>
+      </Box>
     </Box>
   );
 }
