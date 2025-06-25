@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { appointmentStore } from "../data/AppointmentStore";
 import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "react-icons/fa";
 import "./PatientDetail.css";
+import PatientLabResultsCard from "../components/PatientLabResultsCard";
 
 export default function PatientDetail() {
   const { id } = useParams();
@@ -29,7 +30,7 @@ export default function PatientDetail() {
     .sort((a, b) => a.date.valueOf() - b.date.valueOf());
 
   return (
-    <div className="patient-detail-outer">
+    <div className="patient-detail-outer" style={{ display: "flex", gap: 32 }}>
       <div className="patient-detail-card">
         <div className="patient-detail-header">
           <FaUser size={72} color="#e0e0e0" style={{ marginRight: 32 }} />
@@ -85,6 +86,7 @@ export default function PatientDetail() {
           </div>
         </div>
       </div>
+      <PatientLabResultsCard patientId={patient.id} />
     </div>
   );
 }

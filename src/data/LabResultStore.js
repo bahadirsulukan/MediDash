@@ -2,7 +2,7 @@ import { makeAutoObservable } from "mobx";
 import { LabResult } from "../classes/LabResultClass";
 import patientStore from "./PatientStore";
 import dayjs from "dayjs";
- 
+
 // Beispiel-Liste möglicher Labore
 export const LABOR_LISTE = [
   "Labor Berlin",
@@ -47,7 +47,8 @@ class LabResultStore {
         typ: "Blutzucker",
         status: "fertig",
         ergebnisse: { Glukose: "110 mg/dl" },
-        bemerkung: "Leicht erhöht, Kontrolle empfohlen"
+        bemerkung: "Leicht erhöht, Kontrolle empfohlen",
+        labor: LABOR_LISTE[0]
       }),
       new LabResult({
         id: 4,
@@ -56,7 +57,8 @@ class LabResultStore {
         typ: "Allergietest",
         status: "fertig",
         ergebnisse: { Pollen: "positiv", Hausstaub: "negativ" },
-        bemerkung: "Pollenallergie bestätigt"
+        bemerkung: "Pollenallergie bestätigt",
+        labor: LABOR_LISTE[2]
       })
     ];
   }
