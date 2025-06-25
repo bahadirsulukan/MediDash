@@ -18,6 +18,12 @@ export default function QuickActions() {
         >
           Dokument Scannnen
         </button>
+        <button
+          className="rs-quick-btn"
+          onClick={() => navigate("/lab-request")}
+        >
+          Laborergebnisse anfordern
+        </button>
       </div>
     </div>
   );

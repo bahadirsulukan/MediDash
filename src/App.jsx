@@ -30,6 +30,7 @@ import RightSidebar from './components/RightSidebar';
 import PatientDetail from "./pages/PatientDetail";
 import AddAppointment from "./pages/AddAppointment";
 import DeletedDocuments from "./pages/deleted_documents";
+import AddLabResult from "./pages/AddLabResult";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
@@ -139,6 +140,7 @@ function App() {
                         <Route path="/patient/:id" element={<PatientDetail />} />
                         <Route path="/add-appointment" element={<AddAppointment />} />
                         <Route path="/deleted-documents" element={<DeletedDocuments />} />
+                        <Route path="/lab-request" element={<AddLabResult />} />
                     </Routes>
                 </Box>
                 <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />

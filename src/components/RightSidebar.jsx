@@ -60,7 +60,6 @@ export default function RightSidebar({ open, onClose }) {
       </Box>
       <div style={{ padding: 16 }}>
         <QuickActions />
-        <AktuelleAufgaben />
       </div>
     </Drawer>
   );
