@@ -2,7 +2,7 @@ import { makeAutoObservable } from 'mobx';
 import dayjs from "dayjs";
 
 export class LabResult {
-    constructor({ id, patientId, datum, typ, status, ergebnisse, bemerkung }) {
+    constructor({ id, patientId, datum, typ, status, ergebnisse, bemerkung, labor }) {
         this.id = id; // Eindeutige ID des Laborergebnisses
         this.patientId = patientId; // Patienten-ID
         this.datum = datum ? dayjs(datum) : dayjs(); // Datum der Probe/Ergebnis
@@ -10,6 +10,7 @@ export class LabResult {
         this.status = status || "in Bearbeitung"; // z.B. "in Bearbeitung", "fertig"
         this.ergebnisse = ergebnisse || {}; // z.B. { HB: "13.2", Leuko: "5.4" }
         this.bemerkung = bemerkung || ""; // Freitext/Bemerkung
+        this.labor = labor || ""; // <-- NEU: Laborname
 
         // Zusatzattribute für Status
         this.laborStatus = this.status === "fertig"
@@ -28,6 +29,7 @@ export class LabResult {
             status: this.status,
             ergebnisse: this.ergebnisse,
             bemerkung: this.bemerkung,
+            labor: this.labor, // <-- NEU
             laborStatus: this.laborStatus
         };
     }
@@ -40,7 +42,8 @@ export class LabResult {
             typ: json.typ,
             status: json.status,
             ergebnisse: json.ergebnisse,
-            bemerkung: json.bemerkung
+            bemerkung: json.bemerkung,
+            labor: json.labor // <-- NEU
         });
     }
 }

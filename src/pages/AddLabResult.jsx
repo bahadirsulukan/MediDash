@@ -4,7 +4,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import patientStore from "../data/PatientStore";
-import labResultStore from "../data/LabResultStore";
+import labResultStore, { LABOR_LISTE } from "../data/LabResultStore"; // Import hinzufügen
 import dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 
@@ -18,6 +18,7 @@ export default function AddLabResult() {
   const [typ, setTyp] = useState("");
   const [customTyp, setCustomTyp] = useState("");
   const [bemerkung, setBemerkung] = useState("");
+  const [labor, setLabor] = useState(LABOR_LISTE[0] || ""); // Labor hinzufügen
 
   // Prüfen, ob der aktuelle Typ nicht in der Liste ist
   const isCustom = typ && !TYPEN.includes(typ);
@@ -45,6 +46,7 @@ export default function AddLabResult() {
       datum,
       typ: finalTyp,
       bemerkung,
+      labor, // Labor hinzufügen
     };
     labResultStore.addLabResult(newLabResult);
     navigate(-1);
@@ -121,6 +123,21 @@ export default function AddLabResult() {
               sx={{ mb: 2 }}
             />
           )}
+          <Box mb={2}>
+            <TextField
+              select
+              fullWidth
+              label="Labor"
+              value={labor}
+              onChange={e => setLabor(e.target.value)}
+              variant="outlined"
+              required
+            >
+              {LABOR_LISTE.map((l) => (
+                <MenuItem key={l} value={l}>{l}</MenuItem>
+              ))}
+            </TextField>
+          </Box>
           <TextField
             fullWidth
             label="Bemerkung"

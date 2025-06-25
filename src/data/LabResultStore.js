@@ -2,6 +2,15 @@ import { makeAutoObservable } from "mobx";
 import { LabResult } from "../classes/LabResultClass";
 import patientStore from "./PatientStore";
 import dayjs from "dayjs";
+ 
+// Beispiel-Liste möglicher Labore
+export const LABOR_LISTE = [
+  "Labor Berlin",
+  "Labor München",
+  "Labor Hamburg",
+  "Labor Köln",
+  "Labor Frankfurt"
+];
 
 class LabResultStore {
   labResults = [];
@@ -18,7 +27,8 @@ class LabResultStore {
         typ: "Blutbild",
         status: "fertig",
         ergebnisse: { HB: "13.2", Leuko: "5.4", CRP: "0.4" },
-        bemerkung: "Alles im Normbereich"
+        bemerkung: "Alles im Normbereich",
+        labor: LABOR_LISTE[0] // z.B. "Labor Berlin"
       }),
       new LabResult({
         id: 2,
@@ -27,7 +37,8 @@ class LabResultStore {
         typ: "Urin",
         status: "in Bearbeitung",
         ergebnisse: {},
-        bemerkung: ""
+        bemerkung: "",
+        labor: LABOR_LISTE[1]
       }),
       new LabResult({
         id: 3,
