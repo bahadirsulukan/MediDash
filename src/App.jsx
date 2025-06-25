@@ -31,6 +31,7 @@ import PatientDetail from "./pages/PatientDetail";
 import AddAppointment from "./pages/AddAppointment";
 import DeletedDocuments from "./pages/deleted_documents";
 import AddLabResult from "./pages/AddLabResult";
+import PatientsPage from "./pages/patients";
 
 function App() {
     const { darkMode, setDarkMode } = useDarkMode();
@@ -127,13 +128,13 @@ function App() {
                                 </div>
                             }
                         />
-                        <Route path="/patients" element={<div className="">Patients</div>} />
+                        <Route path="/patients" element={<PatientsPage />} />
                         <Route path="/invoices" element={<RechnungPage />} />
                         <Route
                             path="/settings"
                             element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />}
                         />
-                        <Route path="/add" element={<AddPatient />} />
+                        <Route path="/add-patient" element={<AddPatient />} />
                         <Route path="/document" element={<DocumentScan />} />
                         <Route path="/document-upload" element={<DocumentUpload />} />
                         <Route path="/documents" element={<DocumentList />} />
