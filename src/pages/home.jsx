@@ -139,7 +139,20 @@ export const TodayAppointments = observer(() => {
                 </span>
               )}
             </span>
-            <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
+            <span
+              className="arrow"
+              style={{ marginLeft: 16, cursor: appointment.patient && appointment.patient.id ? "pointer" : "not-allowed" }}
+              onClick={() => {
+                if (appointment.patient && appointment.patient.id) {
+                  navigate(`/patient/${appointment.patient.id}`);
+                }
+              }}
+              tabIndex={appointment.patient && appointment.patient.id ? 0 : -1}
+              role="button"
+              aria-label="Patientenkarte öffnen"
+            >
+              {'>'}
+            </span>
           </div>
         ))}
       </div>
