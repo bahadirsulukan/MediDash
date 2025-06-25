@@ -1,11 +1,12 @@
 import { useParams } from "react-router-dom";
 import { appointmentStore } from "../data/AppointmentStore";
+import patientStore from "../data/PatientStore";
 import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "react-icons/fa";
 import "./PatientDetail.css";
 
 export default function PatientDetail() {
   const { id } = useParams();
-  // Suche zuerst im appointmentStore
+  // Patient suchen
   let patient = null;
   const appointment = appointmentStore.appointments.find(
     appt => String(appt.patient.id) === String(id)
@@ -13,11 +14,20 @@ export default function PatientDetail() {
   if (appointment && appointment.patient) {
     patient = appointment.patient;
   } else {
-    // Fallback: Suche im PatientStore
     patient = patientStore.getPatientById(Number(id));
   }
 
   if (!patient) return <div>Patient nicht gefunden.</div>;
+
+  // Alle zukünftigen Termine dieses Patienten
+  const upcomingAppointments = appointmentStore.appointments
+    .filter(
+      appt =>
+        appt.patient &&
+        String(appt.patient.id) === String(patient.id) &&
+        appt.date.isAfter() // nur zukünftige Termine
+    )
+    .sort((a, b) => a.date.valueOf() - b.date.valueOf());
 
   return (
     <div className="patient-detail-outer">
@@ -51,11 +61,19 @@ export default function PatientDetail() {
           <div className="patient-detail-field">
             <FaCalendarAlt color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Nächster Termin</div>
+              <div className="field-label">Nächste Termine</div>
               <div className="field-value">
-                {patient.naechsterTermin && patient.naechsterTermin.format
-                  ? patient.naechsterTermin.format("DD.MM.YYYY")
-                  : "—"}
+                {upcomingAppointments.length > 0 ? (
+                  <ul style={{margin: 0, paddingLeft: 18}}>
+                    {upcomingAppointments.map(appt => (
+                      <li key={appt.id}>
+                        {appt.date.format("DD.MM.YYYY HH:mm")} – {appt.art || "Allgemein"}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  "Keine zukünftigen Termine"
+                )}
               </div>
             </div>
           </div>
