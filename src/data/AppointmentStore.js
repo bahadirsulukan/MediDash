@@ -1,7 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { Appointment } from '../classes/appointmentClass.js';
 import dayjs from 'dayjs';
-import patientStore from './patientStore';
+import patientStore from './PatientStore';
 class AppointmentStore {
     appointments = [];
     selectedDate = new dayjs();

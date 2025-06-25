@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import dayjs from "dayjs";
 import { appointmentStore } from "../data/AppointmentStore"; // <-- use appointmentStore
+import labResultStore from "../data/LabResultStore";
+import patientStore from "../data/PatientStore";
 import './home.css';
 
 export const TodayAppointments = observer(() => {
@@ -250,22 +252,34 @@ export function OpenTasks() {
 }
 
 export const LabResults = observer(() => {
-  // Hole alle Patienten mit Laborergebnis ≠ null
-  const results = appointmentStore.appointments
-    .map(appt => appt.patient)
-    .filter(patient => patient.laborErgebnis)
-    .map(patient => ({
-      name: `${patient.vorname} ${patient.nachname}`,
-      status: patient.laborErgebnis.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"
-    }));
+  // IDs der Patienten mit Termin heute
+  const today = dayjs();
+  const todaysPatientIds = new Set(
+    appointmentStore.appointments
+      .filter(appt => appt.date.isSame(today, "day") && appt.patient && appt.patient.id)
+      .map(appt => appt.patient.id)
+  );
 
-  // Falls keine Laborergebnisse vorhanden sind
-  if (results.length === 0) {
+  // Nur Laborergebnisse dieser Patienten, jeweils das aktuellste pro Patient
+  const latestResults = [];
+  const seen = new Set();
+  const sorted = [...labResultStore.labResults].sort((a, b) => b.datum.valueOf() - a.datum.valueOf());
+  for (const lr of sorted) {
+    if (
+      todaysPatientIds.has(lr.patientId) &&
+      !seen.has(lr.patientId)
+    ) {
+      latestResults.push(lr);
+      seen.add(lr.patientId);
+    }
+  }
+
+  if (latestResults.length === 0) {
     return (
       <div className="dashboard-card lab-results-card">
         <h2>Ausstehende Laborergebnisse</h2>
         <div className="lab-results-list" style={{ color: "#888", fontStyle: "italic" }}>
-          Keine Laborergebnisse vorhanden.
+          Keine Laborergebnisse für heutige Patienten vorhanden.
         </div>
       </div>
     );
@@ -275,14 +289,19 @@ export const LabResults = observer(() => {
     <div className="dashboard-card lab-results-card">
       <h2>Ausstehende Laborergebnisse</h2>
       <div className="lab-results-list">
-        {results.map((r, idx) => (
-          <div className="lab-result-row" key={idx}>
-            <span className="lab-result-name">{r.name}</span>
-            <span className={`lab-result-status${r.status === "Fertig" ? " done" : ""}`}>
-              {r.status}
-            </span>
-          </div>
-        ))}
+        {latestResults.map((lr) => {
+          const patient = patientStore.getPatientById(lr.patientId);
+          return (
+            <div className="lab-result-row" key={lr.id}>
+              <span className="lab-result-name">
+                {patient ? `${patient.vorname} ${patient.nachname}` : `Patient #${lr.patientId}`}
+              </span>
+              <span className={`lab-result-status${lr.laborStatus === "fertig" ? " done" : ""}`}>
+                {lr.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
