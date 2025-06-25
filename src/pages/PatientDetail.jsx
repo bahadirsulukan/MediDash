@@ -1,6 +1,5 @@
 import { useParams } from "react-router-dom";
 import { appointmentStore } from "../data/AppointmentStore";
-import patientStore from "../data/PatientStore";
 import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "react-icons/fa";
 import "./PatientDetail.css";
 

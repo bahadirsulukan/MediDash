@@ -123,19 +123,21 @@ export const TodayAppointments = observer(() => {
                 textAlign: "right",
                 fontWeight: 700,
                 fontSize: "1.15rem",
-                color:
-                  appointment.art === "Operation"
-                    ? "#e74c3c"
-                    : appointment.art === "Impfung"
-                    ? "#27ae60"
-                    : appointment.art === "Beratung"
-                    ? "#2980b9"
-                    : appointment.art === "Kontrolle"
-                    ? "#f1c40f"
-                    : "#888"
+                color: "#1ccfcf", // Türkis für die Beschreibung
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end"
               }}
             >
-              {appointment.art || appointment.patient.art || "—"}
+              {appointment.description ? (
+                <span style={{ fontWeight: 500, fontSize: "1.05rem", color: "#1ccfcf" }}>
+                  {appointment.description}
+                </span>
+              ) : (
+                <span style={{ color: "#bbb", fontWeight: 400, fontSize: "0.95rem" }}>
+                  Keine Beschreibung
+                </span>
+              )}
             </span>
             <span className="arrow" style={{ marginLeft: 16 }}>{'>'}</span>
           </div>
