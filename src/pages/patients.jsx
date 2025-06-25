@@ -45,8 +45,8 @@ const PatientTable = observer(() => {
         InputProps={{
             sx: {
             border: 'none',
-            '& fieldset': { border: 'none' }, // remove the outline
-            backgroundColor: 'transparent',   // optional
+            '& fieldset': { border: 'none' },
+            backgroundColor: 'transparent', 
             },
         }}
         label="Patient suchen"
@@ -60,14 +60,33 @@ const PatientTable = observer(() => {
       <TableContainer component={Paper}>
         <Table>
           <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Alter</TableCell>
-              <TableCell>Letzter Termin</TableCell>
-              <TableCell>Nächster Termin</TableCell>
-              <TableCell>Versicherungsnummer</TableCell>
-              <TableCell>Geschlecht</TableCell>
-            </TableRow>
+                <TableRow
+                    sx={{
+                    backgroundColor: "#f5f5f5",
+                    }}
+                >
+                    {[
+                    "Name",
+                    "Alter",
+                    "Letzter Termin",
+                    "Nächster Termin",
+                    "Versicherungsnummer",
+                    "Geschlecht",
+                    ].map((label) => (
+                    <TableCell
+                        key={label}
+                        sx={{
+                        fontWeight: "bold",
+                        textTransform: "uppercase",
+                        fontSize: "0.85rem",
+                        color: "#333",
+                        borderBottom: "2px solid #ccc",
+                        }}
+                    >
+                        {label}
+                    </TableCell>
+                    ))}
+                </TableRow>
           </TableHead>
           <TableBody>
             {patients.map((patient) => (
@@ -81,7 +100,7 @@ const PatientTable = observer(() => {
                     : "-"}
                 </TableCell>
                 <TableCell>{patient.versicherungsNummer}</TableCell>
-                <TableCell>-</TableCell> {/* Optional gender handling */}
+                <TableCell>-</TableCell>
               </TableRow>
             ))}
           </TableBody>
