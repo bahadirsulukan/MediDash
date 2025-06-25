@@ -5,11 +5,17 @@ import "./PatientDetail.css";
 
 export default function PatientDetail() {
   const { id } = useParams();
-  // Suche das erste Appointment mit passender Patient-ID
+  // Suche zuerst im appointmentStore
+  let patient = null;
   const appointment = appointmentStore.appointments.find(
     appt => String(appt.patient.id) === String(id)
   );
-  const patient = appointment ? appointment.patient : null;
+  if (appointment && appointment.patient) {
+    patient = appointment.patient;
+  } else {
+    // Fallback: Suche im PatientStore
+    patient = patientStore.getPatientById(Number(id));
+  }
 
   if (!patient) return <div>Patient nicht gefunden.</div>;
 
@@ -46,7 +52,11 @@ export default function PatientDetail() {
             <FaCalendarAlt color="#1ccfcf" size={22} />
             <div>
               <div className="field-label">Nächster Termin</div>
-              <div className="field-value">{patient.naechsterTermin.format("DD.MM.YYYY")}</div>
+              <div className="field-value">
+                {patient.naechsterTermin && patient.naechsterTermin.format
+                  ? patient.naechsterTermin.format("DD.MM.YYYY")
+                  : "—"}
+              </div>
             </div>
           </div>
           <div className="patient-detail-field">

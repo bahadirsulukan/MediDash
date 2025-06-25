@@ -63,18 +63,23 @@ export const TodayAppointments = observer(() => {
           <div className="appointment-row" key={appointment.id}>
             <button
               className="name-link"
-              onClick={() => navigate(`/patient/${appointment.patient.id}`)}
+              onClick={() => {
+                if (appointment.patient && appointment.patient.id) {
+                  navigate(`/patient/${appointment.patient.id}`);
+                }
+              }}
               style={{
                 background: "none",
                 border: "none",
                 color: "#222",
-                cursor: "pointer",
+                cursor: appointment.patient && appointment.patient.id ? "pointer" : "not-allowed",
                 fontSize: "inherit",
                 fontWeight: 500,
                 padding: 0,
                 flex: 1,
                 textAlign: "left"
               }}
+              disabled={!appointment.patient || !appointment.patient.id}
             >
               {appointment.patient.vorname
                 ? `${appointment.patient.vorname} ${appointment.patient.nachname}`
