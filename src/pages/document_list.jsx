@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import Autocomplete from "@mui/material/Autocomplete";
 import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
+import SearchField from "../components/searchField";
 
 const DOKUMENT_TYPEN = [
   "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
@@ -151,20 +152,10 @@ export default function DocumentList() {
         Dokumente {selectedPatient ? `von ${selectedPatient.name}` : ""}
       </Typography>
       <Stack direction="row" justifyContent="center" sx={{ mb: 2, mt: -2 }}>
-        <TextField
-          className="document-list-searchfield"
+        <SearchField
           placeholder="Datei suchen"
-          size="small"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          variant="outlined"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#1ccfcf" }} />
-              </InputAdornment>
-            ),
-          }}
         />
       </Stack>
       <TableContainer component={Paper} className="document-list-tablecontainer">

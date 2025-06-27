@@ -3,7 +3,6 @@ import { observer } from "mobx-react-lite";
 import patientStore from "../data/PatientStore";
 import {
   Box,
-  TextField,
   Table,
   TableBody,
   TableCell,
@@ -11,9 +10,9 @@ import {
   TableHead,
   TableRow,
   Paper,
-  Typography,
 } from "@mui/material";
 import dayjs from "dayjs";
+import SearchField from "../components/searchField";
 
 const PatientTable = observer(() => {
   const {
@@ -37,26 +36,13 @@ const PatientTable = observer(() => {
 
   return (
     <Box p={3}>
-      <Typography variant="h5" mb={2}>
-        Patientenübersicht
-      </Typography>
-
-      <TextField
-        InputProps={{
-            sx: {
-            border: 'none',
-            '& fieldset': { border: 'none' },
-            backgroundColor: 'transparent', 
-            },
-        }}
-        label="Patient suchen"
-        variant="outlined"
-        fullWidth
-        margin="normal"
+      <h2 style={{ margin: 0 }}>Termine heute</h2>
+        <SearchField
+        placeholder="Patient suchen"
         value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-      />
-
+        onChange={(e) => {setSearchQuery(e.target.value);
+        }}
+        />
       <TableContainer component={Paper}>
         <Table>
           <TableHead>

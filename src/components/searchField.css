@@ -1,0 +1,39 @@
+.searchfield {
+  width: 600px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  border-radius: 18px;
+  background: #fafdff;
+  box-shadow: 0 2px 12px rgba(28, 207, 207, 0.10);
+}
+
+.searchfield .MuiOutlinedInput-root {
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-radius: 18px;
+  background: #fafdff;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 12px rgba(28, 207, 207, 0.10);
+}
+
+.searchfield .MuiOutlinedInput-notchedOutline {
+  border: none !important;
+}
+
+.searchfield .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border: 2px solid #1ccfcf !important;
+}
+
+.searchfield .MuiInputLabel-root {
+  color: #1ccfcf;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.searchfield .MuiInputBase-input {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  font-size: 1.08rem;
+}

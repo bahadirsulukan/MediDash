@@ -8,6 +8,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useInvoices } from "../context/InvoicesContext";
 import "./Rechnungliste.css";
+import SearchField from "../components/searchField";
 
 export default function RechnungList() {
   const { invoices, deleteInvoice } = useInvoices(); // ✅ deleteInvoice wieder benutzt
@@ -42,20 +43,10 @@ export default function RechnungList() {
       </Typography>
 
       <Stack direction="row" justifyContent="center" sx={{ mb: 2, mt: -2 }}>
-        <TextField
-          className="document-list-searchfield"
+        <SearchField
           placeholder="Datei, Name, ID oder Patient suchen"
-          size="small"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          variant="outlined"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#1ccfcf" }} />
-              </InputAdornment>
-            ),
-          }}
         />
       </Stack>
 
