@@ -111,7 +111,17 @@ function App() {
                     </div>
                   }
                 />
-                <Route path="/appointments" element={<Appointments />} />
+                <Route path="/appointments" element={
+                    <div style={{
+                        flex: 1,
+                        width: '100%',
+                        height: '100vh',
+                        marginLeft: 0,
+                        marginTop: '85px'
+                    }}>
+                        <Appointments />
+                    </div>
+                } />
                 <Route path="/patients" element={<PatientsPage />} />
                 <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />} />
                 <Route path="/add-patient" element={<AddPatient />} />
