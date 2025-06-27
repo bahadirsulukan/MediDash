@@ -36,7 +36,7 @@ const PatientTable = observer(() => {
 
   return (
     <Box p={3}>
-      <h2 style={{ margin: 0 }}>Termine heute</h2>
+      <h2 style={{ margin: 0 }}>Patientenübersicht</h2>
         <SearchField
         placeholder="Patient suchen"
         value={searchQuery}
