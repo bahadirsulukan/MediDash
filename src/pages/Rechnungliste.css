@@ -1,8 +1,9 @@
-.document-list-page {
+/* Haupt-Container */
+.invoice-list-page {
   max-width: 1200px;
   min-height: 700px;
   margin: 100px auto 0 auto;
-  padding: 64px 48px 56px 48px;
+  padding: 80px 64px 72px 64px;
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
@@ -12,47 +13,112 @@
   color: #222;
 }
 
-.document-list-page .MuiTypography-h5 {
-  font-size: 2.3rem;
-  font-weight: 800;
-  color: #1ccfcf;
-  margin-top: 0;
-  margin-bottom: 8px;
+/* Suchfeld */
+.invoice-list-searchfield {
+  width: 600px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  border-radius: 18px;
+  background: #fafdff;
+  box-shadow: 0 2px 12px rgba(28, 207, 207, 0.10);
 }
 
-.document-list-tablecontainer {
+/* Tabellencontainer */
+.invoice-list-tablecontainer {
   border-radius: 14px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   background: #fff;
+  overflow-x: auto;
 }
 
-.document-list-tablecontainer th,
-.document-list-tablecontainer td {
-  border-radius: 14px;
-}
-
-/* Tabellenkopf Buttons */
-.document-list-page .MuiButton-root {
+/* Tabellenbuttons */
+.invoice-list-tablecontainer .MuiButton-root {
+  border-radius: 18px !important;
   color: #1ccfcf;
   font-weight: bold;
-}
-.document-list-page .MuiButton-root:hover {
-  color: #17b3b3;
+  transition: background 0.2s, color 0.2s;
 }
 
-.document-list-tablecontainer .MuiButton-root {
-  border-radius: 18px !important;
-  transition: background 0.2s, color 0.2s, border-radius 0.2s;
+.invoice-list-tablecontainer .MuiButton-root:hover {
+  background: #1ccfcf;
+  color: #fff;
 }
 
-.document-list-tablecontainer .MuiButton-root:hover,
-.document-list-tablecontainer .MuiButton-root:focus,
-.document-list-tablecontainer .MuiButton-root.Mui-focusVisible {
-  color: #fff !important;
-  background: #1ccfcf !important;
+/* PDF Icon */
+.invoice-pdf-icon {
+  color: #1ccfcf;
+  font-size: 1.6rem;
 }
 
-.document-list-tablecontainer .MuiButton-root[aria-pressed="true"] {
-  color: #fff !important;
-  background: #1ccfcf !important;
+.invoice-pdf-icon:hover {
+  color: #007e7e;
+}
+
+/* PDF Link (Dateiname) */
+.invoice-pdf-link {
+  cursor: pointer;
+  color: #1ccfcf;
+  text-decoration: underline;
+}
+.invoice-pdf-link:hover {
+  color: #007e7e;
+}
+
+/* Dialog */
+.invoice-dialog-paper {
+  border-radius: 20px !important;
+  padding-bottom: 10px;
+  padding-right: 10px;
+}
+.invoice-dialog-textfield {
+  background: #fafdff;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* Bestätigungsdialog */
+
+
+/* Alert nur für Rechnungsseite */
+.invoice-alert-error {
+  border-radius: 12px;
+  color: #d32f2f;
+  background: #fdecea;
+  font-weight: 600;
+}
+
+.invoice-alert-success {
+  border-radius: 12px;
+  color: #1ccfcf;
+  background: #eafafd;
+  font-weight: 600;
+}
+
+/* Neue Box für Tabellenbereich – Wrapper */
+.invoice-list-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 40px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Neuer Button unter Patientenauswahl */
+.invoice-to-upload-button {
+  margin-top: 24px;
+  width: 100%;
+  font-weight: 600;
+  background-color: #1ccfcf;
+  color: white;
+  border-radius: 16px;
+  padding: 12px 0;
+  transition: background 0.2s;
+  box-shadow: 0 4px 12px rgba(28, 207, 207, 0.2);
+  text-transform: none;
+}
+
+.invoice-to-upload-button:hover {
+  background-color: #149e9e;
 }

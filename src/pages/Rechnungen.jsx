@@ -1,83 +1,112 @@
 import React, { useRef, useState } from "react";
+import "./Rechnungen.css";
 import {
-  Box, Button, Typography, Stack, Alert, TextField
+  Box, Button, Typography, Stack, TextField, Dialog, DialogTitle, DialogContent,
+  List, ListItem, ListItemButton, ListItemText, Alert
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import patientStore from "../data/PatientStore";
 import { useInvoices } from "../context/InvoicesContext";
-import "./Rechnung.css"; // dein bestehendes CSS
+import { v4 as uuidv4 } from "uuid";
 
-export default function RechnungUpload() {
+export default function InvoiceUpload() {
   const fileInputRef = useRef(null);
-  const [step, setStep] = useState(1);
   const [files, setFiles] = useState([]);
-  const [form, setForm] = useState({ vorname: "", nachname: "", id: "", datum: "" });
+  const [step, setStep] = useState(1);
+  const [patientDialogOpen, setPatientDialogOpen] = useState(false);
+  const [patientSearch, setPatientSearch] = useState("");
+  const [selectedPatient, setSelectedPatient] = useState(null);
+  const [date, setDate] = useState("");
   const [status, setStatus] = useState("");
   const { addInvoice } = useInvoices();
 
-  const handleFiles = (selectedFiles) => setFiles(selectedFiles);
-  const handleFileChange = (e) => handleFiles(Array.from(e.target.files));
+  const handleFileChange = (e) => {
+    setFiles(Array.from(e.target.files));
+  };
+
+  const handlePatientSelect = (patient) => {
+    setSelectedPatient(patient);
+    setPatientDialogOpen(false);
+  };
 
   const handleUpload = () => {
-    const idNumber = parseInt(form.id);
-    if (isNaN(idNumber) || idNumber < 1 || idNumber > 10) {
-      setStatus("Fehler: ID muss zwischen 1 und 10 liegen.");
+    if (!date) {
+      setStatus("Bitte ein Datum eingeben!");
+      return;
+    }
+
+    if (!selectedPatient) {
+      setStatus("Bitte einen Patienten auswählen!");
       return;
     }
 
     setStatus("Hochladen...");
-    setTimeout(() => {
-      const patient = `${form.vorname} ${form.nachname}`.trim();
-      files.forEach(file => {
+    let uploads = 0;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
         addInvoice({
+          id: uuidv4(),
           name: file.name,
-          docType: `ID-${form.id}`,
-          patient: patient || "Unbekannt",
-          date: form.datum
+          patient: `${selectedPatient.vorname} ${selectedPatient.nachname}`,
+          patientVersNr: selectedPatient.versicherungsNummer,
+          date: date,
+          url: e.target.result
         });
-      });
-
-      setStatus("Upload erfolgreich!");
-      setFiles([]);
-      setForm({ vorname: "", nachname: "", id: "", datum: "" });
-      setStep(1);
-    }, 1200);
+        uploads++;
+        if (uploads === files.length) {
+          setStatus("Upload erfolgreich!");
+          setFiles([]);
+          setSelectedPatient(null);
+          setDate("");
+          setStep(1);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
   };
 
   return (
-    <Box className="document-upload-page">
-      <Typography variant="h5" color="primary" fontWeight={700} mb={3} align="center">
-        Rechnung(en) hochladen
+    <Box className="invoice-upload-page">
+      <Typography variant="h5" align="center" fontWeight={700} mb={3}>
+        Rechnung scannen & hochladen
       </Typography>
 
       {step === 1 && (
         <>
-          <Box className="document-upload-dropzone" onClick={() => fileInputRef.current.click()}>
+          <Box
+            className="invoice-upload-dropzone"
+            onClick={() => fileInputRef.current.click()}
+          >
             <input
               ref={fileInputRef}
               type="file"
-              multiple
               accept="application/pdf"
+              multiple
               style={{ display: "none" }}
               onChange={handleFileChange}
             />
-            <CloudUploadIcon sx={{ fontSize: 48, color: "primary.main" }} />
-            <Typography mt={2}>Dateien hierher ziehen oder klicken zum Auswählen</Typography>
-            <Typography variant="body2" color="text.secondary">Nur PDF erlaubt</Typography>
+            <CloudUploadIcon className="invoice-upload-icon" />
+            <Typography mt={2}>
+              Dateien hierher ziehen oder klicken zum Auswählen
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Unterstützt: PDF, mehrere Dateien möglich
+            </Typography>
           </Box>
+
           {files.length > 0 && (
-            <Box mb={2}>
-              <Typography variant="subtitle2">Ausgewählte Dateien:</Typography>
-              <ul className="document-upload-filelist">
-                {files.map((file, idx) => <li key={idx}>{file.name}</li>)}
-              </ul>
-            </Box>
+            <ul className="invoice-upload-filelist">
+              {files.map((file, idx) => <li key={idx}>{file.name}</li>)}
+            </ul>
           )}
-          <Stack direction="row" spacing={2} justifyContent="center">
+
+          <Stack direction="row" justifyContent="center">
             <Button
               variant="contained"
-              color="primary"
               disabled={files.length === 0}
-              onClick={() => setStep(2)}
+              onClick={() => setStep(2)} 
+              className="invoice-upload-button"
             >
               Weiter
             </Button>
@@ -86,43 +115,82 @@ export default function RechnungUpload() {
       )}
 
       {step === 2 && (
-        <>
-          <TextField
-            fullWidth label="Vorname" value={form.vorname}
-            onChange={(e) => setForm({ ...form, vorname: e.target.value })} sx={{ mb: 3 }}
-          />
-          <TextField
-            fullWidth label="Nachname" value={form.nachname}
-            onChange={(e) => setForm({ ...form, nachname: e.target.value })} sx={{ mb: 3 }}
-          />
-          <TextField
-            fullWidth label="ID (1–10)" value={form.id} type="number"
-            onChange={(e) => setForm({ ...form, id: e.target.value })} sx={{ mb: 3 }}
-          />
-          <TextField
-            fullWidth label="Datum" value={form.datum} type="datetime-local"
-            onChange={(e) => setForm({ ...form, datum: e.target.value })} sx={{ mb: 3 }}
-            InputLabelProps={{ shrink: true }}
-          />
-          <Stack direction="row" spacing={2} justifyContent="center">
-            <Button variant="outlined" onClick={() => setStep(1)}>Zurück</Button>
-            <Button
-              variant="contained"
-              color="primary"
-              disabled={!form.vorname || !form.nachname || !form.id || !form.datum}
-              onClick={handleUpload}
-            >
-              Hochladen
-            </Button>
-          </Stack>
-        </>
+        <Box className="invoice-upload-step2">
+          <Button
+            variant="outlined"
+            onClick={() => setPatientDialogOpen(true)}
+            className="invoice-upload-patient-button"
+          >
+            {selectedPatient ? `${selectedPatient.vorname} ${selectedPatient.nachname}` : "Patient auswählen"}
+          </Button>
+
+          {selectedPatient && (
+            <Box className="invoice-upload-formfields">
+              <TextField
+                label="Datum"
+                type="date"
+                fullWidth
+                InputLabelProps={{ shrink: true }}
+                className="invoice-upload-textfield"
+                value={date}
+                onChange={e => setDate(e.target.value)}
+              />
+
+              <Stack direction="row" spacing={2} justifyContent="center" className="invoice-upload-buttonrow">
+                <Button variant="outlined" onClick={() => setStep(1)} className="invoice-upload-button">Zurück</Button>
+                <Button
+                  variant="contained"
+                  onClick={handleUpload}
+                  disabled={files.length === 0 || !selectedPatient}
+                  className="invoice-upload-button"
+                >
+                  Hochladen
+                </Button>
+              </Stack>
+            </Box>
+          )}
+        </Box>
       )}
 
+      <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)} className="invoice-upload-dialog">
+        <DialogTitle>Patient auswählen</DialogTitle>
+        <DialogContent>
+          <TextField
+            fullWidth
+            placeholder="Patient suchen"
+            value={patientSearch}
+            onChange={e => setPatientSearch(e.target.value)}
+            className="invoice-upload-textfield"
+          />
+          <List>
+            {patientStore.patients
+              .filter(p =>
+                `${p.vorname} ${p.nachname}`.toLowerCase().includes(patientSearch.toLowerCase())
+              )
+              .map(p => (
+                <ListItem key={p.id} disablePadding>
+                  <ListItemButton
+                    selected={selectedPatient && selectedPatient.id === p.id}
+                    onClick={() => handlePatientSelect(p)}
+                  >
+                    <ListItemText primary={`${p.vorname} ${p.nachname} (${p.versicherungsNummer})`} />
+                  </ListItemButton>
+                </ListItem>
+              ))}
+          </List>
+        </DialogContent>
+      </Dialog>
+
       {status && (
-        <Alert severity={status.includes("Fehler") ? "error" : "success"} sx={{ mt: 3 }}>
+        <Alert
+          severity={status === "Upload erfolgreich!" ? "success" : "error"}
+          className={status === "Upload erfolgreich!" ? "invoice-alert-success" : "invoice-alert-error"}
+          sx={{ mt: 3 }}
+        >
           {status}
         </Alert>
       )}
+
     </Box>
   );
 }

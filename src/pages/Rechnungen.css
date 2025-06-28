@@ -1,0 +1,118 @@
+/* Hauptbereich für Rechnungsupload */
+.invoice-upload-page {
+  max-width: 1200px;
+  min-height: 700px;
+  margin: 100px auto 0 auto;
+  padding: 80px 64px 72px 64px;
+  background: #f7f7f7;
+  border-radius: 40px;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #222;
+}
+
+/* Dropzone */
+.invoice-upload-dropzone {
+  border: 2.5px dashed #1ccfcf;
+  background: #eafafd;
+  border-radius: 24px;
+  padding: 64px 0;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: background 0.2s, border-color 0.2s;
+  color: #1ccfcf;
+  font-size: 1.15rem;
+}
+
+.invoice-upload-dropzone:hover {
+  background: #d0f6f6;
+  border-color: #17b3b3;
+}
+
+/* Dateiliste */
+.invoice-upload-filelist {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 17px;
+  color: #1ccfcf;
+}
+
+/* Hochladen-Button */
+.invoice-upload-button {
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Cloud-Icon */
+.invoice-upload-icon {
+  font-size: 48px;
+  color: #1ccfcf;
+}
+
+/* Alert-Meldung */
+.invoice-alert-success {
+  border-radius: 12px;
+  color: #1ccfcf;
+  background: #eafafd;
+  font-weight: 600;
+}
+
+.invoice-alert-error {
+  border-radius: 12px;
+  color: #d32f2f;
+  background: #fdecea;
+  font-weight: 600;
+}
+
+/* Dialog */
+.invoice-upload-dialog .MuiDialog-paper {
+  border-radius: 20px;
+}
+
+/* Textfelder */
+.invoice-upload-textfield {
+  background: #fafdff;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+/* Step 2 Bereich */
+.invoice-upload-step2 {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eingabefelder-Gruppe */
+.invoice-upload-formfields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Buttongruppe */
+.invoice-upload-buttonrow {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+/* Patient auswählen Button */
+.invoice-upload-patient-button {
+  margin-bottom: 24px !important;
+  font-weight: 600;
+}
+
+/* 👤 Patientenauswahl Textfeld mit Name + Versicherungsnummer */
+.invoice-patient-choice {
+  background: #fafdff;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #1a1a1a;
+}
