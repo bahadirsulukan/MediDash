@@ -254,6 +254,7 @@ export function OpenTasks() {
 export const LabResults = observer(() => {
   // IDs der Patienten mit Termin heute
   const today = dayjs();
+  const navigate = useNavigate(); // <-- Add this line
   const todaysPatientIds = new Set(
     appointmentStore.appointments
       .filter(appt => appt.date.isSame(today, "day") && appt.patient && appt.patient.id)
@@ -293,9 +294,27 @@ export const LabResults = observer(() => {
           const patient = patientStore.getPatientById(lr.patientId);
           return (
             <div className="lab-result-row" key={lr.id}>
-              <span className="lab-result-name">
+              <button
+                className="name-link"
+                onClick={() => {
+                  if (patient && patient.id) {
+                    navigate(`/patient/${patient.id}`);
+                  }
+                }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#1976d2",
+                  cursor: patient && patient.id ? "pointer" : "not-allowed",
+                  fontSize: "inherit",
+                  fontWeight: 500,
+                  padding: 0,
+                  textAlign: "left"
+                }}
+                disabled={!patient || !patient.id}
+              >
                 {patient ? `${patient.vorname} ${patient.nachname}` : `Patient #${lr.patientId}`}
-              </span>
+              </button>
               <span className={`lab-result-status${lr.laborStatus === "fertig" ? " done" : ""}`}>
                 {lr.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"}
               </span>
