@@ -14,6 +14,7 @@ const AddAppointment =observer(()=>{
     const [dateTime, setDateTime] = useState(null);
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [beschreibung, setBeschreibung] = useState("");
+    const [showSuccess, setShowSuccess] = useState(false);
     return (
         <Modal open  onClose={() => navigate(-1)}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -44,6 +45,11 @@ const AddAppointment =observer(()=>{
                             description: beschreibung,
                             checkedIn: false,
                         });
+                        setSelectedPatient(null);
+                        setDateTime(null);
+                        setBeschreibung("");
+                        setShowSuccess(true);
+                        setTimeout(() => setShowSuccess(false), 3000);
 
                     }
                 }}>
@@ -67,6 +73,7 @@ const AddAppointment =observer(()=>{
                             )}
                         />
                     </Box>
+
 
 
                     <Box mb={2}>
@@ -93,7 +100,11 @@ const AddAppointment =observer(()=>{
                             onChange={(e) => setBeschreibung(e.target.value)}
                         />
                     </Box>
-
+                    {showSuccess && (
+                        <Box mb={2} sx={{ color: "green", fontWeight: "bold" }}>
+                            Termin erfolgreich gespeichert!
+                        </Box>
+                    )}
                     <Box mt={4} style={{justifyContent: "space-between", display: "flex"}}>
                         <Button type="submit" variant="contained" color="success"
                                 disabled={selectedPatient === null || dateTime === null}
@@ -105,6 +116,7 @@ const AddAppointment =observer(()=>{
                             Zurück
                         </Button>
                     </Box>
+
                 </form>
             </Box>
         </LocalizationProvider>
