@@ -53,7 +53,7 @@ export default function Sidebar({ open }) {
             <Box sx={{ overflow: 'auto' }}>
                 <List>
                     {navItems.map((item) => (
-                        <Tooltip title={!open ? item.text : ''} placement="right" key={item.text} sx={{justifyContent:"center"}}>
+                        <Tooltip title={!open ? item.text : ''} placement="right" key={item.text} sx={{justifyContent:"center",}}>
                             <ListItem
                                 button
                                 component={Link}
@@ -68,6 +68,7 @@ export default function Sidebar({ open }) {
                                         fontWeight: location.pathname === item.path ? 700 : 500,
                                         letterSpacing: '0.3px',
                                         color: '#008C9E',
+
                                     }}
                                      />}
                             </ListItem>

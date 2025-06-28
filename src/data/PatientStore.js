@@ -105,17 +105,20 @@ class PatientStore {
     {
         return this.patients
             .filter(p => p.versicherungsNummer)
-            .map(p => p.versicherungsNummer);
+            .map(p => p.versicherungsNummer +" (" + p.vorname+" "+ p.nachname+")");
+    }
+    getAllVersicherungIdsVornameNachname()
+    {
+        return this.patients
+            .filter(p => p.versicherungsNummer)
+            .map(p => ({
+                versicherungsNummer: p.versicherungsNummer,
+                vorname: p.vorname,
+                nachname: p.nachname
+            }));
     }
 
-    // Alle Patienten, die heute Geburtstag haben
-    get patientsWithBirthdayToday() {
-        const today = dayjs();
-        return this.patients.filter(p =>
-            p.geburtsdatum.date() === today.date() &&
-            p.geburtsdatum.month() === today.month()
-        );
-    }
+
 }
 
 const patientStore = new PatientStore();

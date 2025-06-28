@@ -11,7 +11,7 @@ import { observer } from "mobx-react-lite";
 
 const AddAppointment =observer(()=>{
     const navigate = useNavigate();
-    const [versicherungsIds,setVersicherungsIds] = useState(patientStore.getAllVersicherungIds());
+    const [versicherungsIdsAndNames] = useState(patientStore.getAllVersicherungIds());
     const [dateTime, setDateTime] = useState(null);
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [beschreibung, setBeschreibung] = useState("");
@@ -47,9 +47,9 @@ const AddAppointment =observer(()=>{
                 }}>
                     <Box mb={2}>
                         <Autocomplete
-                            options={versicherungsIds}
+                            options={versicherungsIdsAndNames}
                             value={selectedPatient}
-                            onChange={(event, newValue) => setSelectedPatient(newValue)}
+                            onChange={(event, newValue) => setSelectedPatient(newValue.split(" ")[0])}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
@@ -59,6 +59,7 @@ const AddAppointment =observer(()=>{
                             )}
                         />
                     </Box>
+
 
                     <Box mb={2}>
                         <DateTimePicker
