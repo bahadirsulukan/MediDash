@@ -109,9 +109,18 @@ export default function DocumentList() {
           setPatientDialogOpen(false);
           navigate("/"); // Zur Dashboard-Seite weiterleiten
         }}
+        maxWidth="sm" // z.B. "md" für größer
+        fullWidth
+        PaperProps={{
+          sx: {
+            minWidth: 400,   // Mindestbreite
+            maxWidth: 600,   // Maximale Breite
+            borderRadius: 4, // Optional: etwas größere Ecken
+          }
+        }}
       >
         <DialogTitle>Patient auswählen</DialogTitle>
-        <DialogContent>
+        <DialogContent sx={{ pb: 3, pt: 2 }}> {/* Mehr Padding unten und oben */}
           <TextField
             fullWidth
             placeholder="Patient suchen"

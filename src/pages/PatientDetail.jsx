@@ -3,6 +3,7 @@ import { appointmentStore } from "../data/AppointmentStore";
 import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "react-icons/fa";
 import "./PatientDetail.css";
 import PatientLabResultsCard from "../components/PatientLabResultsCard";
+import PatientHistoryCard from "../components/PatientHistoryCard"; // Add this import
 
 export default function PatientDetail() {
   const { id } = useParams();
@@ -87,6 +88,7 @@ export default function PatientDetail() {
         </div>
       </div>
       <PatientLabResultsCard patientId={patient.id} />
+      <PatientHistoryCard patientId={patient.id} /> {/* Add this line */}
     </div>
   );
 }

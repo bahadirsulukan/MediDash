@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import './pages/home.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/sidebar';
+
 import {
   TodayAppointments,
   QuickActions,
@@ -32,6 +33,64 @@ import AddAppointment from "./pages/AddAppointment";
 import DeletedDocuments from "./pages/deleted_documents";
 import AddLabResult from "./pages/AddLabResult";
 import PatientsPage from "./pages/patients";
+
+
+function AppContent({ darkMode, setDarkMode }) {
+    const location = useLocation();
+    const state = location.state;
+    return (
+        <>
+            <Routes location={state?.backgroundLocation || location}>
+                {/* All your normal routes go here */}
+                <Route
+                    path="/"
+                    element={
+                        <div className="dashboard-container">
+                            <TodayAppointments />
+                            <OpenTasks />
+                            <LabResults />
+                        </div>
+                    }
+                />
+                <Route path="/appointments" element={
+                    <div style={{
+                        flex: 1,
+                        width: '100%',
+                        height: '100vh',
+                        marginLeft: 0,
+                        marginTop: '85px'
+                    }}>
+                        <Appointments />
+                    </div>
+                } />
+                <Route path="/patients" element={<PatientsPage />} />
+                <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />} />
+                <Route path="/add-patient" element={<AddPatient />} />
+                <Route path="/deleted-documents" element={<DeletedDocuments />} />
+                <Route path="/lab-request" element={<AddLabResult />} />
+                <Route path="/patient/:id" element={<PatientDetail />} />
+
+                {/* ✅ Dokumente */}
+                <Route path="/document" element={<DocumentScan />} />
+                <Route path="/document-upload" element={<DocumentUpload />} />
+                <Route path="/documents" element={<DocumentList />} />
+
+                {/* ✅ Rechnungen */}
+                <Route path="/invoices" element={<RechnungList />} />
+                <Route path="/rechnung-upload" element={<RechnungUpload />} />
+                {/* ... other routes like before */}
+            </Routes>
+
+            {/* Modal routes */}
+            {state?.backgroundLocation && (
+                <Routes>
+                    <Route path="/add-appointment" element={<AddAppointment />} />
+                    {/* Add more modal routes here if needed */}
+                </Routes>
+            )}
+        </>
+    );
+}
 
 function App() {
   const { darkMode, setDarkMode } = useDarkMode();
@@ -76,16 +135,19 @@ function App() {
                 <IconButton
                   color="inherit"
                   edge="end"
-                  sx={{ ml: 'auto' }}
+                  sx={{ ml: 'auto', display: 'flex', alignItems: 'center' }}
                   onClick={() => setRightOpen(!rightOpen)}
                 >
                   <ChevronLeftIcon />
+                  <Typography variant="body1" sx={{ ml: 1 }}>
+                    Right Sidebar
+                  </Typography>
                 </IconButton>
               </Toolbar>
             </AppBar>
 
             {/* Sidebar */}
-            <Sidebar open={open} />
+            <Sidebar open={open}  />
 
             {/* Hauptinhalt */}
             <Box
@@ -100,45 +162,7 @@ function App() {
               }}
             >
               <Toolbar />
-              <Routes>
-                <Route
-                  path="/"
-                  element={
-                    <div className="dashboard-container">
-                      <TodayAppointments />
-                      <OpenTasks />
-                      <LabResults />
-                    </div>
-                  }
-                />
-                <Route path="/appointments" element={
-                    <div style={{
-                        flex: 1,
-                        width: '100%',
-                        height: '100vh',
-                        marginLeft: 0,
-                        marginTop: '85px'
-                    }}>
-                        <Appointments />
-                    </div>
-                } />
-                <Route path="/patients" element={<PatientsPage />} />
-                <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />} />
-                <Route path="/add-patient" element={<AddPatient />} />
-                <Route path="/add-appointment" element={<AddAppointment />} />
-                <Route path="/deleted-documents" element={<DeletedDocuments />} />
-                <Route path="/lab-request" element={<AddLabResult />} />
-                <Route path="/patient/:id" element={<PatientDetail />} />
-
-                {/* ✅ Dokumente */}
-                <Route path="/document" element={<DocumentScan />} />
-                <Route path="/document-upload" element={<DocumentUpload />} />
-                <Route path="/documents" element={<DocumentList />} />
-
-                {/* ✅ Rechnungen */}
-                <Route path="/invoices" element={<RechnungList />} />
-                <Route path="/rechnung-upload" element={<RechnungUpload />} />
-              </Routes>
+                <AppContent darkMode={darkMode} setDarkMode={setDarkMode} />
             </Box>
 
             <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />

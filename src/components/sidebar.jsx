@@ -18,18 +18,18 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import { Link, useLocation } from 'react-router-dom';
 
 const drawerWidth = 240;
-const collapsedWidth = 60;
+const collapsedWidth = 70;
 
 export default function Sidebar({ open }) {
     const location = useLocation();
 
     const navItems = [
-        { text: 'Dashboard', icon: <InboxIcon />, path: '/' },
-        { text: 'Termine', icon: <EventIcon />, path: '/appointments' },
-        { text: 'Patienten', icon: <PeopleIcon />, path: '/patients' },
-        { text: 'Rechnungen', icon: <ReceiptIcon />, path: '/invoices' },
-        { text: 'Dokumente', icon: <DescriptionIcon />, path: '/document' },
-        { text: 'Einstellungen', icon: <SettingsIcon />, path: '/settings' }
+        { text: 'Dashboard', icon: <InboxIcon sx={{fontSize: open ? 35:40 }} />, path: '/' },
+        { text: 'Termine', icon: <EventIcon  sx={{ fontSize: open ? 35:40  }}/>, path: '/appointments' },
+        { text: 'Patienten', icon: <PeopleIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/patients' },
+        { text: 'Rechnungen', icon: <ReceiptIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/invoices' },
+        { text: 'Dokumente', icon: <DescriptionIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/document' },
+        { text: 'Einstellungen', icon: <SettingsIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/settings' }
     ];
 
     return (
@@ -53,7 +53,7 @@ export default function Sidebar({ open }) {
             <Box sx={{ overflow: 'auto' }}>
                 <List>
                     {navItems.map((item) => (
-                        <Tooltip title={!open ? item.text : ''} placement="right" key={item.text}>
+                        <Tooltip title={!open ? item.text : ''} placement="right" key={item.text} sx={{justifyContent:"center",}}>
                             <ListItem
                                 button
                                 component={Link}
@@ -61,13 +61,14 @@ export default function Sidebar({ open }) {
                                 selected={location.pathname === item.path}
 
                             >
-                                <ListItemIcon>{item.icon}</ListItemIcon>
+                                <ListItemIcon sx={{justifyContent:"center",color:location.pathname === item.path ? "#00B5AD" : null,}}>{item.icon}</ListItemIcon>
                                     {open && <ListItemText primary={item.text} primaryTypographyProps={{
                                         fontFamily: 'Inter, Roboto, sans-serif',
-                                        fontSize: '1.4rem',
+                                        fontSize: '1.5rem',
                                         fontWeight: location.pathname === item.path ? 700 : 500,
                                         letterSpacing: '0.3px',
                                         color: '#008C9E',
+
                                     }}
                                      />}
                             </ListItem>

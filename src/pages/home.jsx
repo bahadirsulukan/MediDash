@@ -13,6 +13,8 @@ export const TodayAppointments = observer(() => {
 
   // Aktuelle Zeit als State, wird jede Sekunde aktualisiert
   const [now, setNow] = useState(dayjs());
+  const [search, setSearch] = useState(""); // <-- search state
+
   useEffect(() => {
     const interval = setInterval(() => setNow(dayjs()), 1000);
     return () => clearInterval(interval);
@@ -22,6 +24,16 @@ export const TodayAppointments = observer(() => {
   const todaysAppointments = appointmentStore.appointments
     .filter(appt => appt.date.isSame(today, "day"))
     .sort((a, b) => a.date.valueOf() - b.date.valueOf());
+
+  // Filter appointments by search
+  const filteredAppointments = todaysAppointments.filter(appt => {
+    const patient = appt.patient;
+    if (!patient) return false;
+    const name = patient.vorname && patient.nachname
+      ? `${patient.vorname} ${patient.nachname}`.toLowerCase()
+      : (patient.name || "").toLowerCase();
+    return name.includes(search.toLowerCase());
+  });
 
   // Hilfsfunktion für Zeitdifferenz
   function getTimeDiffText(termin) {
@@ -41,9 +53,26 @@ export const TodayAppointments = observer(() => {
 
   return (
     <div className="dashboard-card today-appointments-card">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <h2 style={{ margin: 0 }}>Termine heute</h2>
-        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 8 }}>
+        <h2 style={{ margin: 0, marginRight: 12, whiteSpace: "nowrap" }}>Termine heute</h2>
+        <input
+          type="text"
+          placeholder="Patient suchen..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{
+            background: "#f4f4f4",
+            border: "2px solid #bbb",
+            borderRadius: "18px",
+            padding: "8px 18px",
+            fontSize: "1rem",
+            outline: "none",
+            color: "#555",
+            flex: "0 0 280px",
+            margin: 0
+          }}
+        />
+        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem", marginLeft: "auto" }}>
           {now.format("HH:mm:ss")}
         </span>
       </div>
@@ -61,7 +90,7 @@ export const TodayAppointments = observer(() => {
         <span style={{ width: 32 }}></span>
       </div>
       <div className="appointments-list">
-        {todaysAppointments.map((appointment) => (
+        {filteredAppointments.map((appointment) => (
           <div className="appointment-row" key={appointment.id}>
             <button
               className="name-link"
@@ -132,7 +161,7 @@ export const TodayAppointments = observer(() => {
               }}
             >
               {appointment.description ? (
-                <span style={{ fontWeight: 500, fontSize: "1.05rem", color: "#1ccfcf" }}>
+                <span style={{ fontWeight: 500, fontSize: "1.05rem", color: "#0F4E4F" }}>
                   {appointment.description}
                 </span>
               ) : (
@@ -157,6 +186,11 @@ export const TodayAppointments = observer(() => {
             </span>
           </div>
         ))}
+        {filteredAppointments.length === 0 && (
+          <div style={{ color: "#888", padding: 24, textAlign: "center" }}>
+            Kein Patient gefunden.
+          </div>
+        )}
       </div>
     </div>
   );
@@ -254,6 +288,7 @@ export function OpenTasks() {
 export const LabResults = observer(() => {
   // IDs der Patienten mit Termin heute
   const today = dayjs();
+  const navigate = useNavigate(); // <-- Add this line
   const todaysPatientIds = new Set(
     appointmentStore.appointments
       .filter(appt => appt.date.isSame(today, "day") && appt.patient && appt.patient.id)
@@ -293,9 +328,27 @@ export const LabResults = observer(() => {
           const patient = patientStore.getPatientById(lr.patientId);
           return (
             <div className="lab-result-row" key={lr.id}>
-              <span className="lab-result-name">
+              <button
+                className="name-link"
+                onClick={() => {
+                  if (patient && patient.id) {
+                    navigate(`/patient/${patient.id}`);
+                  }
+                }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#1976d2",
+                  cursor: patient && patient.id ? "pointer" : "not-allowed",
+                  fontSize: "inherit",
+                  fontWeight: 500,
+                  padding: 0,
+                  textAlign: "left"
+                }}
+                disabled={!patient || !patient.id}
+              >
                 {patient ? `${patient.vorname} ${patient.nachname}` : `Patient #${lr.patientId}`}
-              </span>
+              </button>
               <span className={`lab-result-status${lr.laborStatus === "fertig" ? " done" : ""}`}>
                 {lr.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"}
               </span>

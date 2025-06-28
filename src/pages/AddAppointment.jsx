@@ -4,28 +4,31 @@ import {useState} from "react";
 import patientStore from "../data/PatientStore.js"
 import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import {  TextField, Button, Box, Autocomplete,} from "@mui/material";
+import {TextField, Button, Box, Autocomplete, Modal,} from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import {appointmentStore} from "../data/AppointmentStore";
 import { observer } from "mobx-react-lite";
-
 const AddAppointment =observer(()=>{
     const navigate = useNavigate();
-    const [versicherungsIds,setVersicherungsIds] = useState(patientStore.getAllVersicherungIds());
+    const [versicherungsIdsAndNames] = useState(patientStore.getAllVersicherungIds());
     const [dateTime, setDateTime] = useState(null);
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [beschreibung, setBeschreibung] = useState("");
+    const [showSuccess, setShowSuccess] = useState(false);
     return (
+        <Modal open  onClose={() => navigate(-1)}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <Box
                 sx={{
-                    maxWidth: 600,
-                    mx: "auto",
-                    mt: 6,
+                    position: "absolute",
+                    top: "40%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    width: 600,
+                    bgcolor: "#fff",
+                    boxShadow: 24,
                     p: 4,
-                    boxShadow: 3,
                     borderRadius: 2,
-                    backgroundColor: "#fff",
                 }}
             >
                 <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Termin hinzufügen</h1>
@@ -42,14 +45,25 @@ const AddAppointment =observer(()=>{
                             description: beschreibung,
                             checkedIn: false,
                         });
+                        setSelectedPatient(null);
+                        setDateTime(null);
+                        setBeschreibung("");
+                        setShowSuccess(true);
+                        setTimeout(() => setShowSuccess(false), 3000);
 
                     }
                 }}>
                     <Box mb={2}>
                         <Autocomplete
-                            options={versicherungsIds}
+                            options={versicherungsIdsAndNames}
                             value={selectedPatient}
-                            onChange={(event, newValue) => setSelectedPatient(newValue)}
+
+                            onChange={(event, newValue,) => {
+                                if(newValue){setSelectedPatient(newValue.split(" ")[0])}
+                                else{setSelectedPatient(null)}
+
+
+                            }}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
@@ -59,6 +73,8 @@ const AddAppointment =observer(()=>{
                             )}
                         />
                     </Box>
+
+
 
                     <Box mb={2}>
                         <DateTimePicker
@@ -84,7 +100,11 @@ const AddAppointment =observer(()=>{
                             onChange={(e) => setBeschreibung(e.target.value)}
                         />
                     </Box>
-
+                    {showSuccess && (
+                        <Box mb={2} sx={{ color: "green", fontWeight: "bold" }}>
+                            Termin erfolgreich gespeichert!
+                        </Box>
+                    )}
                     <Box mt={4} style={{justifyContent: "space-between", display: "flex"}}>
                         <Button type="submit" variant="contained" color="success"
                                 disabled={selectedPatient === null || dateTime === null}
@@ -96,9 +116,11 @@ const AddAppointment =observer(()=>{
                             Zurück
                         </Button>
                     </Box>
+
                 </form>
             </Box>
         </LocalizationProvider>
+        </Modal>
     );
 })
 
