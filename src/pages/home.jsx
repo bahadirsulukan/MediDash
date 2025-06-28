@@ -132,7 +132,7 @@ export const TodayAppointments = observer(() => {
               }}
             >
               {appointment.description ? (
-                <span style={{ fontWeight: 500, fontSize: "1.05rem", color: "#1ccfcf" }}>
+                <span style={{ fontWeight: 500, fontSize: "1.05rem", color: "#0F4E4F" }}>
                   {appointment.description}
                 </span>
               ) : (
