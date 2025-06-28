@@ -68,10 +68,11 @@
 /* Dialog */
 .invoice-dialog-paper {
   border-radius: 20px !important;
-  max-width: 90vw !important;
+  max-width: 100% !important;
   width: 600px !important;
-  padding: 24px !important;
-  margin: auto;
+  padding-bottom: 10px !important;
+  
+  
 }
 
 .invoice-dialog-title {
