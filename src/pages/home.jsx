@@ -13,6 +13,8 @@ export const TodayAppointments = observer(() => {
 
   // Aktuelle Zeit als State, wird jede Sekunde aktualisiert
   const [now, setNow] = useState(dayjs());
+  const [search, setSearch] = useState(""); // <-- search state
+
   useEffect(() => {
     const interval = setInterval(() => setNow(dayjs()), 1000);
     return () => clearInterval(interval);
@@ -22,6 +24,16 @@ export const TodayAppointments = observer(() => {
   const todaysAppointments = appointmentStore.appointments
     .filter(appt => appt.date.isSame(today, "day"))
     .sort((a, b) => a.date.valueOf() - b.date.valueOf());
+
+  // Filter appointments by search
+  const filteredAppointments = todaysAppointments.filter(appt => {
+    const patient = appt.patient;
+    if (!patient) return false;
+    const name = patient.vorname && patient.nachname
+      ? `${patient.vorname} ${patient.nachname}`.toLowerCase()
+      : (patient.name || "").toLowerCase();
+    return name.includes(search.toLowerCase());
+  });
 
   // Hilfsfunktion für Zeitdifferenz
   function getTimeDiffText(termin) {
@@ -41,9 +53,26 @@ export const TodayAppointments = observer(() => {
 
   return (
     <div className="dashboard-card today-appointments-card">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <h2 style={{ margin: 0 }}>Termine heute</h2>
-        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 8 }}>
+        <h2 style={{ margin: 0, marginRight: 12, whiteSpace: "nowrap" }}>Termine heute</h2>
+        <input
+          type="text"
+          placeholder="Patient suchen..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{
+            background: "#f4f4f4",
+            border: "2px solid #bbb",
+            borderRadius: "18px",
+            padding: "8px 18px",
+            fontSize: "1rem",
+            outline: "none",
+            color: "#555",
+            flex: "0 0 280px",
+            margin: 0
+          }}
+        />
+        <span style={{ color: "#888", fontWeight: 500, fontSize: "1.1rem", marginLeft: "auto" }}>
           {now.format("HH:mm:ss")}
         </span>
       </div>
@@ -61,7 +90,7 @@ export const TodayAppointments = observer(() => {
         <span style={{ width: 32 }}></span>
       </div>
       <div className="appointments-list">
-        {todaysAppointments.map((appointment) => (
+        {filteredAppointments.map((appointment) => (
           <div className="appointment-row" key={appointment.id}>
             <button
               className="name-link"
@@ -157,6 +186,11 @@ export const TodayAppointments = observer(() => {
             </span>
           </div>
         ))}
+        {filteredAppointments.length === 0 && (
+          <div style={{ color: "#888", padding: 24, textAlign: "center" }}>
+            Kein Patient gefunden.
+          </div>
+        )}
       </div>
     </div>
   );
