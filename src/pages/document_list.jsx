@@ -3,13 +3,13 @@ import "./document_list.css";
 import {
   Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
   Paper, IconButton, Button, TextField, Stack, Dialog, DialogTitle, DialogContent, DialogActions, List, ListItem, ListItemButton, ListItemText,
-  MenuItem, FormControl, InputLabel, Select, Tooltip // Tooltip hier ergänzen
+  MenuItem, FormControl, InputLabel, Select, Tooltip
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDocuments } from "../context/DocumentsContext";
-import patientStore from "../data/PatientStore"; // Importiere PatientStore
+import patientStore from "../data/PatientStore";
 import { useNavigate } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import Autocomplete from "@mui/material/Autocomplete";
@@ -26,7 +26,7 @@ export default function DocumentList() {
   const [sortBy, setSortBy] = useState("date");
   const [sortDir, setSortDir] = useState("desc");
   const [deleteIdx, setDeleteIdx] = useState(null);
-  const [patientDialogOpen, setPatientDialogOpen] = useState(true); // Dialog beim Start offen
+  const [patientDialogOpen, setPatientDialogOpen] = useState(true);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [patientSearch, setPatientSearch] = useState("");
   const [openDoc, setOpenDoc] = useState(null);
@@ -60,7 +60,7 @@ export default function DocumentList() {
     if (openDoc) {
       setEditValues({
         name: openDoc.name || "",
-        docType: openDoc.docType || "", // <-- immer setzen!
+        docType: openDoc.docType || "",
         patient: openDoc.patient || "",
         patientId: openDoc.patientId || "",
         date: openDoc.date ? new Date(openDoc.date).toISOString().slice(0, 16) : "",
@@ -76,21 +76,17 @@ export default function DocumentList() {
   const handleSaveEdit = () => {
     const idx = documents.findIndex(doc => doc === openDoc);
     if (idx !== -1) {
-      // Ursprüngliche Dateiendung extrahieren
       const originalExtension = openDoc.name.includes(".")
         ? openDoc.name.substring(openDoc.name.lastIndexOf("."))
         : "";
-
-      // Prüfen, ob der neue Name eine Endung hat
       let newName = editValues.name;
       if (!newName.toLowerCase().endsWith(originalExtension.toLowerCase())) {
         newName += originalExtension;
       }
-
       documents[idx] = {
         ...openDoc,
         ...editValues,
-        name: newName, // Name ggf. mit Endung
+        name: newName,
         docType: editValues.docType || openDoc.docType,
         date: new Date(editValues.date).toISOString(),
       };
@@ -101,26 +97,46 @@ export default function DocumentList() {
   };
 
   return (
-    <Box className="document-list-page">
+    <Box className="document-list-page" sx={{ position: "relative" }}>
+      {/* Gelöschte Dokumente Icon ganz oben rechts */}
+      <Box
+        sx={{
+          position: "absolute",
+          top: 24,
+          right: 24,
+          zIndex: 10,
+        }}
+      >
+        <Tooltip title="Gelöschte Dokumente">
+          <IconButton
+            color="primary"
+            onClick={() => navigate("/deleted-documents")}
+            size="large"
+          >
+            <DeleteSweepIcon />
+          </IconButton>
+        </Tooltip>
+      </Box>
+
       {/* Patientenauswahl-Dialog */}
       <Dialog
         open={patientDialogOpen}
         onClose={() => {
           setPatientDialogOpen(false);
-          navigate("/"); // Zur Dashboard-Seite weiterleiten
+          navigate("/");
         }}
-        maxWidth="sm" // z.B. "md" für größer
+        maxWidth="md"
         fullWidth
         PaperProps={{
           sx: {
-            minWidth: 400,   // Mindestbreite
-            maxWidth: 600,   // Maximale Breite
-            borderRadius: 4, // Optional: etwas größere Ecken
+            minWidth: 500,
+            maxWidth: 700,
+            borderRadius: 4,
           }
         }}
       >
         <DialogTitle>Patient auswählen</DialogTitle>
-        <DialogContent sx={{ pb: 3, pt: 2 }}> {/* Mehr Padding unten und oben */}
+        <DialogContent sx={{ pb: 3, pt: 2 }}>
           <TextField
             fullWidth
             placeholder="Patient suchen"
@@ -229,11 +245,11 @@ export default function DocumentList() {
                   {doc.date ? new Date(doc.date).toLocaleString("de-DE") : ""}
                 </TableCell>
                 <TableCell
-                  onClick={e => e.stopPropagation()} // verhindert, dass beim Löschen der Dialog aufgeht
+                  onClick={e => e.stopPropagation()}
                 >
                   <IconButton
                     color="error"
-                    onClick={() => setDeleteIdx(idx)}
+                    onClick={() => deleteDocument(doc.id)}
                   >
                     <DeleteIcon />
                   </IconButton>
@@ -277,7 +293,6 @@ export default function DocumentList() {
                     fullWidth
                     sx={{ mb: 2 }}
                   />
-                  {/* Dokument-Typ nur anzeigen, nicht bearbeitbar */}
                   <TextField
                     label="Typ"
                     value={editValues.docType}
@@ -406,18 +421,6 @@ export default function DocumentList() {
           </Button>
         </DialogActions>
       </Dialog>
-
-      <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-        <Tooltip title="Gelöschte Dokumente">
-          <IconButton
-            color="primary"
-            onClick={() => navigate("/deleted-documents")}
-            size="large"
-          >
-            <DeleteSweepIcon />
-          </IconButton>
-        </Tooltip>
-      </Box>
     </Box>
   );
 }

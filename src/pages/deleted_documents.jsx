@@ -7,6 +7,7 @@ import RestoreIcon from "@mui/icons-material/Restore";
 import SearchIcon from "@mui/icons-material/Search";
 import { useDocuments } from "../context/DocumentsContext";
 import "./document_list.css";
+import "./deleted_document.css";
 
 export default function DeletedDocuments() {
   const { deletedDocuments, restoreDocument } = useDocuments();
@@ -18,24 +19,8 @@ export default function DeletedDocuments() {
     (doc.patient || "").toLowerCase().includes(search.toLowerCase())
   );
 
-  const lastDeleted = deletedDocuments[deletedDocuments.length - 1];
-
   return (
     <Box className="document-list-page">
-      {lastDeleted && (
-        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1 }}>
-          <Tooltip title={`Letztes Dokument wiederherstellen: ${lastDeleted.name}`}>
-            <IconButton
-              color="primary"
-              className="restore-btn"
-              onClick={() => restoreDocument(lastDeleted.id)}
-              sx={{ fontSize: 32 }}
-            >
-              <RestoreIcon sx={{ fontSize: 32 }} />
-            </IconButton>
-          </Tooltip>
-        </Box>
-      )}
       <Typography
         variant="h5"
         color="primary"

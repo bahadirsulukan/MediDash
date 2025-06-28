@@ -10,27 +10,19 @@ export function DocumentsProvider({ children }) {
   const addDocument = (doc) => setDocuments((prev) => [...prev, doc]);
   // 1.2. Dokument löschen: In den Papierkorb verschieben
   function deleteDocument(id) {
-    // Dokument zuerst holen
-    let deletedDoc;
-    setDocuments((prevDocs) => {
-      deletedDoc = prevDocs.find((d) => d.id === id);
-      return prevDocs.filter((d) => d.id !== id);
+    setDocuments((docs) => {
+      const doc = docs.find((d) => d.id === id);
+      if (doc) setDeletedDocuments((prev) => [...prev, doc]);
+      return docs.filter((d) => d.id !== id);
     });
-    if (deletedDoc) {
-      setDeletedDocuments((prevDeleted) => [...prevDeleted, deletedDoc]);
-    }
   }
 
   function restoreDocument(id) {
-    // Dokument aus dem Papierkorb holen
-    let restoredDoc;
-    setDeletedDocuments((prevDeleted) => {
-      restoredDoc = prevDeleted.find((d) => d.id === id);
-      return prevDeleted.filter((d) => d.id !== id);
+    setDeletedDocuments((docs) => {
+      const doc = docs.find((d) => d.id === id);
+      if (doc) setDocuments((prev) => [...prev, doc]);
+      return docs.filter((d) => d.id !== id);
     });
-    if (restoredDoc) {
-      setDocuments((prevDocs) => [...prevDocs, restoredDoc]);
-    }
   }
 
   return (
