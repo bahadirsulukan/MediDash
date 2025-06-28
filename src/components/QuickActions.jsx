@@ -6,6 +6,7 @@ export default function QuickActions() {
   const navigate = useNavigate();
 
   return (
+
     <div className="rs-section rs-section-quick">
       <div className="rs-title">Quick Actions</div>
       <div style={{ display: "flex", flexDirection: "column" }}>
