@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./Rechnungliste.css";
 import {
   Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
-  Paper, IconButton, TextField, Dialog, DialogTitle, DialogContent, DialogActions, Button, Alert
+  Paper, IconButton, TextField, Dialog, DialogTitle, DialogContent, DialogActions, Button
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -20,14 +20,12 @@ export default function RechnungList() {
   const [patientDialogOpen, setPatientDialogOpen] = useState(true);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [patientSearch, setPatientSearch] = useState("");
-  const [statusMsg, setStatusMsg] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedForDeleteId, setSelectedForDeleteId] = useState(null);
 
   const handlePatientSelect = (patient) => {
     setSelectedPatient(patient);
     setPatientDialogOpen(false);
-    setStatusMsg("");
   };
 
   const filteredInvoices = invoices.filter(inv =>
@@ -54,7 +52,12 @@ export default function RechnungList() {
 
   return (
     <Box className="invoice-list-page">
-      <Dialog open={patientDialogOpen} classes={{ paper: "invoice-dialog-paper" }}>
+      <Dialog
+        open={patientDialogOpen}
+        fullWidth
+        maxWidth="xs"
+        classes={{ paper: "invoice-dialog-paper" }}
+      >
         <DialogTitle className="invoice-dialog-title">Patient auswählen</DialogTitle>
         <DialogContent className="invoice-dialog-content">
           <TextField
@@ -75,26 +78,34 @@ export default function RechnungList() {
                   fullWidth
                   value={`${p.vorname} ${p.nachname}`}
                   onClick={() => handlePatientSelect(p)}
-                  sx={{ mb: 1 }}
                   InputProps={{ readOnly: true }}
                   className="invoice-patient-choice"
                 />
               </Box>
             ))}
-          <Box sx={{ mt: 2, display: "flex", justifyContent: "center" }}>
-            <Button variant="outlined" onClick={() => navigate("/rechnung-upload")}>Zu Rechnungs-Upload</Button>
+          <Box sx={{ mt: 2 }}>
+            <Button
+              onClick={() => navigate("/rechnung-upload")}
+              className="invoice-to-upload-button"
+            >
+              Zu Rechnungs-Upload
+            </Button>
           </Box>
         </DialogContent>
       </Dialog>
 
-      <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)} classes={{ paper: "invoice-dialog-paper" }}>
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+        classes={{ paper: "invoice-dialog-paper" }}
+      >
         <DialogTitle className="invoice-dialog-title">Rechnung löschen</DialogTitle>
         <DialogContent className="invoice-dialog-content">
           Möchten Sie diese Rechnung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
         </DialogContent>
-        <DialogActions className="invoice-dialog-actions p-20">
+        <DialogActions className="invoice-dialog-actions">
           <Button onClick={() => setDeleteDialogOpen(false)}>Abbrechen</Button>
-          <Button variant="contained" color="error" onClick={handleDelete} className="invoice-btn-delete">
+          <Button variant="contained" color="error" onClick={handleDelete}>
             Löschen
           </Button>
         </DialogActions>
@@ -102,7 +113,7 @@ export default function RechnungList() {
 
       {selectedPatient && (
         <Box className="invoice-list-wrapper">
-          <Typography variant="h5" fontWeight={700} align="center" mb={3} className="invoice-title">
+          <Typography variant="h5" fontWeight={700} align="center" mb={3}>
             Rechnungen von {selectedPatient.vorname} {selectedPatient.nachname}
           </Typography>
 
