@@ -76,10 +76,13 @@ function App() {
                 <IconButton
                   color="inherit"
                   edge="end"
-                  sx={{ ml: 'auto' }}
+                  sx={{ ml: 'auto', display: 'flex', alignItems: 'center' }}
                   onClick={() => setRightOpen(!rightOpen)}
                 >
                   <ChevronLeftIcon />
+                  <Typography variant="body1" sx={{ ml: 1 }}>
+                    Right Sidebar
+                  </Typography>
                 </IconButton>
               </Toolbar>
             </AppBar>
