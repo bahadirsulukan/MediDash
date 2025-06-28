@@ -20,8 +20,8 @@ export const Appointments = observer(()=>
             <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'92%'}}>
                 <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
                     <div className={"headerList"} style={{fontSize:18}}>
-                        <h2>Termine von <p style={{  // light red background
-                            color: '#fa5801',             // muted red text
+                        <h2>Termine von <p style={{
+                            color: '#fa5801',
                             fontWeight: '600',
                             padding: '3px 8px',
                             borderRadius: '6px',
