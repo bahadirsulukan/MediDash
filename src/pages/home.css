@@ -139,14 +139,15 @@ html, body {
   font-size:        1.15rem;
 }
 .lab-result-status {
-  background:     #ededed;
-  color:          #222;
+  background:     #fffde7;
+  color:          #fbc02d;
   border-radius:  16px;
   padding:        6px 20px;
   font-size:      1rem;
 }
 .lab-result-status.done {
-  color: #1ccfcf;
+  background: #e8f5e9;         /* green background for "fertig" */
+  color: #388e3c;              /* green text for "fertig" */
 }
 
 /* Offene Aufgaben tweaks */
