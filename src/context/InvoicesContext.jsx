@@ -9,8 +9,8 @@ export function InvoicesProvider({ children }) {
     setInvoices((prev) => [...prev, invoice]);
   };
 
-  const deleteInvoice = (index) => {
-    setInvoices((prev) => prev.filter((_, i) => i !== index));
+  const deleteInvoice = (id) => {
+    setInvoices((prev) => prev.filter((inv) => inv.id !== id));
   };
 
   return (
@@ -21,3 +21,4 @@ export function InvoicesProvider({ children }) {
 }
 
 export const useInvoices = () => useContext(InvoicesContext);
+
