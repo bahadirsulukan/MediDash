@@ -16,7 +16,7 @@ import QuickActions from "./QuickActions";
 import AktuelleAufgaben from "./AktuelleAufgaben";
 
 const drawerWidth = 400; // Wider when open
-const collapsedWidth = 60;
+const collapsedWidth = 0;
 
 export default function RightSidebar({ open, onClose }) {
   const navItems = [
