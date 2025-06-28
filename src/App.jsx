@@ -85,7 +85,7 @@ function App() {
             </AppBar>
 
             {/* Sidebar */}
-            <Sidebar open={open} />
+            <Sidebar open={open}  />
 
             {/* Hauptinhalt */}
             <Box
