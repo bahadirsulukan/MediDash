@@ -49,7 +49,13 @@ const AddAppointment =observer(()=>{
                         <Autocomplete
                             options={versicherungsIdsAndNames}
                             value={selectedPatient}
-                            onChange={(event, newValue) => setSelectedPatient(newValue.split(" ")[0])}
+
+                            onChange={(event, newValue,) => {
+                                if(newValue){setSelectedPatient(newValue.split(" ")[0])}
+                                else{setSelectedPatient(null)}
+
+
+                            }}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}

@@ -31,9 +31,21 @@ export default function DocumentUpload() {
 
   // Patientenauswahl-Dialog
   const renderPatientDialog = (
-    <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)}>
+    <Dialog
+      open={patientDialogOpen}
+      onClose={() => setPatientDialogOpen(false)}
+      maxWidth="md" // Dialog breiter machen
+      fullWidth
+      PaperProps={{
+        sx: {
+          minWidth: 500,
+          maxWidth: 700,
+          borderRadius: 4,
+        }
+      }}
+    >
       <DialogTitle>Patient auswählen</DialogTitle>
-      <DialogContent>
+      <DialogContent sx={{ pb: 3, pt: 2 }}>
         <TextField
           fullWidth
           placeholder="Patient suchen"
