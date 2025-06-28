@@ -11,8 +11,19 @@ Currently, two official plugins are available:
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
-Project directory structure
+## Project Directory Structure
+
+# Patient Management System (Frontend)
+
+This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
+
+---
+
+## Project Directory Structure
+
 The following is the directory structure of the application:
+
+```text
 C:.
 |   App.css
 |   App.jsx
@@ -62,7 +73,7 @@ C:.
 +---layouts
 |       MainLayout.jsx
 |
----pages
++---pages
         AddAppointment.jsx
         AddLabResult.jsx
         addPatient.jsx
