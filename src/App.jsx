@@ -11,7 +11,7 @@ import {
 } from './pages/home';
 import Settings from './pages/settings';
 import DocumentScan from './pages/document_list';
-import AddPatient from './pages/add_patient';
+import AddPatient from './pages/addPatient';
 import { Appointments } from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
