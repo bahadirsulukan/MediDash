@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import './pages/home.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Sidebar from './components/sidebar';
+
 import {
   TodayAppointments,
   QuickActions,
@@ -142,6 +143,7 @@ function App() {
                 <Route path="/invoices" element={<RechnungList />} />
                 <Route path="/rechnung-upload" element={<RechnungUpload />} />
               </Routes>
+
             </Box>
 
             <RightSidebar open={rightOpen} onClose={() => setRightOpen(false)} />

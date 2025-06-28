@@ -4,11 +4,10 @@ import {useState} from "react";
 import patientStore from "../data/PatientStore.js"
 import React from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import {  TextField, Button, Box, Autocomplete,} from "@mui/material";
+import {TextField, Button, Box, Autocomplete, Modal,} from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import {appointmentStore} from "../data/AppointmentStore";
 import { observer } from "mobx-react-lite";
-
 const AddAppointment =observer(()=>{
     const navigate = useNavigate();
     const [versicherungsIdsAndNames] = useState(patientStore.getAllVersicherungIds());
@@ -16,16 +15,19 @@ const AddAppointment =observer(()=>{
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [beschreibung, setBeschreibung] = useState("");
     return (
+        <Modal open  onClose={() => navigate(-1)}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <Box
                 sx={{
-                    maxWidth: 600,
-                    mx: "auto",
-                    mt: 6,
+                    position: "absolute",
+                    top: "40%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    width: 600,
+                    bgcolor: "#fff",
+                    boxShadow: 24,
                     p: 4,
-                    boxShadow: 3,
                     borderRadius: 2,
-                    backgroundColor: "#fff",
                 }}
             >
                 <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Termin hinzufügen</h1>
@@ -106,6 +108,7 @@ const AddAppointment =observer(()=>{
                 </form>
             </Box>
         </LocalizationProvider>
+        </Modal>
     );
 })
 
