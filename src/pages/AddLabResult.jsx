@@ -56,18 +56,32 @@ export default function AddLabResult() {
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box
         sx={{
-          maxWidth: 600,
+          maxWidth: 600,           // Increased width
           mx: "auto",
-          mt: 6,
-          p: 4,
-          boxShadow: 3,
-          borderRadius: 2,
-          backgroundColor: "#fff",
+          mt: 8,
+          p: 6,                    // More padding
+          borderRadius: "24px",
+          background: "#fff",
+          boxShadow: "0 4px 24px 0 rgba(0,0,0,0.08), 0 1.5px 6px 0 rgba(30,144,255,0.04)",
+          border: "1.5px solid #f0f1f3",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
-        <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Laborergebnis anlegen</h1>
-        <form onSubmit={handleSubmit}>
-          <Box mb={2}>
+        <h1 style={{
+          fontSize: "2.2rem",
+          fontWeight: 700,
+          marginBottom: "2rem",
+          marginTop: 0,
+          textAlign: "center",
+          color: "#222",
+          letterSpacing: "0.5px"
+        }}>
+          Laborergebnis anlegen
+        </h1>
+        <form onSubmit={handleSubmit} style={{ width: "100%" }}>
+          <Box mb={3}>
             <Autocomplete
               options={versicherungsIds}
               value={selectedPatient}
@@ -83,7 +97,7 @@ export default function AddLabResult() {
               )}
             />
           </Box>
-          <Box mb={2}>
+          <Box mb={3}>
             <DateTimePicker
               label="Ergebnis spätestens bis"
               value={datum}
@@ -94,7 +108,7 @@ export default function AddLabResult() {
               )}
             />
           </Box>
-          <Box mb={2}>
+          <Box mb={3}>
             <TextField
               select
               fullWidth
@@ -120,10 +134,10 @@ export default function AddLabResult() {
               placeholder="z.B. PCR-Test"
               multiline
               rows={1}
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
             />
           )}
-          <Box mb={2}>
+          <Box mb={3}>
             <TextField
               select
               fullWidth
@@ -147,9 +161,9 @@ export default function AddLabResult() {
             variant="outlined"
             multiline
             rows={1}
-            sx={{ mb: 2 }}
+            sx={{ mb: 3 }}
           />
-          <Box mt={4} style={{ justifyContent: "space-between", display: "flex" }}>
+          <Box mt={5} style={{ justifyContent: "space-between", display: "flex" }}>
             <Button
               type="submit"
               variant="contained"
