@@ -87,7 +87,7 @@ C:.
         Rechnungliste.jsx                               # Talal Saada
         settings.css                                    # Bahardir Sulukan
         settings.jsx                                    # Bahardir Sulukan
-
+'''
 
 
 ---
@@ -100,18 +100,19 @@ To run this project locally:
 bash'''
         sudo apt update
         sudo apt install nodejs npm
-
+'''
 2. **Clone the repository**
 '''bash
         git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
         cd your-repo
-
+'''
 3. **Install dependencies**
 npm install
-
+'''
 4. **Start the development server**
+bash'''
 npm run dev
-
+'''
 ---
 ## Notes
 Recommended Node.js version: 18.x or higher
