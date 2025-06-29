@@ -33,6 +33,12 @@ export class Patient {
         return this.termine.find(t => t.date.isAfter(jetzt));
     }
 
+    get letzterTermin() {
+        const now = dayjs();
+        const past = this.termine.filter((t) => t.date.isBefore(now));
+        return past.sort((a, b) => b.date.diff(a.date))[0];
+    }
+
     get terminZeit() {
         const termin = this.naechsterTermin;
         return termin ? termin.getFormattedDate('HH:mm') : null;

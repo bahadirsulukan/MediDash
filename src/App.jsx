@@ -102,10 +102,11 @@ function App() {
   const theme = createTheme({
     palette: {
       mode: darkMode ? "dark" : "light",
-      primary: { main: "#1ccfcf" },
+      primary: { main: "#1ccfcf", light: "#e0f7fa" },
       background: {
         default: darkMode ? "#181c20" : "#f7f7f7",
-        paper: darkMode ? "#23272c" : "#fff"
+        paper: darkMode ? "#23272c" : "#fff",
+        content: '#F9FAFB'
       },
       text: {
         primary: darkMode ? "#f5f5f5" : "#222"
@@ -156,7 +157,7 @@ function App() {
               component="main"
               sx={{
                 flexGrow: 1,
-                backgroundColor: '#F9FAFB',
+                backgroundColor: theme.palette.background.content,
                 p: 3,
                 transition: 'margin 0.3s',
                 minHeight: '100vh',
