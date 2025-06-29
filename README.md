@@ -115,7 +115,8 @@ npm install
 npm run dev
 ```
 ---
-### Windows Installation
+## Windows Installation
+
 
 1. **Install [Node.js (v18.x or newer)](https://nodejs.org)**  
    During installation, make sure to check the box that adds Node and npm to your PATH.
