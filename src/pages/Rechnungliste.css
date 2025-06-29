@@ -177,5 +177,89 @@
   background: #fafdff;
   border-radius: 12px;
 }
-/* Abstand zwischen Dateiname und Datum */
 
+/* 📱 Responsive Anpassung für kleine Bildschirme */
+@media (max-width: 778px) {
+  .invoice-list-page {
+    padding: 40px 24px 48px 24px;
+    margin: 60px auto 0 auto;
+    border-radius: 24px;
+  }
+
+  .invoice-list-searchfield {
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 14px;
+  }
+
+  .invoice-list-wrapper {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .invoice-list-tablecontainer {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .invoice-pdf-icon {
+    font-size: 1.4rem;
+  }
+
+  .invoice-dialog-paper {
+    width: 90% !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .invoice-dialog-title {
+    font-size: 1.25rem;
+  }
+
+  .invoice-dialog-content {
+    padding: 8px 0 !important;
+  }
+
+  .invoice-dialog-searchfield,
+  .invoice-edit-field {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  .invoice-patient-choice-wrapper {
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+
+  .invoice-patient-choice-text {
+    font-size: 1rem;
+  }
+
+  .invoice-dialog-actions {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 0;
+    align-items: stretch;
+  }
+
+  .invoice-to-upload-button {
+    font-size: 0.95rem;
+    padding: 10px 0;
+  }
+
+  .invoice-btn-delete,
+  .invoice-btn-edit {
+    width: 100%;
+    text-align: center;
+  }
+
+  .invoice-pdf-link {
+    font-size: 0.95rem;
+  }
+
+  .invoice-alert-error,
+  .invoice-alert-success {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}

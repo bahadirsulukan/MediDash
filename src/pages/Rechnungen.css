@@ -119,3 +119,60 @@
   font-size: 1rem;
   color: #1a1a1a;
 }
+
+/* 📱 Responsive Design für Mobilgeräte */
+@media (max-width: 778px) {
+  .invoice-upload-page {
+    padding: 40px 24px 48px 24px;
+    margin: 60px auto 0 auto;
+    border-radius: 24px;
+  }
+
+  .invoice-upload-dropzone {
+    padding: 40px 0;
+    font-size: 1rem;
+    border-radius: 18px;
+  }
+
+  .invoice-upload-icon {
+    font-size: 38px;
+  }
+
+  .invoice-upload-textfield {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  .invoice-upload-filelist {
+    font-size: 15px;
+  }
+
+  .invoice-upload-dialog .MuiDialog-paper {
+    padding: 16px;
+    width: 90%;
+    border-radius: 16px;
+  }
+
+  .invoice-upload-formfields {
+    gap: 16px;
+  }
+
+  .invoice-upload-buttonrow {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .invoice-upload-button {
+    width: 100%;
+  }
+
+  .invoice-upload-patient-button {
+    font-size: 0.95rem;
+  }
+
+  .invoice-patient-choice {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}
