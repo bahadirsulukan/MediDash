@@ -1,16 +1,3 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
 ## Project Directory Structure
 
 # Patient Management System (Frontend)
@@ -21,12 +8,13 @@ This is the frontend of a Patient Management System built with **React**. It pro
 
 ## Project Directory Structure
 
-The following is the directory structure of the application:
+This overview presents the application's directory structure and indicates which developer was responsible for each feature.
+Features labeled 'all' indicate that all team members have contributed to and modified the code.
 
 ```text
 C:.
-|   App.css                                             # Alle
-|   App.jsx                                             # Alle
+|   App.css                                             # All
+|   App.jsx                                             # All
 |   index.css                                           #
 |   main.jsx                                            #
 |
@@ -68,7 +56,7 @@ C:.
 +---data
 |       AppointmentStore.js                             # Osama Al Masalmeh
 |       LabResultStore.js                               # Abdelhafid Mrhailaf
-|       PatientHistoryStore.js                          # AbdelhafidMrhailaf    
+|       PatientHistoryStore.js                          # Abdelhafid Mrhailaf    
 |       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
@@ -99,3 +87,53 @@ C:.
         Rechnungliste.jsx                               # Talal Saada
         settings.css                                    # Bahardir Sulukan
         settings.jsx                                    # Bahardir Sulukan
+
+
+
+---
+
+##  Getting Started (Linux)
+
+To run this project locally:
+
+1. **Install Node.js and npm (if not already installed)**
+bash'''
+        sudo apt update
+        sudo apt install nodejs npm
+
+2. **Clone the repository**
+'''bash
+        git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
+        cd your-repo
+
+3. **Install dependencies**
+npm install
+
+4. **Start the development server**
+npm run dev
+
+---
+## Notes
+Recommended Node.js version: 18.x or higher
+
+The project uses Vite – after running npm run dev, the app should be available at:
+http://localhost:5173
+
+If ports conflict, Vite will suggest an available alternative.
+
+
+
+
+
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
