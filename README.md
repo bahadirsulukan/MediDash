@@ -115,6 +115,33 @@ npm install
 npm run dev
 ```
 ---
+### Windows Installation
+
+1. **Install [Node.js (v18.x or newer)](https://nodejs.org)**  
+   During installation, make sure to check the box that adds Node and npm to your PATH.
+
+2. **Clone the repository using Git Bash or Terminal**
+
+```bash
+git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
+cd hci
+```
+
+3. **Install dependencies**
+
+```bash
+npm install
+```
+
+4. **Start the development server**
+
+```bash
+npm run dev
+```
+
+> Note: You can use PowerShell, Git Bash, or Windows Terminal for these steps.
+
+---
 ## Notes
 Recommended Node.js version: 18.x or higher
 
