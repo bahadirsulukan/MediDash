@@ -71,8 +71,6 @@
   max-width: 100% !important;
   width: 600px !important;
   padding-bottom: 10px !important;
-  
-  
 }
 
 .invoice-dialog-title {
@@ -97,15 +95,23 @@
   border-radius: 12px;
 }
 
-/* Patientenwahl-Feld */
-.invoice-patient-choice {
-  background: #fafdff;
-  border-radius: 12px;
+/* Patientenwahl – neue Variante ohne Rahmen */
+.invoice-patient-choice-wrapper {
   margin-bottom: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.invoice-patient-choice-wrapper:hover {
+  background: #f0f0f0;
+}
+
+.invoice-patient-choice-text {
   font-weight: 500;
   font-size: 1rem;
   color: #1a1a1a;
-  cursor: pointer;
 }
 
 /* Bestätigungsdialog Buttons */

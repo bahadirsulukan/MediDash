@@ -51,11 +51,11 @@ export default function RechnungList() {
   };
 
   return (
-    <Box className="invoice-list-page">
+    <Box className="invoice-upload-page">
       <Dialog
         open={patientDialogOpen}
         fullWidth
-        maxWidth="xs"
+        maxWidth="md"
         classes={{ paper: "invoice-dialog-paper" }}
       >
         <DialogTitle className="invoice-dialog-title">Patient auswählen</DialogTitle>
@@ -73,14 +73,10 @@ export default function RechnungList() {
               `${p.vorname} ${p.nachname}`.toLowerCase().includes(patientSearch.toLowerCase())
             )
             .map((p) => (
-              <Box key={p.id}>
-                <TextField
-                  fullWidth
-                  value={`${p.vorname} ${p.nachname}`}
-                  onClick={() => handlePatientSelect(p)}
-                  InputProps={{ readOnly: true }}
-                  className="invoice-patient-choice"
-                />
+              <Box key={p.id} className="invoice-patient-choice-wrapper">
+                <Typography onClick={() => handlePatientSelect(p)} className="invoice-patient-choice-text">
+                  {`${p.vorname} ${p.nachname}`}
+                </Typography>
               </Box>
             ))}
           <Box sx={{ mt: 2 }}>
@@ -105,15 +101,15 @@ export default function RechnungList() {
         </DialogContent>
         <DialogActions className="invoice-dialog-actions">
           <Button onClick={() => setDeleteDialogOpen(false)}>Abbrechen</Button>
-          <Button variant="contained" color="error" onClick={handleDelete}>
+          <Button variant="contained" color="error" onClick={handleDelete} className="invoice-btn-delete">
             Löschen
           </Button>
         </DialogActions>
       </Dialog>
 
       {selectedPatient && (
-        <Box className="invoice-list-wrapper">
-          <Typography variant="h5" fontWeight={700} align="center" mb={3}>
+        <>
+          <Typography variant="h5" fontWeight={700} align="center" mb={3} color="#1ccfcf">
             Rechnungen von {selectedPatient.vorname} {selectedPatient.nachname}
           </Typography>
 
@@ -139,11 +135,11 @@ export default function RechnungList() {
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell>Name</TableCell>
-                  <TableCell>Versicherungsnummer</TableCell>
-                  <TableCell>Datum</TableCell>
-                  <TableCell>PDF</TableCell>
-                  <TableCell>Löschen</TableCell>
+                  <TableCell><strong>NAME</strong></TableCell>
+                  <TableCell><strong>Versicherungsnummer</strong></TableCell>
+                  <TableCell><strong>DATUM</strong></TableCell>
+                  <TableCell></TableCell>
+                  <TableCell></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -159,7 +155,7 @@ export default function RechnungList() {
                     <TableCell>{new Date(inv.date).toLocaleDateString("de-DE")}</TableCell>
                     <TableCell>
                       <IconButton onClick={() => openPdfFromBase64(inv.url)} color="primary">
-                        <PictureAsPdfIcon />
+                        <PictureAsPdfIcon className="invoice-pdf-icon" />
                       </IconButton>
                     </TableCell>
                     <TableCell>
@@ -178,7 +174,7 @@ export default function RechnungList() {
               </TableBody>
             </Table>
           </TableContainer>
-        </Box>
+        </>
       )}
     </Box>
   );
