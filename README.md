@@ -133,6 +133,9 @@ cd hci
 npm install
 ```
 
+> Note: If you get a Security Error, try: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+
 4. **Start the development server**
 
 ```bash
@@ -140,6 +143,7 @@ npm run dev
 ```
 
 > Note: You can use PowerShell, Git Bash, or Windows Terminal for these steps.
+
 
 ---
 ## Notes
