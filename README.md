@@ -25,13 +25,13 @@ The following is the directory structure of the application:
 
 ```text
 C:.
-|   App.css
-|   App.jsx
-|   index.css
-|   main.jsx
+|   App.css                                             #
+|   App.jsx                                             #
+|   index.css                                           #
+|   main.jsx                                            #
 |
 +---assets
-|       react.svg
+|       react.svg                                       #
 |
 +---classes
 |       appointmentClass.js                             # Osama Al Masalmeh
@@ -45,10 +45,10 @@ C:.
 |       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.css                # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.jsx                # Osama Al Masalmeh
-|       footer.jsx
-|       header.css
-|       header.jsx
-|       logo.jpg
+|       footer.jsx                                      #
+|       header.css                                      #
+|       header.jsx                                      #
+|       logo.jpg                                        #
 |       PatientHistoryCard.jsx                          # Abdelhafid Mrhailaf
 |       PatientLabResults.jsx                           # Abdelhafid Mrhailaf
 |       PatientLabResultsCard.jsx                       # Abdelhafid Mrhailaf
@@ -62,7 +62,7 @@ C:.
 +---context
 |       DarkModeContext.jsx                             # Bahardir Sulukan
 |       DocumentsContext.jsx                            # Bahardir Sulukan
-|       InvoicesContext.jsx                             # Abdelhafid Mrhailaf
+|       InvoicesContext.jsx                             # Talal Saada
 |
 +---data
 |       AppointmentStore.js                             # Osama Al Masalmeh
@@ -71,7 +71,7 @@ C:.
 |       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
-|       MainLayout.jsx
+|       MainLayout.jsx                                  #
 |
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
@@ -85,12 +85,12 @@ C:.
         document_list.jsx                               # Bahardir Sulukan
         document_upload.css                             # Bahardir Sulukan
         document_upload.jsx                             # Bahardir Sulukan
-        home.css
-        home.jsx
+        home.css                                        # 
+        home.jsx                                        # 
         PatientDetail.css                               # Abdelhafid Mrhailaf                       
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
         patients.jsx                                    # Abdelhafid Mrhailaf
-        Rechnung.css                                    # Talal Saada
+        Rechnung.css                                    
         Rechnungen.css                                  # Talal Saada
         Rechnungen.jsx                                  # Talal Saada
         Rechnungliste.css                               # Talal Saada
