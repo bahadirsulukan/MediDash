@@ -34,66 +34,66 @@ C:.
 |       react.svg
 |
 +---classes
-|       appointmentClass.js
-|       LabResultClass.js
-|       PatientClass.js
-|       PatientHistoryEntry.js
+|       appointmentClass.js                             # Osama Al Masalmeh
+|       LabResultClass.js                               # Abdelhafid Mrhailaf
+|       PatientClass.js                                 # Osama Al Masalmeh
+|       PatientHistoryEntry.js                          # Abdelhafid Mrhailaf
 |
 +---components
-|       AktuelleAufgaben.jsx
-|       appointmentList.jsx
-|       AppointmentListOfCheckedIn.jsx
-|       AppointmentListOfNotAttended.css
-|       AppointmentListOfNotAttended.jsx
+|       AktuelleAufgaben.jsx                            # Abdelhafid Mrhailaf
+|       appointmentList.jsx                             # Abdelhafid Mrhailaf
+|       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
+|       AppointmentListOfNotAttended.css                # Osama Al Masalmeh
+|       AppointmentListOfNotAttended.jsx                # Osama Al Masalmeh
 |       footer.jsx
 |       header.css
 |       header.jsx
 |       logo.jpg
-|       PatientHistoryCard.jsx
-|       PatientLabResults.jsx
-|       PatientLabResultsCard.jsx
-|       QuickActions.jsx
-|       RightSidebar.css
-|       RightSidebar.jsx
-|       searchField.css
-|       searchField.jsx
-|       sidebar.jsx
+|       PatientHistoryCard.jsx                          # Abdelhafid Mrhailaf
+|       PatientLabResults.jsx                           # Abdelhafid Mrhailaf
+|       PatientLabResultsCard.jsx                       # Abdelhafid Mrhailaf
+|       QuickActions.jsx                                # All
+|       RightSidebar.css                                # Abdelhafid Mrhailaf
+|       RightSidebar.jsx                                # Osama Al Masalmeh
+|       searchField.css                                 # Osama Al Masalmeh
+|       searchField.jsx                                 # Osama Al Masalmeh
+|       sidebar.jsx                                     # Osama Al Masalmeh
 |
 +---context
-|       DarkModeContext.jsx
-|       DocumentsContext.jsx
-|       InvoicesContext.jsx
+|       DarkModeContext.jsx                             # Bahardir Sulukan
+|       DocumentsContext.jsx                            # Bahardir Sulukan
+|       InvoicesContext.jsx                             # Abdelhafid Mrhailaf
 |
 +---data
-|       AppointmentStore.js
-|       LabResultStore.js
-|       PatientHistoryStore.js
-|       PatientStore.js
+|       AppointmentStore.js                             # Osama Al Masalmeh
+|       LabResultStore.js                               # Abdelhafid Mrhailaf
+|       PatientHistoryStore.js                          # Abdelhafid Mrhailaf    
+|       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
 |       MainLayout.jsx
 |
 +---pages
-        AddAppointment.jsx
-        AddLabResult.jsx
-        addPatient.jsx
-        appointments.css
-        appointments.jsx
-        deleted_document.css
-        deleted_documents.jsx
-        document_list.css
-        document_list.jsx
-        document_upload.css
-        document_upload.jsx
+        AddAppointment.jsx                              # Osama Al Masalmeh
+        AddLabResult.jsx                                # Abdelhafid Mrhailaf
+        addPatient.jsx                                  # Abdelhafid Mrhailaf ?    
+        appointments.css                                # Abdelhafid Mrhailaf ?
+        appointments.jsx                                # Abdelhafid Mrhailaf ?
+        deleted_document.css                            # Bahardir Sulukan
+        deleted_documents.jsx                           # Bahardir Sulukan
+        document_list.css                               # Bahardir Sulukan
+        document_list.jsx                               # Bahardir Sulukan
+        document_upload.css                             # Bahardir Sulukan
+        document_upload.jsx                             # Bahardir Sulukan
         home.css
         home.jsx
-        PatientDetail.css
-        PatientDetail.jsx
-        patients.jsx
-        Rechnung.css
-        Rechnungen.css
-        Rechnungen.jsx
-        Rechnungliste.css
-        Rechnungliste.jsx
-        settings.css
-        settings.jsx
+        PatientDetail.css                               # Abdelhafid Mrhailaf                       
+        PatientDetail.jsx                               # Abdelhafid Mrhailaf
+        patients.jsx                                    # Abdelhafid Mrhailaf
+        Rechnung.css                                    # Talal Saada
+        Rechnungen.css                                  # Talal Saada
+        Rechnungen.jsx                                  # Talal Saada
+        Rechnungliste.css                               # Talal Saada
+        Rechnungliste.jsx                               # Talal Saada
+        settings.css                                    # Bahardir Sulukan
+        settings.jsx                                    # Bahardir Sulukan
