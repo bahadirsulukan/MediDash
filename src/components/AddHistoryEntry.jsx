@@ -189,6 +189,16 @@ const AddHistoryEntry = observer(() => {
                 onChange={(e, newValue) => {
                   setSelectedCheckedIn(newValue);
                   setSelectedNotCheckedIn(null);
+                  // Felder automatisch füllen, wenn ein Termin gewählt wird
+                  if (newValue) {
+                    setBeschreibung(newValue.description || "");
+                    setBemerkung(newValue.bemerkung || "");
+                    setArzt(newValue.arzt || ARZTE[0]);
+                  } else {
+                    setBeschreibung("");
+                    setBemerkung("");
+                    setArzt(ARZTE[0]);
+                  }
                 }}
                 disabled={!patientObj}
                 renderInput={params => (
@@ -212,8 +222,18 @@ const AddHistoryEntry = observer(() => {
                 onChange={(e, newValue) => {
                   setSelectedNotCheckedIn(newValue);
                   setSelectedCheckedIn(null);
+                  // Felder zurücksetzen oder ggf. füllen
+                  if (newValue) {
+                    setBeschreibung(newValue.description || "");
+                    setBemerkung(newValue.bemerkung || "");
+                    setArzt(newValue.arzt || ARZTE[0]);
+                  } else {
+                    setBeschreibung("");
+                    setBemerkung("");
+                    setArzt(ARZTE[0]);
+                  }
                 }}
-                disabled={!patientObj}
+                disabled={!!selectedCheckedIn || !patientObj}
                 renderInput={params => (
                   <TextField
                     {...params}
@@ -257,22 +277,34 @@ const AddHistoryEntry = observer(() => {
                 variant="outlined"
                 sx={{ mb: 3 }}
               />
-              <TextField
-                select
-                label="Arzt"
-                value={arzt}
-                onChange={e => setArzt(e.target.value)}
-                required
-                fullWidth
-                variant="outlined"
-                sx={{ mb: 3 }}
-              >
-                {ARZTE.map(a => (
-                  <MenuItem key={a} value={a}>
-                    {a}
-                  </MenuItem>
-                ))}
-              </TextField>
+              {modus === "ausserhalb" ? (
+                <TextField
+                  label="Arzt"
+                  value={arzt}
+                  onChange={e => setArzt(e.target.value)}
+                  required
+                  fullWidth
+                  variant="outlined"
+                  sx={{ mb: 3 }}
+                />
+              ) : (
+                <TextField
+                  select
+                  label="Arzt"
+                  value={arzt}
+                  onChange={e => setArzt(e.target.value)}
+                  required
+                  fullWidth
+                  variant="outlined"
+                  sx={{ mb: 3 }}
+                >
+                  {ARZTE.map(a => (
+                    <MenuItem key={a} value={a}>
+                      {a}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
               <TextField
                 label="Bemerkung"
                 value={bemerkung}
