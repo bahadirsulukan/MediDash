@@ -25,8 +25,8 @@ The following is the directory structure of the application:
 
 ```text
 C:.
-|   App.css                                             #
-|   App.jsx                                             #
+|   App.css                                             # Alle
+|   App.jsx                                             # Alle
 |   index.css                                           #
 |   main.jsx                                            #
 |
@@ -40,8 +40,9 @@ C:.
 |       PatientHistoryEntry.js                          # Abdelhafid Mrhailaf
 |
 +---components
+|       AddHistoryEntry.jsx                             # Abdelhafid Mrhailaf
 |       AktuelleAufgaben.jsx                            # Abdelhafid Mrhailaf
-|       appointmentList.jsx                             # Abdelhafid Mrhailaf
+|       appointmentList.jsx                             # Osama Al Masalmeh
 |       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.css                # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.jsx                # Osama Al Masalmeh
@@ -54,7 +55,7 @@ C:.
 |       PatientLabResultsCard.jsx                       # Abdelhafid Mrhailaf
 |       QuickActions.jsx                                # All
 |       RightSidebar.css                                # Abdelhafid Mrhailaf
-|       RightSidebar.jsx                                # Osama Al Masalmeh
+|       RightSidebar.jsx                                # Abdelhafid Mrhailaf
 |       searchField.css                                 # Osama Al Masalmeh
 |       searchField.jsx                                 # Osama Al Masalmeh
 |       sidebar.jsx                                     # Osama Al Masalmeh
@@ -67,7 +68,7 @@ C:.
 +---data
 |       AppointmentStore.js                             # Osama Al Masalmeh
 |       LabResultStore.js                               # Abdelhafid Mrhailaf
-|       PatientHistoryStore.js                          # Abdelhafid Mrhailaf    
+|       PatientHistoryStore.js                          # AbdelhafidMrhailaf    
 |       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
@@ -76,9 +77,9 @@ C:.
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
         AddLabResult.jsx                                # Abdelhafid Mrhailaf
-        addPatient.jsx                                  # Abdelhafid Mrhailaf ?    
-        appointments.css                                # Abdelhafid Mrhailaf ?
-        appointments.jsx                                # Abdelhafid Mrhailaf ?
+        addPatient.jsx                                  # Niklas  
+        appointments.css                                # Osama Al Maslameh
+        appointments.jsx                                # Osama Al Maslameh
         deleted_document.css                            # Bahardir Sulukan
         deleted_documents.jsx                           # Bahardir Sulukan
         document_list.css                               # Bahardir Sulukan
@@ -86,10 +87,11 @@ C:.
         document_upload.css                             # Bahardir Sulukan
         document_upload.jsx                             # Bahardir Sulukan
         home.css                                        # 
-        home.jsx                                        # 
+        home.jsx                                        # All
         PatientDetail.css                               # Abdelhafid Mrhailaf                       
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
-        patients.jsx                                    # Abdelhafid Mrhailaf
+        patients.jsx     
+        patients2.jsx                                   # ?? kommisch datei                               
         Rechnung.css                                    
         Rechnungen.css                                  # Talal Saada
         Rechnungen.jsx                                  # Talal Saada
