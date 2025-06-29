@@ -19,6 +19,7 @@ export default function AddLabResult() {
   const [customTyp, setCustomTyp] = useState("");
   const [bemerkung, setBemerkung] = useState("");
   const [labor, setLabor] = useState(LABOR_LISTE[0] || ""); // Labor hinzufügen
+  const [success, setSuccess] = useState(false);
 
   // Prüfen, ob der aktuelle Typ nicht in der Liste ist
   const isCustom = typ && !TYPEN.includes(typ);
@@ -37,7 +38,8 @@ export default function AddLabResult() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!selectedPatient || !(typ || customTyp)) return;
-    const patient = patientStore.getPatientByVersicherungsId(selectedPatient);
+    const versicherungsNummer = selectedPatient.split(" ")[0];
+    const patient = patientStore.getPatientByVersicherungsId(versicherungsNummer);
     if (!patient) return;
     const finalTyp = typ === "Andere" ? customTyp : typ;
     const newLabResult = {
@@ -46,20 +48,23 @@ export default function AddLabResult() {
       datum,
       typ: finalTyp,
       bemerkung,
-      labor, // Labor hinzufügen
+      labor,
     };
     labResultStore.addLabResult(newLabResult);
-    navigate(-1);
+    setSuccess(true); // Erfolgsmeldung anzeigen
+    setTimeout(() => {
+      navigate(-1);
+    }, 1500); // Nach 1,5 Sekunden zurück
   };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Box
         sx={{
-          maxWidth: 600,           // Increased width
+          maxWidth: 600,
           mx: "auto",
           mt: 8,
-          p: 6,                    // More padding
+          p: 6,
           borderRadius: "24px",
           background: "#fff",
           boxShadow: "0 4px 24px 0 rgba(0,0,0,0.08), 0 1.5px 6px 0 rgba(30,144,255,0.04)",
@@ -80,6 +85,20 @@ export default function AddLabResult() {
         }}>
           Laborergebnis anlegen
         </h1>
+        {success && (
+          <div style={{
+            background: "#e8f5e9",
+            color: "#388e3c",
+            borderRadius: 10,
+            padding: "12px 24px",
+            marginBottom: 24,
+            fontWeight: 600,
+            fontSize: "1.1rem",
+            textAlign: "center"
+          }}>
+            Laborergebnis wurde erfolgreich angelegt!
+          </div>
+        )}
         <form onSubmit={handleSubmit} style={{ width: "100%" }}>
           <Box mb={3}>
             <Autocomplete
