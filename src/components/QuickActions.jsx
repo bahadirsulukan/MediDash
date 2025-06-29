@@ -20,7 +20,7 @@ export default function QuickActions() {
           className="rs-quick-btn"
           onClick={() => navigate("/document-upload")}
         >
-          Dokument Scannnen
+          Dokument Scannen
         </button>
         
         
@@ -30,6 +30,12 @@ export default function QuickActions() {
           onClick={() => navigate("/lab-request")}
         >
           Laborergebnisse anfordern
+        </button>
+        <button
+          className="rs-quick-btn"
+          onClick={() => navigate("/add-history")}
+        >
+          Patienthistorie hinzufügen
         </button>
       </div>
     </div>

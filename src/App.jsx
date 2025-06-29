@@ -33,6 +33,7 @@ import AddAppointment from "./pages/AddAppointment";
 import DeletedDocuments from "./pages/deleted_documents";
 import AddLabResult from "./pages/AddLabResult";
 import PatientsPage from "./pages/patients";
+import AddHistoryEntry from "./components/AddHistoryEntry";
 
 
 function AppContent({ darkMode, setDarkMode }) {
@@ -69,7 +70,8 @@ function AppContent({ darkMode, setDarkMode }) {
                 <Route path="/deleted-documents" element={<DeletedDocuments />} />
                 <Route path="/lab-request" element={<AddLabResult />} />
                 <Route path="/patient/:id" element={<PatientDetail />} />
-
+                <Route path="/add-history" element={<AddHistoryEntry />} />
+                
                 {/* ✅ Dokumente */}
                 <Route path="/document" element={<DocumentScan />} />
                 <Route path="/document-upload" element={<DocumentUpload />} />

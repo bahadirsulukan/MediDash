@@ -1,7 +1,9 @@
 import { makeAutoObservable } from "mobx";
 import { PatientHistoryEntry } from "../classes/PatientHistoryEntry";
 import dayjs from "dayjs";
+import patientStore from "./PatientStore";
 import { appointmentStore } from "./AppointmentStore"; // <-- import the appointment store
+import { Appointment } from "../classes/appointmentClass"; // Importiere die Appointment-Klasse
 
 class PatientHistoryStore {
     historyEntries = [];
@@ -68,6 +70,8 @@ class PatientHistoryStore {
                 );
             }
         });
+
+
     }
 
     getHistoryByPatientId(patientId) {
@@ -77,6 +81,26 @@ class PatientHistoryStore {
     addHistoryEntry(entryData) {
         const entry = new PatientHistoryEntry(entryData);
         this.historyEntries.push(entry);
+    }
+
+    
+    getAllPastAppointmentsByPatient() {
+        const today = dayjs();
+        return patientStore.patients.map(patient => ({
+            patientId: patient.id,
+            termine: appointmentStore.appointments.filter(
+                appt =>
+                    appt.patient.id === patient.id &&
+                    appt.date.isBefore(today, "minute") &&
+                    appt.checkedIn === true
+            )
+        }));
+    }
+
+    getPastCheckedInAppointmentsByPatientId(patientId) {
+        const all = this.getAllPastAppointmentsByPatient();
+        const found = all.find(entry => entry.patientId === patientId);
+        return found ? found.termine : [];
     }
 }
 
