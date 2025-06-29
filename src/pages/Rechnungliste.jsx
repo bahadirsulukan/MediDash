@@ -10,6 +10,7 @@ import { useInvoices } from "../context/InvoicesContext";
 import patientStore from "../data/PatientStore";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
 import { useNavigate } from "react-router-dom";
 
 export default function RechnungList() {
@@ -22,6 +23,10 @@ export default function RechnungList() {
   const [patientSearch, setPatientSearch] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedForDeleteId, setSelectedForDeleteId] = useState(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editInvoice, setEditInvoice] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [editDate, setEditDate] = useState("");
 
   const handlePatientSelect = (patient) => {
     setSelectedPatient(patient);
@@ -48,6 +53,21 @@ export default function RechnungList() {
     const blob = new Blob([byteArray], { type: 'application/pdf' });
     const blobUrl = URL.createObjectURL(blob);
     window.open(blobUrl, "_blank");
+  };
+
+  const handleEditClick = (inv) => {
+    setEditInvoice(inv);
+    setEditName(inv.name);
+    setEditDate(inv.date);
+    setEditDialogOpen(true);
+  };
+
+  const handleEditSave = () => {
+    if (editInvoice) {
+      editInvoice.name = editName;
+      editInvoice.date = editDate;
+      setEditDialogOpen(false);
+    }
   };
 
   return (
@@ -107,6 +127,38 @@ export default function RechnungList() {
         </DialogActions>
       </Dialog>
 
+      <Dialog
+        open={editDialogOpen}
+        onClose={() => setEditDialogOpen(false)}
+        classes={{ paper: "invoice-dialog-paper" }}
+      >
+        <DialogTitle className="invoice-dialog-title">Rechnung bearbeiten</DialogTitle>
+        <DialogContent className="invoice-dialog-content">
+          <TextField
+            fullWidth
+            label="Dateiname"
+            value={editName}
+            onChange={(e) => setEditName(e.target.value)}
+            className="invoice-edit-field"
+          />
+          <TextField
+            fullWidth
+            label="Datum"
+            type="date"
+            value={editDate}
+            onChange={(e) => setEditDate(e.target.value)}
+            className="invoice-edit-field"
+            InputLabelProps={{ shrink: true }}
+          />
+        </DialogContent>
+        <DialogActions className="invoice-dialog-actions">
+          <Button onClick={() => setEditDialogOpen(false)}>Abbrechen</Button>
+          <Button variant="contained" onClick={handleEditSave} className="invoice-btn-edit">
+            Speichern
+          </Button>
+        </DialogActions>
+      </Dialog>
+
       {selectedPatient && (
         <>
           <Typography variant="h5" fontWeight={700} align="center" mb={3} color="#1ccfcf">
@@ -140,6 +192,7 @@ export default function RechnungList() {
                   <TableCell><strong>DATUM</strong></TableCell>
                   <TableCell></TableCell>
                   <TableCell></TableCell>
+                  <TableCell></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -167,6 +220,11 @@ export default function RechnungList() {
                         color="error"
                       >
                         <DeleteIcon />
+                      </IconButton>
+                    </TableCell>
+                    <TableCell>
+                      <IconButton onClick={() => handleEditClick(inv)}>
+                        <EditIcon />
                       </IconButton>
                     </TableCell>
                   </TableRow>

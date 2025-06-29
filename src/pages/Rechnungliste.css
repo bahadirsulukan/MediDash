@@ -119,6 +119,15 @@
   font-weight: bold;
 }
 
+.invoice-btn-edit {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.invoice-btn-edit:hover {
+  background: #e3f2fd;
+}
+
 /* Alerts */
 .invoice-alert-error {
   border-radius: 12px;
@@ -161,3 +170,12 @@
 .invoice-to-upload-button:hover {
   background-color: #149e9e;
 }
+
+/* Neues: Eingabefelder im Edit-Dialog */
+.invoice-edit-field {
+  margin-bottom: 20px !important;
+  background: #fafdff;
+  border-radius: 12px;
+}
+/* Abstand zwischen Dateiname und Datum */
+
