@@ -71,7 +71,24 @@ class PatientHistoryStore {
             }
         });
 
-
+        // Add a Termin for each history entry to the corresponding patient
+        this.historyEntries.forEach(entry => {
+            const patient = patientStore.patients.find(p => p.id === entry.patientId);
+            if (patient) {
+                // Check if a termin with this date already exists
+                const exists = patient.termine.some(t => dayjs(t.date).isSame(entry.behandlungsDatum, "minute"));
+                if (!exists) {
+                    const appoint = new Appointment({
+                        date: entry.behandlungsDatum,
+                        patient: patient,
+                        checkedIn: true,
+                        description: entry.beschreibung,
+                        id: `history-${entry.id}`,
+                    });
+                    patient.addTermin(appoint);
+                }
+            }
+        });
     }
 
     getHistoryByPatientId(patientId) {

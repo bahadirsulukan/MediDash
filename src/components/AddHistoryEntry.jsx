@@ -36,9 +36,8 @@ const AddHistoryEntry = observer(() => {
 
   // Vergangene, eingecheckte Termine
   const checkedInAppointments = patientObj
-    ? appointmentStore.appointments.filter(
+    ? patientObj.termine.filter(
         appt =>
-          appt.patient.id === patientObj.id &&
           appt.date.isBefore(dayjs(), "minute") &&
           appt.checkedIn === true
       )
@@ -46,9 +45,8 @@ const AddHistoryEntry = observer(() => {
 
   // Vergangene, NICHT eingecheckte Termine
   const notCheckedInAppointments = patientObj
-    ? appointmentStore.appointments.filter(
+    ? patientObj.termine.filter(
         appt =>
-          appt.patient.id === patientObj.id &&
           appt.date.isBefore(dayjs(), "minute") &&
           appt.checkedIn === false
       )
