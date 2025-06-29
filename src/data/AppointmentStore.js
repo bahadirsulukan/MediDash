@@ -81,7 +81,7 @@ class AppointmentStore {
             return appt.checkedIn && isToday;
 
 
-        })
+        }).sort((b,a) => a.checkedInAt.valueOf() - b.checkedInAt.valueOf());
     }
     checkIn(id) {
         const appt = this.appointments.find(a => a.id === id);
@@ -89,10 +89,26 @@ class AppointmentStore {
     }
 
     addAppointment(apptData) {
-        let appoi = new Appointment(apptData);
-        this.appointments.push(appoi);
-        appoi.patient.addTermin(appoi);
+        const newApptTime = dayjs(apptData.date)
 
+        const conflict = this.appointments.some(existing => {
+            const existingTime = dayjs(existing.date)
+            const diffInMinutes = existingTime.diff(newApptTime, 'minute')
+
+            return (
+                (diffInMinutes >= 0 && diffInMinutes <= 29) ||
+                (diffInMinutes < 0 && Math.abs(diffInMinutes) <= 29)
+            )
+        })
+
+        if (conflict) {
+            return false
+        }
+
+        let appoi = new Appointment(apptData)
+        this.appointments.push(appoi)
+        appoi.patient.addTermin(appoi)
+        return true
     }
     deleteAppointment(id) {
         this.appointments = this.appointments.filter(appt => appt.id !== id);

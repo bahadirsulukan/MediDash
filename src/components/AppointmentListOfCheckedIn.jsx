@@ -5,7 +5,8 @@ import {appointmentStore} from "../data/AppointmentStore.js";
 import { observer } from 'mobx-react-lite';
 import { CheckCircle } from 'lucide-react'; // or use any icon library you prefer
 import dayjs from 'dayjs';
-
+import {getTimeDifferenceDescription} from "../assets/helperfunctions.js"
+import {useNavigate} from "react-router-dom";
 
 export const AppointmentListOfCheckedIn=observer(()=>{
     return (
@@ -24,18 +25,20 @@ export const Appointment = observer(({ prop }) => {
     const handleDelete = () => {
         appointmentStore.deleteAppointment(prop.id);
     };
+    const navigate = useNavigate();
 
     const now = dayjs();
     const isOverdue = now.diff(prop.date, 'minute') > 15;
     const checkedInAfterOverdue = prop.checkedInAt && prop.checkedInAt.isAfter(prop.date.add(15, 'minute'));
 
-    let backgroundColor = '#e8f5e9'; // default light green for checked-in
+    let backgroundColor = '#e8f5e9';
     let borderColor = '#27ae60';
     let shadowColor = 'rgba(39,174,96,0.15)';
     let statusText = (
         <>
-            <CheckCircle size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            Eingecheckt – Termin war um <strong>{prop.date.format('HH:mm')}</strong>
+            <CheckCircle size={16} style={{marginRight: 6, verticalAlign: 'middle'}}/>
+            Eingecheckt {getTimeDifferenceDescription(prop.date,prop.checkedInAt)} – Termin war
+            um <strong>{prop.date.format('HH:mm')}</strong>
         </>
     );
 
@@ -46,7 +49,7 @@ export const Appointment = observer(({ prop }) => {
         statusText = (
             <>
                 <CheckCircle size={16} color="#f39c12" style={{ marginRight: 6, verticalAlign: 'middle' }} />
-                Eingecheckt <strong>spät</strong> – Termin war um <strong>{prop.date.format('HH:mm')}</strong>
+                Eingecheckt {getTimeDifferenceDescription(prop.date,prop.checkedInAt)} – Termin war um <strong>{prop.date.format('HH:mm')}</strong>
             </>
         );
     }
@@ -89,10 +92,21 @@ export const Appointment = observer(({ prop }) => {
                 </div>
 
                 <div
-                    style={{
-                        fontSize: 22,
-                        fontWeight: '600',
-                        marginBottom: 4,
+                    onClick={()=>{navigate(`/patient/${prop.patient.id}`);}}     style={{
+                    fontSize: 22,
+                    fontWeight: "600",
+                    marginBottom: 4,
+                    color: "#2c3e50",
+                    cursor: "pointer",
+                    transition: "color 0.2s ease, text-decoration 0.2s ease"
+                }}
+                    onMouseEnter={e => {
+                        e.target.style.color = "#3498db";
+                        e.target.style.textDecoration = "underline";
+                    }}
+                    onMouseLeave={e => {
+                        e.target.style.color = "#2c3e50";
+                        e.target.style.textDecoration = "none";
                     }}
                 >
                     {prop.patient.vorname +" " +prop.patient.nachname}

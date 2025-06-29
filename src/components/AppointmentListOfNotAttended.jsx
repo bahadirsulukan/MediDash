@@ -1,9 +1,10 @@
-
+import { useNavigate } from "react-router-dom";
 import Checkbox from '@mui/material/Checkbox';
 import "./AppointmentListOfNotAttended.css";
 import {appointmentStore} from "../data/AppointmentStore.js";
 import { observer } from 'mobx-react-lite';
-import { XCircle } from 'lucide-react'; // Optional icon
+import { XCircle } from 'lucide-react';
+import dayjs from "dayjs"; // Optional icon
 
 export const AppointmentListOfNotAttended= observer(()=>{
     return (
@@ -21,6 +22,8 @@ export const Appointment = observer(({ prop }) => {
     const handleCheck = () => {
         appointmentStore.checkIn(prop.id);
     };
+    const navigate = useNavigate();
+
 
     return (
         <div style={{
@@ -44,11 +47,11 @@ export const Appointment = observer(({ prop }) => {
                 flexDirection: "column",
                 justifyContent: "center",
                 paddingLeft: 40,
-                color: prop.checkedIn ? "#2c3e50" : "#c0392b"
+                color:  "#c0392b"
             }}>
                 <div style={{
                     fontSize: 14,
-                    color: prop.checkedIn ? "#27ae60" : "#e74c3c",
+                    color: "#e74c3c",
                     marginBottom: 4,
                     fontWeight: 500,
                 }}>
@@ -58,11 +61,21 @@ export const Appointment = observer(({ prop }) => {
                         : `Nicht erschienen – Termin war um ${prop.date.format("HH:mm")}`}
                 </div>
 
-                <div style={{
-                    fontWeight: "600",
+                <div onClick={()=>{navigate(`/patient/${prop.patient.id}`);}}     style={{
                     fontSize: 22,
+                    fontWeight: "600",
                     marginBottom: 4,
-                }}>
+                    cursor: "pointer",
+                    transition: "color 0.2s ease, text-decoration 0.2s ease"
+                }}
+                     onMouseEnter={e => {
+                         e.target.style.color = "#154360";
+                         e.target.style.textDecoration = "underline";
+                     }}
+                     onMouseLeave={e => {
+                         e.target.style.color = "#e74c3c";
+                         e.target.style.textDecoration = "none";
+                     }}>
                     {prop.patient.vorname +" " +prop.patient.nachname}
                 </div>
 
@@ -84,6 +97,7 @@ export const Appointment = observer(({ prop }) => {
                 <Checkbox
                     checked={prop.checkedIn}
                     onChange={handleCheck}
+                    disabled={!prop.date.isSame(dayjs(), 'day')}
                 />
             </div>
         </div>

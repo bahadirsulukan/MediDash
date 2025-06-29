@@ -15,6 +15,8 @@ const AddAppointment =observer(()=>{
     const [selectedPatient, setSelectedPatient] = useState(null);
     const [beschreibung, setBeschreibung] = useState("");
     const [showSuccess, setShowSuccess] = useState(false);
+    const [showFailure, setShowFailure] = useState(false);
+
     return (
         <Modal open  onClose={() => navigate(-1)}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -38,18 +40,25 @@ const AddAppointment =observer(()=>{
                     if (selectedPatient && dateTime) {
                         const patient = patientStore.getPatientByVersicherungsId(selectedPatient);
                         const randomInt = Math.floor(Math.random() * 10000);
-                        appointmentStore.addAppointment({
+                        let success =appointmentStore.addAppointment({
                             id: randomInt,
                             date: dateTime,
                             patient,
                             description: beschreibung,
                             checkedIn: false,
                         });
-                        setSelectedPatient(null);
-                        setDateTime(null);
-                        setBeschreibung("");
-                        setShowSuccess(true);
-                        setTimeout(() => setShowSuccess(false), 3000);
+                        if(success){
+                            setSelectedPatient(null);
+                            setDateTime(null);
+                            setBeschreibung("");
+                            setShowSuccess(true);
+                            setTimeout(() => setShowSuccess(false), 3000);
+                        }else
+                        {
+                            setShowFailure(true);
+                            setTimeout(() => setShowFailure(false), 3000);
+                        }
+
 
                     }
                 }}>
@@ -91,6 +100,7 @@ const AddAppointment =observer(()=>{
 
                     <Box mb={2}>
                         <TextField
+                            value={beschreibung}
                             fullWidth
                             label="Beschreibung"
                             placeholder="Beschreibung des Termins"
@@ -103,6 +113,11 @@ const AddAppointment =observer(()=>{
                     {showSuccess && (
                         <Box mb={2} sx={{ color: "green", fontWeight: "bold" }}>
                             Termin erfolgreich gespeichert!
+                        </Box>
+                    )}
+                    {showFailure && (
+                        <Box mb={2} sx={{ color: "red", fontWeight: "bold" }}>
+                            Termin Konflikte!
                         </Box>
                     )}
                     <Box mt={4} style={{justifyContent: "space-between", display: "flex"}}>
