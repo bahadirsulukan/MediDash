@@ -1,5 +1,3 @@
-## Project Directory Structure
-
 # Patient Management System (Frontend)
 
 This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
