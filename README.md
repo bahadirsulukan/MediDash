@@ -26,7 +26,7 @@ Explore the various sections to understand how the project is structured and how
 
 ## Dashboard
 
-A clean and simple Home-Screen, so you do not lose track and catch all important information with one view!
+A clean and simple home screen, so you can stay on track and catch all the important information at a glance!
 
 ![Mainscreen: Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg)
 
