@@ -220,7 +220,8 @@ If ports conflict, Vite will suggest an available alternative.
 
 ## Changelog 
 
-## [0.0.19] – 2025-06-30
+<details>
+<summary>[0.0.19] – 2025-06-30</summary>
 
 ### Features
 - New styling for the "My Home" page  
@@ -242,7 +243,10 @@ If ports conflict, Vite will suggest an available alternative.
 - Merged changes from the `main` branch  
   _by Abdelhafid Mrhailaf_
 
-## [0.0.20] – 2025-06-29
+</details>
+
+<details>
+<summary>[0.0.20] – 2025-06-29</summary>
 
 ### Features
 - Improved patient design and added better buttons  
@@ -260,8 +264,10 @@ If ports conflict, Vite will suggest an available alternative.
 - Merged external updates and fixed the integration issues  
   _by Abdelhafid Mrhailaf_
 
+</details>
 
-## [0.0.16] – 2025-06-28
+<details>
+<summary>[0.0.16] – 2025-06-28</summary>
 
 ### Features
 - Improved patient name display while selecting patients  
@@ -291,7 +297,10 @@ If ports conflict, Vite will suggest an available alternative.
 - Merged the `main` branch with the feature branch for patient updates  
   _by Abdelhafid Mrhailaf_
 
-## [0.0.17] – 2025-06-27
+</details>
+
+<details>
+<summary>[0.0.17] – 2025-06-27</summary>
 
 ### Features
 - Added search field component for better navigation  
@@ -309,8 +318,10 @@ If ports conflict, Vite will suggest an available alternative.
 - Amended previous commit for clearer structure  
   _by Niklas Schreiber_
 
+</details>
 
-## [0.0.15] – 2025-06-24
+<details>
+<summary>[0.0.15] – 2025-06-24</summary>
 
 ### Features
 - Added multiple instances of `DatePicker` to enhance date selection functionality  
@@ -340,8 +351,10 @@ If ports conflict, Vite will suggest an available alternative.
 - Merged changes from the main repository into the working branch  
   _by Abdelhafid Mrhailaf_
 
+</details>
 
-## [0.0.14] – 2025-06-23
+<details>
+<summary>[0.0.14] – 2025-06-23</summary>
 
 ### Features
 - Added "Patient Card" feature to manage patient details  
@@ -375,9 +388,12 @@ If ports conflict, Vite will suggest an available alternative.
 - Minor fixes and enhancements to the UI layout  
   _by Bahadir Sulukan, Abdelhafid Mrhailaf_
 
+</details>
+
 ---
 
-## [0.0.13] – 2025-06-23
+<details>
+<summary>[0.0.13] – 2025-06-23</summary>
 
 ### Features
 - Merged `origin/main` into `FeatList`  
@@ -387,147 +403,7 @@ If ports conflict, Vite will suggest an available alternative.
 - New buttons added to enhance UI interaction  
   _by Abdelhafid Mrhailaf_
 - Sidebar correctly implemented  
-  _by Abdelhafid Mrhailaf_
-- Button names and interactions updated  
-  _by Abdelhafid Mrhailaf_
 
-### Bug Fixes
-- Fixed issues with button linking and placement  
-  _by Abdelhafid Mrhailaf_
-- Corrected main component size on the homepage  
-  _by Abdelhafid Mrhailaf_
-
-### Merges & Maintenance
-- Merged `FeatList` into `main`  
-  _by Osama Al Masalmeh_
-
----
-
-## [0.0.12] – 2025-06-21
-
-### Features
-- Added person to `appointmentsData.js` for better data handling  
-  _by Bahadir Sulukan_
-
-### Merges & Maintenance
-- Minor merges to synchronize with `main`  
-  _by Talal Saada, Osama Al Masalmeh_
-
----
-
-## [0.0.11] – 2025-06-20
-
-### Features
-- Updated document and settings pages, including Dark Mode improvements  
-  _by Bahadir Sulukan_
-- Refactored document section: added new upload components and removed old ones  
-  _by Bahadir Sulukan_
-- Cleaned up homepage (`home.jsx`) and removed old pages  
-  _by Bahadir Sulukan_
-
-### Merges & Maintenance
-- Merged `FeatList` into `main`  
-  _by Osama Al Masalmeh_
-
----
-
-## [0.0.10] – 2025-06-19
-
-### Features
-- Added `DatePicker` for date selection  
-  _by Osama Al Masalmeh_
-
-### Merges & Maintenance
-- Merged `FeatList` into `main`  
-  _by Osama Al Masalmeh_
-
----
-
-## [0.0.9] – 2025-06-18
-
-### Merges & Maintenance
-- Merged `settings-document-page` into `main`  
-  _by Osama Al Masalmeh_
-- Merged `home-page` into `main`  
-  _by Osama Al Masalmeh_
-
----
-
-## [0.0.8] – 2025-06-16
-
-### Merges & Maintenance
-- Merged `home-page` into `main`  
-  _by Abdelhafid Mrhailaf_
-
----
-
-## [0.0.7] – 2025-06-15
-
-### Features
-- Updated navbar design  
-  _by Osama Al Masalmeh_
-
----
-
-## [0.0.6] – 2025-06-14
-
-### Bug Fixes
-- Removed unused header from layout  
-  _by Niklas Schreiber_
-
-### Features
-- Added auto-reload feature  
-  _by Niklas Schreiber_
-
----
-
-## [0.0.5] – 2025-06-11
-
-### Merges & Maintenance
-- Merged `home-page` into `main`  
-  _by Abdelhafid Mrhailaf_
-
----
-
-## [0.0.4] – 2025-06-08
-
-### Features
-- Completed dashboard on homepage  
-  _by Abdelhafid Mrhailaf_
-- Added quick buttons to dashboard  
-  _by Abdelhafid Mrhailaf_
-
-### Merges & Maintenance
-- Merged `home-page` into `main`  
-  _by Abdelhafid Mrhailaf_
-
----
-
-## [0.0.3] – 2025-06-06
-
-### Features
-- Added all components to the homepage layout  
-  _by Abdelhafid Mrhailaf_
-
----
-
-## [0.0.2] – 2025-06-03
-
-### Features
-- Added sidebar to the application  
-  _by Abdelhafid Mrhailaf_
-
----
-
-## [0.0.1] – 2025-04-23
-
-### Features
-- Project initialized  
-  _by Niklas Schreiber_
-
----
-
-Note: For the full and unaltered commit history, please refer to the Git repository.
 
 ## Documentation and Maintenance
 
