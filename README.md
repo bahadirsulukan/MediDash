@@ -248,7 +248,7 @@ If ports conflict, Vite will suggest an available alternative.
 ---
 
 <details>
-<summary>[0.0.20] – 2025-06-29</summary>
+<summary>[0.0.18] – 2025-06-29</summary>
 
 ### Features
 - Improved patient design and added better buttons  
@@ -271,7 +271,7 @@ If ports conflict, Vite will suggest an available alternative.
 ---
 
 <details>
-<summary>[0.0.16] – 2025-06-28</summary>
+<summary>[0.0.17] – 2025-06-28</summary>
 
 ### Features
 - Improved patient name display while selecting patients  
@@ -306,7 +306,7 @@ If ports conflict, Vite will suggest an available alternative.
 ---
 
 <details>
-<summary>[0.0.17] – 2025-06-27</summary>
+<summary>[0.0.16] – 2025-06-27</summary>
 
 ### Features
 - Added search field component for better navigation  
