@@ -3,13 +3,12 @@
 
 Looking for something Specific? Here's a quick overview
 
-
 - [Features](#features)
 - [Project Directory Structure](#project-directory-structure)
 - [Getting Started (Linux)](#getting-started-linux)
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
-- [Release](#Release-Notes)
+- [Release](#release-notes)
 - [Documentation](#documentation)
 
 
