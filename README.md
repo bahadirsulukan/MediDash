@@ -9,7 +9,7 @@ Looking for something Specific? Here's a quick overview
 - [Getting Started (Linux)](#getting-started-linux)
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
-- [Release](#Release-v1.0.0–2025-06-30)
+- [Release](#Release-Notes)
 - [Documentation](#documentation)
 
 
