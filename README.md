@@ -242,7 +242,7 @@ If ports conflict, Vite will suggest an available alternative.
 ### Merges & Maintenance
 - Merged changes from the `main` branch  
   _by Abdelhafid Mrhailaf_
-
+---
 </details>
 
 <details>
@@ -265,7 +265,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
+---
 <details>
 <summary>[0.0.16] – 2025-06-28</summary>
 
@@ -296,7 +296,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 - Merged the `main` branch with the feature branch for patient updates  
   _by Abdelhafid Mrhailaf_
-
+---
 </details>
 
 <details>
@@ -317,7 +317,7 @@ If ports conflict, Vite will suggest an available alternative.
 ### Merges & Maintenance
 - Amended previous commit for clearer structure  
   _by Niklas Schreiber_
-
+---
 </details>
 
 <details>
@@ -350,7 +350,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 - Merged changes from the main repository into the working branch  
   _by Abdelhafid Mrhailaf_
-
+---
 </details>
 
 <details>
