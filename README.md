@@ -1,7 +1,18 @@
 
 # Overview
 
-Looking for something Specific? Here's a quick overview
+This document provides an in-depth look at the various features and components of the project. It is designed to offer a clear and comprehensive understanding of the application’s capabilities, layout, and the functionalities available to users. The following sections cover the key features, directory structure, installation guides for Linux and Windows, along with the latest release notes and documentation links.
+
+## Key Areas Covered:
+
+- **Features:** A short description of the core functionalities of the application.
+- **Project Directory Structure:** Insights into the organizational setup of the project codebase.
+- **Getting Started (Linux & Windows):** Step-by-step instructions for setting up the project on Linux and Windows platforms.
+- **Release Notes:** Highlights of the latest project updates, bug fixes, and new features.
+- **Documentation:** Access to detailed and continuously updated documentation for developers and users.
+
+Explore the various sections to understand how the project is structured and how you can utilize its features for efficient management of patient data, appointments, and medical documentation.
+
 
 - [Features](#features)
 - [Project Directory Structure](#project-directory-structure)
@@ -12,7 +23,7 @@ Looking for something Specific? Here's a quick overview
 - [Documentation and maintenance](#documentation-and-maintenance)
 
 # Features
----
+
 ## Patient Management
 
 Here you get a detailed overview of all patients registered at the practice. Each patient has a detailed view of their treatment history, lab results, and personal data.
