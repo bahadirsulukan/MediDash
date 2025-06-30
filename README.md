@@ -9,7 +9,7 @@ Looking for something Specific? Here's a quick overview
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
 - [Release](#release-notes)
-- [Documentation](#documentation-and-maintenance)
+- [Documentation and maintenance](#documentation-and-maintenance)
 
 
 ### Patient Management
