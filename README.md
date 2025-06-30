@@ -3,7 +3,7 @@
 This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
 
 
-![alt text](https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/pictures/MediDash-Dashboard.jpg "Mainscreen MediDash Dashboard")
+![logo](https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/pictures/MediDash-Dashboard.jpg "Mainscreen MediDash Dashboard")
 
 ---
 
