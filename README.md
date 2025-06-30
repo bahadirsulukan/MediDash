@@ -15,33 +15,46 @@ Looking for something Specific? Here's a quick overview
 
 
 
-# Features
-## Patient Management System (Frontend)
+## Features
 
-- This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+### Patient Management
 
-- Patient Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/PatientOverview.jpg) Mainscreen MediDash Dashboard
+Here you get a detailed overview of all patients registered at the practice. Each patient has a detailed view of their treatment history, lab results, and personal data.
 
+![Patient Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/PatientOverview.jpg)  
+*Overview of all patients registered at the practice.*
 
-- Appointment Scheduling and Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/OverviewAppointments.jpg) Mainscreen MediDash Dashboard
+![Patient Details](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DetailsPatient.jpg)  
+*Detailed view of a patient's personal data.*
 
+---
 
-- Displaying Lab Results 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+### Appointment Scheduling and Management
 
+This section shows all available appointments. The date is selectable to view past or future days.
 
-- Invoice and Document Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.jpg) Mainscreen MediDash Dashboard
+![Appointments Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/OverviewAppointments.jpg)  
+*Overview of scheduled appointments.*
 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoiceUpload.jpg) Mainscreen MediDash Dashboard
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesOverview.jpg) Mainscreen MediDash Dashboard
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesPatients.jpg) Mainscreen MediDash Dashboard
+---
 
+### Invoice and Document Management
 
+This feature allows you to upload and manage documents like prescriptions and medical reports. All documents are assigned to a patient to make searching easier.
 
+![Document Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.jpg)  
+*Documents of Karl Muster.*
+
+![Invoice Upload](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoiceUpload.jpg)  
+*Uploading an invoice.*
+
+![Patient Selection](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesPatients.jpg)  
+*Selecting the corresponding patient.*
+
+![Invoice Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesOverview.jpg)  
+*Overview of invoices for Karl Muster.*
+
+---
 
 
 ## Project Directory Structure
