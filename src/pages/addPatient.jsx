@@ -119,7 +119,7 @@ const AddPatient = observer(() => {
                     >
                         <TextField
                             sx={{width: widthHalf, marginBottom: 2}}
-                            label="Krankheit"
+                            label="Befund"
                             variant="outlined"
                             onChange={(e) => setIllnessAndDesc(
                                 illnessAndDesc.map((v, i) => {
@@ -132,7 +132,7 @@ const AddPatient = observer(() => {
                         />
                         <TextField
                             fullWidth
-                            label="Beschreibung"
+                            label="Anamese"
                             placeholder="Beschreibung der Krankheit"
                             multiline
                             rows={3}
