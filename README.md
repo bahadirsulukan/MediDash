@@ -16,8 +16,8 @@ Explore the various sections to understand how the project is structured and how
 
 - [Features](#features)
 - [Project Directory Structure](#project-directory-structure)
-- [Getting Started (Linux)](#getting-started-linux)
-- [Windows Installation](#windows-installation)
+- [Install guide Linux](#install-guide-linux)
+- [Install guide Windows](#install-guide-windows)
 - [Notes](#notes)
 - [Release](#release-notes)
 - [Documentation and maintenance](#documentation-and-maintenance)
@@ -177,9 +177,10 @@ npm run dev
 ---
 ## Install Guide Windows 
 
-
 1. **Install [Node.js (v22.x or newer)](https://nodejs.org)**  
+   [![Invoice Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallNodeJS.jpg?ref_type=heads)](https://nodejs.org)
    During installation, make sure to check the box that adds Node and npm to your PATH.
+
 
 2. **Clone the repository using Git Bash or Terminal**
 
