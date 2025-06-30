@@ -9,7 +9,7 @@ Looking for something Specific? Here's a quick overview
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
 - [Release](#release-notes)
-- [Documentation](#documentation)
+- [Documentation](#documentation-and-maintenance)
 
 
 ### Patient Management
@@ -517,7 +517,7 @@ If ports conflict, Vite will suggest an available alternative.
 
 Note: For the full and unaltered commit history, please refer to the Git repository.
 
-## Documentation
+## Documentation and Maintenance
 
 A more detailed documentation can be found here:
 https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/docs?ref_type=heads
