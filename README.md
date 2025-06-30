@@ -610,7 +610,7 @@ Note: For the full and unaltered commit history, please refer to the Git reposit
 
 ## Documentation and Maintenance
 
-A more detailed documentation can be found here:
+A more detailed in-depth documentation can be found here:
 https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/docs?ref_type=heads
 
 This documentation was created and is maintained by Dominik Walther. If you have any questions or comments regarding the documentation, feel free to reach out to me. <dominik.a.walther@stud.h-da.de>
