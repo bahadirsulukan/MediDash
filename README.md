@@ -11,8 +11,9 @@ Looking for something Specific? Here's a quick overview
 - [Release](#release-notes)
 - [Documentation and maintenance](#documentation-and-maintenance)
 
-
-### Patient Management
+# Features
+---
+## Patient Management
 
 Here you get a detailed overview of all patients registered at the practice. Each patient has a detailed view of their treatment history, lab results, and personal data.
 
@@ -24,7 +25,7 @@ Here you get a detailed overview of all patients registered at the practice. Eac
 
 ---
 
-### Appointment Scheduling and Management
+## Appointment Scheduling and Management
 
 This section shows all available appointments. The date is selectable to view past or future days.
 
@@ -33,7 +34,7 @@ This section shows all available appointments. The date is selectable to view pa
 
 ---
 
-### Invoice and Document Management
+## Invoice and Document Management
 
 This feature allows you to upload and manage documents like prescriptions and medical reports. All documents are assigned to a patient to make searching easier.
 
