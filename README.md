@@ -24,6 +24,12 @@ Explore the various sections to understand how the project is structured and how
 
 # Features
 
+##
+
+A clean and simple Home-Screen, so you do not lose track and catch all important information with one view!
+
+![Mainscreen: Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg)
+
 ## Patient Management
 
 Here you get a detailed overview of all patients registered at the practice. Each patient has a detailed view of their treatment history, lab results, and personal data.
