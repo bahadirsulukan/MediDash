@@ -71,7 +71,7 @@ export default function RechnungList() {
   };
 
   return (
-    <Box className="invoice-upload-page">
+    <Box className="invoice-list-page ">
       <Dialog
         open={patientDialogOpen}
         fullWidth
