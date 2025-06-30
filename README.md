@@ -403,6 +403,190 @@ If ports conflict, Vite will suggest an available alternative.
 - New buttons added to enhance UI interaction  
   _by Abdelhafid Mrhailaf_
 - Sidebar correctly implemented  
+  _by Abdelhafid Mrhailaf_
+- Button names and interactions updated  
+  _by Abdelhafid Mrhailaf_
+
+### Bug Fixes
+- Fixed issues with button linking and placement  
+  _by Abdelhafid Mrhailaf_
+- Corrected main component size on the homepage  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+</details>
+
+---
+
+## [0.0.12] – 2025-06-21
+
+<details>
+<summary>Features</summary>
+
+- Added person to `appointmentsData.js` for better data handling  
+  _by Bahadir Sulukan_
+
+</details>
+
+<details>
+<summary>Merges & Maintenance</summary>
+
+- Minor merges to synchronize with `main`  
+  _by Talal Saada, Osama Al Masalmeh_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.11] – 2025-06-20</summary>
+
+### Features
+- Updated document and settings pages, including Dark Mode improvements  
+  _by Bahadir Sulukan_
+- Refactored document section: added new upload components and removed old ones  
+  _by Bahadir Sulukan_
+- Cleaned up homepage (`home.jsx`) and removed old pages  
+  _by Bahadir Sulukan_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.10] – 2025-06-19</summary>
+
+### Features
+- Added `DatePicker` for date selection  
+  _by Osama Al Masalmeh_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.9] – 2025-06-18</summary>
+
+### Merges & Maintenance
+- Merged `settings-document-page` into `main`  
+  _by Osama Al Masalmeh_
+- Merged `home-page` into `main`  
+  _by Osama Al Masalmeh_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.8] – 2025-06-16</summary>
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.7] – 2025-06-15</summary>
+
+### Features
+- Updated navbar design  
+  _by Osama Al Masalmeh_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.6] – 2025-06-14</summary>
+
+### Bug Fixes
+- Removed unused header from layout  
+  _by Niklas Schreiber_
+
+### Features
+- Added auto-reload feature  
+  _by Niklas Schreiber_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.5] – 2025-06-11</summary>
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.4] – 2025-06-08</summary>
+
+### Features
+- Completed dashboard on homepage  
+  _by Abdelhafid Mrhailaf_
+- Added quick buttons to dashboard  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.3] – 2025-06-06</summary>
+
+### Features
+- Added all components to the homepage layout  
+  _by Abdelhafid Mrhailaf_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.2] – 2025-06-03</summary>
+
+### Features
+- Added sidebar to the application  
+  _by Abdelhafid Mrhailaf_
+
+</details>
+
+---
+
+<details>
+<summary>[0.0.1] – 2025-04-23</summary>
+
+### Features
+- Project initialized  
+  _by Niklas Schreiber_
+
+</details>
+
+---
+
+Note: For the full and unaltered commit history, please refer to the Git repository.
 
 
 ## Documentation and Maintenance
