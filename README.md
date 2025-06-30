@@ -421,18 +421,19 @@ If ports conflict, Vite will suggest an available alternative.
 
 ---
 
-## [0.0.12] – 2025-06-21
+
 
 <details>
-<summary>Features</summary>
+<summary>[0.0.12] – 2025-06-21</summary>
 
+### Features
 - Added person to `appointmentsData.js` for better data handling  
   _by Bahadir Sulukan_
 
-</details>
 
-<details>
-<summary>Merges & Maintenance</summary>
+
+
+### Merges & Maintenance
 
 - Minor merges to synchronize with `main`  
   _by Talal Saada, Osama Al Masalmeh_
