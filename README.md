@@ -178,8 +178,10 @@ npm run dev
 ## Install Guide Windows 
 
 1. **Install [Node.js (v22.x or newer)](https://nodejs.org)**  
-   [![Invoice Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallNodeJS.jpg?ref_type=heads)](https://nodejs.org)
+   [![Install NodeJS](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallNodeJS.jpg?ref_type=heads)](https://nodejs.org)
    During installation, make sure to check the box that adds Node and npm to your PATH.
+   ![PATH Variable](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/NodeJSInstallationGuide.jpg)  
+
 
 
 2. **Clone the repository using Git Bash or Terminal**
