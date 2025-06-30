@@ -8,8 +8,6 @@ Looking for something Specific? Here's a quick overview
 - [Getting Started (Linux)](#getting-started-linux)
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
-- [React + Vite](#react--vite)
-- [Expanding the ESLint configuration](#expanding-the-eslint-configuration)
 - [Documentation](#documentation)
 
 
@@ -206,24 +204,10 @@ http://localhost:5173
 
 If ports conflict, Vite will suggest an available alternative.
 
-
-
-
-
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
 ## Documentation
 
-This documentation was created and is maintained by Dominik Walther. If you have any questions or comments regarding the documentation, feel free to reach out to me.
+A more detailed documentation can be found here:
+https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/docs?ref_type=heads
+
+This documentation was created and is maintained by Dominik Walther. If you have any questions or comments regarding the documentation, feel free to reach out to me. <dominik.a.walther@stud.h-da.de>
 
