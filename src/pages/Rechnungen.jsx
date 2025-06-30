@@ -7,7 +7,6 @@ import {
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import patientStore from "../data/PatientStore";
 import { useInvoices } from "../context/InvoicesContext";
-import { v4 as uuidv4 } from "uuid";
 
 export default function InvoiceUpload() {
   const fileInputRef = useRef(null);
