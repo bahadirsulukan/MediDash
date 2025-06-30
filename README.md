@@ -1,7 +1,4 @@
 
-
----
-
 # Overview
 
 Looking for something Specific? Here's a quick overview
@@ -25,11 +22,11 @@ Looking for something Specific? Here's a quick overview
 ![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
 
 - Patient Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/PatientOverview.jpg) Mainscreen MediDash Dashboard
 
 
 - Appointment Scheduling and Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/OverviewAppointments.jpg) Mainscreen MediDash Dashboard
 
 
 - Displaying Lab Results 
@@ -37,11 +34,12 @@ Looking for something Specific? Here's a quick overview
 
 
 - Invoice and Document Management 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.jpg) Mainscreen MediDash Dashboard
 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoiceUpload.jpg) Mainscreen MediDash Dashboard
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesOverview.jpg) Mainscreen MediDash Dashboard
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesPatients.jpg) Mainscreen MediDash Dashboard
 
-- User-friendly Dashboard 
-![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
 
 
 
