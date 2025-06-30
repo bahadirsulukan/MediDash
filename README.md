@@ -141,7 +141,9 @@ C:.
 
 ---
 
-##  Getting Started (Linux)
+# Getting Started
+
+## Install Guide Linux
 
 To run this project locally:
 
@@ -164,7 +166,7 @@ npm install
 npm run dev
 ```
 ---
-## Windows Installation
+## Install Guide Windows 
 
 
 1. **Install [Node.js (v18.x or newer)](https://nodejs.org)**  
