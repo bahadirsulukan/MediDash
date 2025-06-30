@@ -42,8 +42,8 @@
 }
 
 .invoice-list-tablecontainer .MuiButton-root:hover {
-  background: #1ccfcf;
-  color: #fff;
+  background: #1ccfcf !important;
+  color: #fff !important;
 }
 
 /* PDF Icon */
@@ -159,8 +159,9 @@
   margin-top: 24px;
   width: 100%;
   font-weight: 600;
-  background-color: #1ccfcf;
-  color: white;
+  background-color: #1ccfcf !important
+;
+  color: black !important;
   border-radius: 16px;
   padding: 12px 0;
   transition: background 0.2s;
@@ -169,7 +170,7 @@
 }
 
 .invoice-to-upload-button:hover {
-  background-color: #149e9e;
+  background-color: #149e9e !important;
 }
 
 /* Neues: Eingabefelder im Edit-Dialog */
@@ -263,4 +264,10 @@
     font-size: 0.95rem;
     padding: 10px;
   }
+}
+.pg:hover {
+  background-color: #1ccfcf !important;
+  padding: 8px !important;
+  border-radius: 15px !important;
+  color: white !important;
 }
