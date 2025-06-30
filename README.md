@@ -215,7 +215,6 @@ http://localhost:5173
 
 If ports conflict, Vite will suggest an available alternative.
 
-
 # Release Notes
 
 ## Changelog 
@@ -242,8 +241,9 @@ If ports conflict, Vite will suggest an available alternative.
 ### Merges & Maintenance
 - Merged changes from the `main` branch  
   _by Abdelhafid Mrhailaf_
----
+
 </details>
+---
 
 <details>
 <summary>[0.0.20] – 2025-06-29</summary>
@@ -266,6 +266,7 @@ If ports conflict, Vite will suggest an available alternative.
 
 </details>
 ---
+
 <details>
 <summary>[0.0.16] – 2025-06-28</summary>
 
@@ -296,8 +297,9 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 - Merged the `main` branch with the feature branch for patient updates  
   _by Abdelhafid Mrhailaf_
----
+
 </details>
+---
 
 <details>
 <summary>[0.0.17] – 2025-06-27</summary>
@@ -317,8 +319,9 @@ If ports conflict, Vite will suggest an available alternative.
 ### Merges & Maintenance
 - Amended previous commit for clearer structure  
   _by Niklas Schreiber_
----
+
 </details>
+---
 
 <details>
 <summary>[0.0.15] – 2025-06-24</summary>
@@ -350,8 +353,9 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 - Merged changes from the main repository into the working branch  
   _by Abdelhafid Mrhailaf_
----
+
 </details>
+---
 
 <details>
 <summary>[0.0.14] – 2025-06-23</summary>
@@ -367,7 +371,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 - Header placed correctly within the layout  
   _by Abdelhafid Mrhailaf_
-  
+
 ### Bug Fixes
 - Fixed patient card rendering issues  
   _by Abdelhafid Mrhailaf_
@@ -375,7 +379,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 - Fixed static data issue, ensuring patient data is dynamically loaded  
   _by Abdelhafid Mrhailaf_
-  
+
 ### Improvements
 - Improved CSS styling for better layout  
   _by Abdelhafid Mrhailaf_
@@ -389,7 +393,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Bahadir Sulukan, Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -418,10 +421,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 
 </details>
-
 ---
-
-
 
 <details>
 <summary>[0.0.12] – 2025-06-21</summary>
@@ -430,16 +430,11 @@ If ports conflict, Vite will suggest an available alternative.
 - Added person to `appointmentsData.js` for better data handling  
   _by Bahadir Sulukan_
 
-
-
-
 ### Merges & Maintenance
-
 - Minor merges to synchronize with `main`  
   _by Talal Saada, Osama Al Masalmeh_
 
 </details>
-
 ---
 
 <details>
@@ -458,7 +453,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 
 </details>
-
 ---
 
 <details>
@@ -473,7 +467,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 
 </details>
-
 ---
 
 <details>
@@ -486,7 +479,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 
 </details>
-
 ---
 
 <details>
@@ -497,7 +489,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -508,7 +499,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Osama Al Masalmeh_
 
 </details>
-
 ---
 
 <details>
@@ -523,7 +513,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Niklas Schreiber_
 
 </details>
-
 ---
 
 <details>
@@ -534,7 +523,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -551,7 +539,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -562,7 +549,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -573,7 +559,6 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 </details>
-
 ---
 
 <details>
@@ -584,11 +569,9 @@ If ports conflict, Vite will suggest an available alternative.
   _by Niklas Schreiber_
 
 </details>
-
 ---
 
 Note: For the full and unaltered commit history, please refer to the Git repository.
-
 
 ## Documentation and Maintenance
 
