@@ -24,7 +24,7 @@ Explore the various sections to understand how the project is structured and how
 
 # Features
 
-##
+## Dashboard
 
 A clean and simple Home-Screen, so you do not lose track and catch all important information with one view!
 
