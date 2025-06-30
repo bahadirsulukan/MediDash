@@ -3,17 +3,15 @@
 
 Looking for something Specific? Here's a quick overview
 
+
 - [Features](#features)
 - [Project Directory Structure](#project-directory-structure)
 - [Getting Started (Linux)](#getting-started-linux)
 - [Windows Installation](#windows-installation)
 - [Notes](#notes)
+- [Release](#Release-v1.0.0–2025-06-30)
 - [Documentation](#documentation)
 
-
-
-
-## Features
 
 ### Patient Management
 
@@ -169,7 +167,7 @@ npm run dev
 ## Install Guide Windows 
 
 
-1. **Install [Node.js (v18.x or newer)](https://nodejs.org)**  
+1. **Install [Node.js (v22.x or newer)](https://nodejs.org)**  
    During installation, make sure to check the box that adds Node and npm to your PATH.
 
 2. **Clone the repository using Git Bash or Terminal**
@@ -199,12 +197,326 @@ npm run dev
 
 ---
 ## Notes
-Recommended Node.js version: 18.x or higher
+Recommended Node.js version: 22.x or higher
 
 The project uses Vite – after running npm run dev, the app should be available at:
 http://localhost:5173
 
 If ports conflict, Vite will suggest an available alternative.
+
+
+# Release Notes
+
+## Changelog 
+
+## [0.0.19] – 2025-06-30
+
+### Features
+- New styling for the "My Home" page  
+  _by Abdelhafid Mrhailaf_
+- Added "Credits" section to documentation  
+  _by Dominik Walther_
+
+### Bug Fixes
+- Fixed file deletion issue  
+  _by Abdelhafid Mrhailaf_
+- Fixed external appointments for patients  
+  _by Abdelhafid Mrhailaf_
+- Fixed auto-check-in for appointments  
+  _by Abdelhafid Mrhailaf_
+- Fixed labor results form functionality  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged changes from the `main` branch  
+  _by Abdelhafid Mrhailaf_
+
+## [0.0.20] – 2025-06-29
+
+### Features
+- Improved patient design and added better buttons  
+  _by Niklas Schreiber_
+
+### Bug Fixes
+- Updated README file with relevant changes  
+  _by Abdelhafid Mrhailaf, Dominik Walther_
+
+### Documentation
+- Added additional documentation for updates and fixes  
+  _by Dominik Walther_
+
+### Merges & Maintenance
+- Merged external updates and fixed the integration issues  
+  _by Abdelhafid Mrhailaf_
+
+
+## [0.0.16] – 2025-06-28
+
+### Features
+- Improved patient name display while selecting patients  
+  _by Osama Al Masalmeh_
+- Added search bar for today's appointment component  
+  _by Abdelhafid Mrhailaf_
+- Added a better design and functionality for the 'Add Patient' feature  
+  _by Niklas Schreiber_
+- Added patient history for better tracking of past appointments  
+  _by Abdelhafid Mrhailaf_
+
+### Bug Fixes
+- Fixed the styling of the laboranfordern component  
+  _by Abdelhafid Mrhailaf_
+- Fixed the right sidebar icon position  
+  _by Abdelhafid Mrhailaf_
+- Resolved the issue of clickable names and lab functionality  
+  _by Abdelhafid Mrhailaf_
+- Sidebar now positioned correctly  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `main` into current working branch  
+  _by Osama Al Masalmeh_
+- Merged remote-tracking branch into `main`  
+  _by Osama Al Masalmeh_
+- Merged the `main` branch with the feature branch for patient updates  
+  _by Abdelhafid Mrhailaf_
+
+## [0.0.17] – 2025-06-27
+
+### Features
+- Added search field component for better navigation  
+  _by Niklas Schreiber_
+- Improved header styling and design for better readability  
+  _by Niklas Schreiber_
+- Added 'Add Patients' page with improved functionality  
+  _by Niklas Schreiber_
+
+### Bug Fixes
+- Fixed the top margin for the appointments section for better alignment  
+  _by Niklas Schreiber_
+
+### Merges & Maintenance
+- Amended previous commit for clearer structure  
+  _by Niklas Schreiber_
+
+
+## [0.0.15] – 2025-06-24
+
+### Features
+- Added multiple instances of `DatePicker` to enhance date selection functionality  
+  _by Osama Al Masalmeh_
+- Pop-ups for delete functionality, document listing, and listing documents by ID added  
+  _by Bahadir Sulukan_
+- Added `Laborergebnisse` feature for today's patient data  
+  _by Abdelhafid Mrhailaf_
+- The to-do list functionality is now fully optimized and improved  
+  _by Abdelhafid Mrhailaf_
+
+### Bug Fixes
+- Fixed the misplaced App Banner in `App.jsx` (line 116)  
+  _by Dominik Walther_
+- Corrected the component size issue for better layout consistency  
+  _by Abdelhafid Mrhailaf_
+- Adjusted top and bottom padding for the correct alignment  
+  _by Abdelhafid Mrhailaf_
+- Resolved issues with appointment data retrieval from the appointment objects  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `FeatList` branch into `main`  
+  _by Osama Al Masalmeh_
+- Merged `main` into `FeatList`  
+  _by Osama Al Masalmeh_
+- Merged changes from the main repository into the working branch  
+  _by Abdelhafid Mrhailaf_
+
+
+## [0.0.14] – 2025-06-23
+
+### Features
+- Added "Patient Card" feature to manage patient details  
+  _by Abdelhafid Mrhailaf_
+- Added time attributes to patient data  
+  _by Abdelhafid Mrhailaf_
+- Enabled fetching of patient data dynamically instead of hardcoding  
+  _by Abdelhafid Mrhailaf_
+- Data is now fetched from the `patientstore` file and only shows today's patients  
+  _by Abdelhafid Mrhailaf_
+- Header placed correctly within the layout  
+  _by Abdelhafid Mrhailaf_
+  
+### Bug Fixes
+- Fixed patient card rendering issues  
+  _by Abdelhafid Mrhailaf_
+- Corrected the size of UI elements to improve layout  
+  _by Abdelhafid Mrhailaf_
+- Fixed static data issue, ensuring patient data is dynamically loaded  
+  _by Abdelhafid Mrhailaf_
+  
+### Improvements
+- Improved CSS styling for better layout  
+  _by Abdelhafid Mrhailaf_
+- Made the patient card feature more interactive  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged remote branch `origin/main` into `FeatList`  
+  _by Osama Al Masalmeh_
+- Minor fixes and enhancements to the UI layout  
+  _by Bahadir Sulukan, Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.13] – 2025-06-23
+
+### Features
+- Merged `origin/main` into `FeatList`  
+  _by Osama Al Masalmeh_
+- Implemented new `DatePicker` for appointment scheduling  
+  _by Osama Al Masalmeh_
+- New buttons added to enhance UI interaction  
+  _by Abdelhafid Mrhailaf_
+- Sidebar correctly implemented  
+  _by Abdelhafid Mrhailaf_
+- Button names and interactions updated  
+  _by Abdelhafid Mrhailaf_
+
+### Bug Fixes
+- Fixed issues with button linking and placement  
+  _by Abdelhafid Mrhailaf_
+- Corrected main component size on the homepage  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+---
+
+## [0.0.12] – 2025-06-21
+
+### Features
+- Added person to `appointmentsData.js` for better data handling  
+  _by Bahadir Sulukan_
+
+### Merges & Maintenance
+- Minor merges to synchronize with `main`  
+  _by Talal Saada, Osama Al Masalmeh_
+
+---
+
+## [0.0.11] – 2025-06-20
+
+### Features
+- Updated document and settings pages, including Dark Mode improvements  
+  _by Bahadir Sulukan_
+- Refactored document section: added new upload components and removed old ones  
+  _by Bahadir Sulukan_
+- Cleaned up homepage (`home.jsx`) and removed old pages  
+  _by Bahadir Sulukan_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+---
+
+## [0.0.10] – 2025-06-19
+
+### Features
+- Added `DatePicker` for date selection  
+  _by Osama Al Masalmeh_
+
+### Merges & Maintenance
+- Merged `FeatList` into `main`  
+  _by Osama Al Masalmeh_
+
+---
+
+## [0.0.9] – 2025-06-18
+
+### Merges & Maintenance
+- Merged `settings-document-page` into `main`  
+  _by Osama Al Masalmeh_
+- Merged `home-page` into `main`  
+  _by Osama Al Masalmeh_
+
+---
+
+## [0.0.8] – 2025-06-16
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.7] – 2025-06-15
+
+### Features
+- Updated navbar design  
+  _by Osama Al Masalmeh_
+
+---
+
+## [0.0.6] – 2025-06-14
+
+### Bug Fixes
+- Removed unused header from layout  
+  _by Niklas Schreiber_
+
+### Features
+- Added auto-reload feature  
+  _by Niklas Schreiber_
+
+---
+
+## [0.0.5] – 2025-06-11
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.4] – 2025-06-08
+
+### Features
+- Completed dashboard on homepage  
+  _by Abdelhafid Mrhailaf_
+- Added quick buttons to dashboard  
+  _by Abdelhafid Mrhailaf_
+
+### Merges & Maintenance
+- Merged `home-page` into `main`  
+  _by Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.3] – 2025-06-06
+
+### Features
+- Added all components to the homepage layout  
+  _by Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.2] – 2025-06-03
+
+### Features
+- Added sidebar to the application  
+  _by Abdelhafid Mrhailaf_
+
+---
+
+## [0.0.1] – 2025-04-23
+
+### Features
+- Project initialized  
+  _by Niklas Schreiber_
+
+---
+
+Note: For the full and unaltered commit history, please refer to the Git repository.
 
 ## Documentation
 
@@ -212,4 +524,5 @@ A more detailed documentation can be found here:
 https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/docs?ref_type=heads
 
 This documentation was created and is maintained by Dominik Walther. If you have any questions or comments regarding the documentation, feel free to reach out to me. <dominik.a.walther@stud.h-da.de>
+
 
