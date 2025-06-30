@@ -7,6 +7,20 @@ This is the frontend of a Patient Management System built with **React**. It pro
 
 ---
 
+# Overview
+
+Looking for something Specific? Here's a quick overview
+
+- [Features](#features)
+- [Project Directory Structure](#project-directory-structure)
+- [Getting Started (Linux)](#getting-started-linux)
+- [Windows Installation](#windows-installation)
+- [Notes](#notes)
+- [React + Vite](#react--vite)
+- [Expanding the ESLint configuration](#expanding-the-eslint-configuration)
+- [Documentation](#documentation)
+
+
 ## Project Directory Structure
 
 This overview presents the application's directory structure and indicates which developer was responsible for each feature.
