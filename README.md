@@ -1,8 +1,50 @@
-# Patient Management System (Frontend)
 
-This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
 
 ---
+
+# Overview
+
+Looking for something Specific? Here's a quick overview
+
+- [Features](#features)
+- [Project Directory Structure](#project-directory-structure)
+- [Getting Started (Linux)](#getting-started-linux)
+- [Windows Installation](#windows-installation)
+- [Notes](#notes)
+- [React + Vite](#react--vite)
+- [Expanding the ESLint configuration](#expanding-the-eslint-configuration)
+- [Documentation](#documentation)
+
+
+
+
+# Features
+## Patient Management System (Frontend)
+
+- This is the frontend of a Patient Management System built with **React**. It provides a user interface for managing patients, appointments, lab results, invoices, and documents. The app is modular, component-based, and structured for scalability.
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+- Patient Management 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+
+- Appointment Scheduling and Management 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+
+- Displaying Lab Results 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+
+- Invoice and Document Management 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+
+- User-friendly Dashboard 
+![Patient Managment System Dashboard](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDash-Dashboard.jpg) Mainscreen MediDash Dashboard
+
+
+
 
 ## Project Directory Structure
 
