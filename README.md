@@ -16,6 +16,7 @@ Explore the various sections to understand how the project is structured and how
 
 - [Features](#features)
 - [Project Directory Structure](#project-directory-structure)
+- [Getting Started](#getting-started)
 - [Install guide Linux](#install-guide-linux)
 - [Install guide Windows](#install-guide-windows)
 - [Notes](#notes)
