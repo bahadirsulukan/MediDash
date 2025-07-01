@@ -160,8 +160,8 @@ C:.
 
 - Download the Repository as Zip folder or clone it.
 
-<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip">
-  <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
+<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/main/MediDash-Archive.zip">
+  <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
 </a>
 
 > **Note:** Click the image above to download the repository as a ZIP file. This is the **Download Button**.
