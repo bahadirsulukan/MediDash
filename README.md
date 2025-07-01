@@ -56,7 +56,7 @@ This section shows all available appointments. The date is selectable to view pa
 This feature allows you to upload and manage documents like prescriptions and medical reports. All documents are assigned to a patient to make searching easier.
 
 ![Document Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.jpg)  
-*Documents of Karl Muster.*
+*Documents of Lena Schmidt.*
 
 ![Invoice Upload](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoiceUpload.jpg)  
 *Uploading an invoice.*
@@ -167,7 +167,7 @@ To run this project locally:
         sudo apt update
         sudo apt install nodejs npm
 ```
-2. **Clone the repository**
+2. **Clone the repository or unpack .zip Folder**
 ```bash
         git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
         cd your-repo
@@ -197,7 +197,7 @@ npm run dev
 
 
 
-2. **Clone the repository using Git Bash or Terminal**
+2. **Clone the repository using Git Bash or Terminal or unpack .zip Folder**
 
 ```bash
 git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
