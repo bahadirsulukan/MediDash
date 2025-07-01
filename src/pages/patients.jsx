@@ -202,8 +202,8 @@ const Patients = observer(() => {
                 Patient hinzufügen
                 </Button>
             </Box>
-            <TableContainer component={Paper}>
-                <Table sx={{ minWidth: 300 }} aria-label="customized table">
+            <TableContainer sx={{maxHeight: "70vh"}} component={Paper}>
+                <Table stickyHeader sx={{ minWidth: 300 }} aria-label="customized table">
                     <TableHead>
                     <TableRow>
                         {header.map((v) => (
