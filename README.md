@@ -20,7 +20,7 @@ Explore the various sections to understand how the project is structured and how
 - [Install guide Linux](#install-guide-linux)
 - [Install guide Windows](#install-guide-windows)
 - [Notes](#notes)
-- [Release](#release-notes)
+- [Release notes and changelog](#release-notes)
 - [Documentation and maintenance](#documentation-and-maintenance)
 
 # Features
