@@ -1,9 +1,11 @@
 /* Haupt-Container */
 .invoice-list-page {
- max-width: 1400px;
-    min-height: 900px;
-    margin: 60px auto 0 auto;
-    padding: 64px 48px 64px 48px;
+ width: 90vw;
+    max-width: 2900px;
+    min-width: 820px;
+    min-height: 85vh;
+    margin: 40px auto 0 auto;
+    padding: 5vw 3vw;
     background: #f7f7f7;
     border-radius: 40px;
     box-shadow: 0 12px 60px rgba(0, 0, 0, 0.12);
@@ -12,6 +14,7 @@
     flex-direction: column;
     justify-content: center;
     color: #222;
+    transition: width 0.2s, padding 0.2s;
     position: relative;
 }
 
