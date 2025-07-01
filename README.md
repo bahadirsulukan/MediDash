@@ -83,8 +83,8 @@ Features labeled 'all' indicate that all team members have contributed to and mo
 C:.
 |   App.css                                             # All
 |   App.jsx                                             # All
-|   index.css                                           #
-|   main.jsx                                            #
+|   index.css                                           # All
+|   main.jsx                                            # All
 |
 +---classes
 |       appointmentClass.js                             # Osama Al Masalmeh
@@ -100,10 +100,10 @@ C:.
 |       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.css                # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.jsx                # Osama Al Masalmeh
-|       footer.jsx                                      #
-|       header.css                                      #
-|       header.jsx                                      #
-|       logo.jpg                                        #
+|       footer.jsx                                      # All
+|       header.css                                      # All
+|       header.jsx                                      # All
+|       logo.jpg                                        # All
 |       PatientHistoryCard.jsx                          # Abdelhafid Mrhailaf
 |       patientInputDialog.jsx                          # Niklas Schreiber
 |       PatientLabResults.jsx                           # Abdelhafid Mrhailaf
@@ -127,7 +127,7 @@ C:.
 |       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
-|       MainLayout.jsx                                  #
+|       MainLayout.jsx                                  # All
 |
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
@@ -140,7 +140,7 @@ C:.
         document_list.jsx                               # Bahardir Sulukan
         document_upload.css                             # Bahardir Sulukan
         document_upload.jsx                             # Bahardir Sulukan
-        home.css                                        # 
+        home.css                                        # All
         home.jsx                                        # All
         PatientDetail.css                               # Abdelhafid Mrhailaf                       
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
