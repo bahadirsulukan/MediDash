@@ -233,11 +233,14 @@ export default function RechnungList() {
                     </TableCell>
                   </TableRow>
                 ))}
+                
               </TableBody>
             </Table>
           </TableContainer>
         </>
+        
       )}
+      
     </Box>
   );
 }
