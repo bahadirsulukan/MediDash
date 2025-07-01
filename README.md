@@ -186,6 +186,9 @@ npm run dev
 1. **Install Node.js (v22.x or newer)**  
 
    ![Install NodeJS](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallNodeJS.jpg?ref_type=heads)
+
+   - By clicking this button you get directly redirected to NodeJs' download page. 
+
    [![Install Button](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallButtonNodeJS.jpg)](https://nodejs.org/en/download) 
 
    - During installation, make sure to check the box that adds Node and npm to your PATH.
@@ -232,6 +235,29 @@ If ports conflict, Vite will suggest an available alternative.
 # Release Notes
 
 ## Changelog 
+
+<details>
+<summary>[0.0.20] – 2025-07-01</summary>
+
+### Features
+- Removed Dark Mode functionality  
+  _by Bahadir Sulukan_
+
+### Bug Fixes
+- Fixed document page layout  
+  _by Bahadir Sulukan_
+- Added more features to settings page  
+  _by Bahadir Sulukan_
+
+### Merges & Maintenance
+- Updated document list & deleted document functionality  
+  _by Bahadir Sulukan_
+- Fixed issues with invoice update  
+  _by Talal Saada_
+
+</details>
+
+---
 
 <details>
 <summary>[0.0.19] – 2025-06-30</summary>
