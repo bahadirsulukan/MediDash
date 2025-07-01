@@ -50,6 +50,8 @@ function PatientInputDialog({
                     boxShadow: 24,
                     p: 4,
                     borderRadius: 2,
+                    overflowY: "scroll",
+                    maxHeight: "80vh"
                 }}
             >
                 <Typography variant="h4" sx={{marginBottom: 4}}>

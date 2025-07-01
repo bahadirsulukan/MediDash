@@ -68,6 +68,9 @@ This feature allows you to upload and manage documents like prescriptions and me
 ![Invoice Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesOverview.jpg)  
 *Overview of invoices for Karl Muster.*
 
+![Settings Page](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/SettingsPage.png)
+*Overview of the settings-page with various configuration options and new options to come*
+
 ---
 
 
