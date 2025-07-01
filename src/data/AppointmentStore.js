@@ -5,6 +5,7 @@ import patientStore from './PatientStore';
 class AppointmentStore {
     appointments = [];
     selectedDate = new dayjs();
+    selectedAppointmentId = null;
     constructor() {
         makeAutoObservable(this); // Automatically makes properties observable and methods actions
         this.loadInitialAppointments();
@@ -46,6 +47,13 @@ class AppointmentStore {
 
 
 
+    }
+    setSelectedAppointment(id) {
+        this.selectedAppointmentId = id;
+    }
+
+    isSelected(id) {
+        return this.selectedAppointmentId === id;
     }
     get overdueAppointments() {
 
