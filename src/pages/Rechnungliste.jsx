@@ -237,7 +237,23 @@ export default function RechnungList() {
               </TableBody>
             </Table>
           </TableContainer>
-        </>
+          <Box className="invoice-list-bottom-buttons">
+          <Button
+            variant="outlined"
+            onClick={() => window.location.reload()}
+            className="invoice-list-reload-button"
+          >
+            Liste neu laden
+          </Button>
+          <Button
+            variant="contained"
+            onClick={() => navigate("/rechnung-upload")}
+            className="invoice-upload-link-button"
+          >
+            Zum Upload
+          </Button>
+        </Box>
+      </>
         
       )}
     </Box>
