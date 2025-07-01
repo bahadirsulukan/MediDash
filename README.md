@@ -122,8 +122,8 @@ C:.
 |       QuickActions.jsx                                # All
 |       RightSidebar.css                                # Abdelhafid Mrhailaf
 |       RightSidebar.jsx                                # Abdelhafid Mrhailaf
-|       searchField.css                                 # Niklas Schreiber
-|       searchField.jsx                                 # Niklas Schreiber
+|       searchField.css                                 # Bahadir Sulukan
+|       searchField.jsx                                 # Bahadir Sulukan
 |       sidebar.jsx                                     # Osama Al Masalmeh
 |
 +---context
