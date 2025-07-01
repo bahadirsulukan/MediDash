@@ -104,6 +104,10 @@ html, body {
 .appointment-row:last-child {
   border-bottom: none;
 }
+.appointment-row:hover {
+  background-color: #e0f7fa !important; /* light green, same as MUI success.light */
+  transition: background 0.2s;
+}
 
 .name {
   flex:         1;

@@ -21,7 +21,7 @@ import {
   IconButton, Typography
 } from '@mui/material';
 import RechnungList from './pages/Rechnungliste';
-import RechnungUpload from './pages/Rechnungen';
+import InvoiceUpload from './pages/Rechnungen';
 import DocumentList from './pages/document_list';
 import DocumentUpload from './pages/document_upload';
 import PatientDetail from './pages/PatientDetail';
@@ -78,7 +78,7 @@ function AppContent({ darkMode, setDarkMode }) {
 
                 {/* ✅ Rechnungen */}
                 <Route path="/invoices" element={<RechnungList />} />
-                <Route path="/rechnung-upload" element={<RechnungUpload />} />
+                <Route path="/rechnung-upload" element={<InvoiceUpload/>} />
                 {/* ... other routes like before */}
             </Routes>
 

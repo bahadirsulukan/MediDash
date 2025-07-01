@@ -107,6 +107,7 @@ export const TodayAppointments = observer(() => {
                 fontSize: "inherit",
                 fontWeight: 500,
                 padding: 0,
+                paddingLeft: 10,
                 flex: 1,
                 textAlign: "left"
               }}

@@ -119,7 +119,7 @@ const AddPatient = observer(() => {
                     >
                         <TextField
                             sx={{width: widthHalf, marginBottom: 2}}
-                            label="Krankheit"
+                            label="Befund"
                             variant="outlined"
                             onChange={(e) => setIllnessAndDesc(
                                 illnessAndDesc.map((v, i) => {
@@ -132,7 +132,7 @@ const AddPatient = observer(() => {
                         />
                         <TextField
                             fullWidth
-                            label="Beschreibung"
+                            label="Anamese"
                             placeholder="Beschreibung der Krankheit"
                             multiline
                             rows={3}
@@ -167,18 +167,18 @@ const AddPatient = observer(() => {
                     mt={2} 
                     style={{justifyContent: "space-between", display: "flex"}}
                 >
-                    <Button 
-                        type="submit" 
-                        variant="contained" 
+                    <Button
+                        type="submit"
+                        variant="contained"
                         color="primary"
                         disabled={isInvalid(name)
                             || isInvalid(lastname)
                             || isInvalid(insurance)
                             || isInvalid(birthday)
-                            || illnessAndDesc.every((v) =>
-                                isInvalid(v.illness) 
+                            || illnessAndDesc.some((v) =>
+                                v.illness && isInvalid(v.illness) || v.description && isInvalid(v.description)
                             )
-                        }   
+                        }
                     >
                     Patient speichern
                     </Button>

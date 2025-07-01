@@ -1,8 +1,11 @@
+/* --- Layout der Seite --- */
 .document-list-page {
-  max-width: 1400px;      /* vorher z.B. 1200px */
-  min-height: 900px;      /* vorher z.B. 700px */
-  margin: 60px auto 0 auto;
-  padding: 64px 48px 64px 48px;
+  width: 90vw;                /* nimmt 90% der Viewport-Breite */
+  max-width: 2900px;          /* aber maximal 3000px */
+  min-width: 820px;           /* mindestens 720px */
+  min-height: 85vh;           /* mindestens 60% der Viewport-Höhe */
+  margin: 40px auto 0 auto;   /* zentriert */
+  padding: 5vw 3vw;           /* Innenabstand passt sich an */
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
@@ -10,305 +13,19 @@
   flex-direction: column;
   justify-content: center;
   color: #222;
+  transition: width 0.2s, padding 0.2s;
 }
 
-.document-scan-page {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 40px 24px 32px 24px;
-  background: #f4f8fb;
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+/* Optional: Für sehr kleine Bildschirme noch schmaler und weniger Padding */
+@media (max-width: 700px) {
+  .document-list-page {
+    width: 98vw;
+    padding: 2vw 1vw;
+    border-radius: 16px;
+  }
 }
 
-.document-title {
-  font-size: 2.2rem;
-  font-weight: bold;
-  margin-bottom: 32px;
-  color: #1ccfcf;
-  text-align: center;
-  letter-spacing: 1px;
-}
-
-.document-scan-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-}
-
-.document-dropzone {
-  border: 2.5px dashed #1ccfcf;
-  background: #eafafd;
-  border-radius: 16px;
-  padding: 48px 0;
-  text-align: center;
-  cursor: pointer;
-  width: 100%;
-  margin-bottom: 24px;
-  transition: background 0.2s;
-}
-
-.document-dropzone:hover {
-  background: #d7f7f7;
-}
-
-.document-preview-card {
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 18px 12px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 140px;
-  max-width: 160px;
-}
-
-.document-preview {
-  margin-bottom: 10px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #f7f7f7;
-  width: 120px;
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.document-preview img {
-  width: 120px;
-  height: 160px;
-  object-fit: contain;
-}
-
-.document-preview-pdf {
-  font-size: 32px;
-  color: #1ccfcf;
-}
-
-.document-preview-name {
-  font-size: 12px;
-  color: #888;
-  margin-top: 6px;
-  word-break: break-all;
-  text-align: center;
-}
-
-.document-preview-actions {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 2px;
-}
-
-.scan-btn {
-  background: #f7f7f7;
-  color: #1ccfcf;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 14px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.2s, color 0.2s;
-}
-
-.scan-btn:hover {
-  background: #eafafd;
-  color: #179b9b;
-}
-
-.scan-btn.delete {
-  background: #ffeaea;
-  color: #e74c3c;
-}
-
-.scan-btn.delete:hover {
-  background: #ffd6d6;
-  color: #c0392b;
-}
-
-.upload-btn {
-  background: #1ccfcf;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 28px;
-  font-weight: 600;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 8px;
-  margin-bottom: 8px;
-  transition: background 0.2s;
-}
-
-.upload-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.upload-btn:hover:not(:disabled) {
-  background: #17b3b3;
-}
-
-.document-meta-form {
-  max-width: 400px;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 32px 24px;
-}
-
-.document-meta-form label {
-  font-weight: 600;
-  color: #1ccfcf;
-}
-
-.document-meta-form select {
-  width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  margin-top: 6px;
-  font-size: 16px;
-  margin-bottom: 24px;
-}
-
-.document-status {
-  margin-top: 32px;
-  background: #eafafd;
-  color: #1ccfcf;
-  border-radius: 8px;
-  padding: 16px;
-  text-align: center;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-.document-history {
-  margin-top: 56px;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 24px;
-}
-
-.document-history h3 {
-  color: #1ccfcf;
-  margin-bottom: 18px;
-}
-
-.document-history table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.document-history th {
-  padding: 10px;
-  border-radius: 6px;
-  color: #1ccfcf;
-  background: #eafafd;
-}
-
-.document-history td {
-  padding: 10px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.document-list-tablecontainer {
-  max-height: 600px;      /* maximale Höhe, nach Bedarf anpassen */
-  overflow-y: auto;       /* vertikales Scrollen aktivieren */
-  min-width: 1100px;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  background: #fff;
-}
-
-.document-list-tablecontainer th,
-.document-list-tablecontainer td {
-  border-radius: 0 !important;
-}
-
-.document-list-tablecontainer thead th,
-.document-list-tablecontainer .MuiTableHead-root th {
-  position: sticky;
-  top: 0;
-  background: #fff;   /* Hintergrund jetzt weiß */
-  z-index: 2;
-}
-
-.document-list-page .MuiTypography-h5 {
-  font-size: 2.3rem;
-  font-weight: 800;
-  color: #1ccfcf;
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-
-/* Tabellenkopf Buttons */
-.document-list-page .MuiButton-root {
-  color: #1ccfcf;
-  font-weight: bold;
-}
-.document-list-page .MuiButton-root:hover {
-  color: #17b3b3;
-}
-
-.document-list-page .MuiStack-root {
-  margin-top: 0 !important;
-}
-
-.document-list-tablecontainer .MuiButton-root {
-  border-radius: 18px !important;
-  transition: background 0.2s, color 0.2s, border-radius 0.2s;
-}
-
-.document-list-tablecontainer .MuiButton-root:hover,
-.document-list-tablecontainer .MuiButton-root:focus,
-.document-list-tablecontainer .MuiButton-root.Mui-focusVisible {
-  color: #fff !important;
-  background: #1ccfcf !important;
-  transition: background 0.2s, color 0.2s;
-}
-
-.document-list-tablecontainer .MuiButton-root[aria-pressed="true"] {
-  color: #fff !important;
-  background: #1ccfcf !important;
-}
-
-/* Tabellenzeile beim Hover wie ein Block ohne Zwischenräume */
-.document-list-tablecontainer tr:hover,
-.document-list-tablecontainer .MuiTableRow-hover:hover {
-  background-color: #1ccfcf !important;
-  color: #fff !important;
-  box-shadow: none !important;
-}
-
-.document-list-tablecontainer tr:hover td,
-.document-list-tablecontainer .MuiTableRow-hover:hover td {
-  background-color: #1ccfcf !important;
-  color: #fff !important;
-  border-radius: 0 !important;
-  transition: none !important;
-}
-
-/* Optional: Abstand zwischen den Zellen beim Hover entfernen */
-.document-list-tablecontainer td {
-  transition: none !important;
-  /* border-radius: 14px;  // nur wenn du es sonst brauchst */
-}
-
-/* Optional: Entferne border-spacing, falls noch vorhanden */
-.document-list-tablecontainer table {
-  border-spacing: 0 !important;
-  border-collapse: separate !important;
-}
-
+/* --- Suchfeld --- */
 .document-list-searchbar {
   display: flex;
   justify-content: center;
@@ -323,23 +40,154 @@
   max-width: 500px;
 }
 
-.document-list-search .MuiInputBase-root {
-  border-radius: 16px;
-  background: transparent;
-}
-
-.document-list-search .MuiInputAdornment-root .MuiSvgIcon-root {
-  color: #5fd1d8; /* Türkis wie im Screenshot */
-  font-size: 2rem;
-}
-
-.document-list-search input {
+/* Input-Styles */
+.document-list-search input,
+.document-list-search input[type="text"],
+.document-list-search .MuiInputBase-input {
   font-size: 1.2rem;
   padding: 0.8rem 1rem;
   color: #888;
+  background: #f9fcfd;
+  border-radius: 16px;
 }
 
+/* Umrandung und Hintergrund */
+.document-list-search .MuiInputBase-root,
+.document-list-search .MuiInput-root {
+  border-radius: 16px;
+  background: #f9fcfd;
+  border: 3px solid #5fd1d8;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Fokus-Style für das Suchfeld */
+.document-list-search .MuiInputBase-root.Mui-focused,
+.document-list-search .MuiInput-root.Mui-focused {
+  border-color: #1ccfcf !important;
+  box-shadow: 0 0 0 2px #b2f1f1;
+}
+
+/* Such-Icon */
+.document-list-search .MuiInputAdornment-root .MuiSvgIcon-root {
+  color: #5fd1d8;
+  font-size: 2rem;
+}
+
+/* --- Tabelle --- */
+/* Tabelle passt sich an die Box an */
+.document-list-tablecontainer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: 600px;
+  overflow-x: auto;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  background: #fff;
+}
+
+.document-list-tablecontainer th,
+.document-list-tablecontainer td {
+  border-radius: 0 !important;
+}
+
+.document-list-tablecontainer thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
+
+/* Tabellenkopf Buttons */
+.document-list-page .MuiButton-root {
+  color: #1ccfcf;
+  font-weight: bold;
+}
+.document-list-page .MuiButton-root:hover {
+  color: #17b3b3;
+}
+
+.document-list-tablecontainer .MuiButton-root {
+  border-radius: 18px !important;
+  transition: background 0.2s, color 0.2s, border-radius 0.2s;
+}
+.document-list-tablecontainer .MuiButton-root:hover,
+.document-list-tablecontainer .MuiButton-root:focus,
+.document-list-tablecontainer .MuiButton-root.Mui-focusVisible {
+  color: #fff !important;
+  background: #1ccfcf !important;
+}
+.document-list-tablecontainer .MuiButton-root[aria-pressed="true"] {
+  color: #fff !important;
+  background: #1ccfcf !important;
+}
+
+/* Tabellenzeile Hover */
+.document-list-tablecontainer tr:hover,
+.document-list-tablecontainer .MuiTableRow-hover:hover {
+  background-color: #1ccfcf !important;
+  color: #fff !important;
+}
+.document-list-tablecontainer tr:hover td,
+.document-list-tablecontainer .MuiTableRow-hover:hover td {
+  background-color: #1ccfcf !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+}
+
+/* --- Restore-Button Hover (auch für deleted_documents) --- */
 .restore-btn:hover .MuiSvgIcon-root {
-  color: #2ec4b6 !important; /* kräftiges Türkis/Grün, gut sichtbar */
+  color: #2ec4b6 !important;
   transition: color 0.2s;
+}
+
+/* Abbrechen-Button im Dialog leicht undurchsichtig beim Hover */
+.MuiDialogActions-root .MuiButton-root:hover {
+  opacity: 0.9 !important;
+  transition: opacity 0.2s;
+}
+
+.dialog-cancel-btn:hover {
+  opacity: 0.7 !important;         /* Transparenz */
+  background: #e0f7fa !important;  /* Heller Türkiston als Beispiel */
+  color: #169da7 !important;       /* Textfarbe beim Hover */
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+}
+
+/* Schriftgröße der Dokumentenliste erhöhen */
+.document-list-tablecontainer .MuiTableCell-root {
+  font-size: 1.05rem !important;
+  font: 500 1.05rem 'Helvetica Neue', sans-serif !important;
+}
+
+/* Tabelle selbst */
+.document-list-tablecontainer table {
+  width: 100%;
+  min-width: 600px; /* Mindestbreite für kleine Bildschirme */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Responsive: Auf kleinen Bildschirmen weniger Mindestbreite */
+@media (max-width: 900px) {
+  .document-list-tablecontainer table {
+    min-width: 400px;
+  }
+}
+@media (max-width: 600px) {
+  .document-list-tablecontainer table {
+    min-width: 300px;
+    font-size: 0.95rem;
+  }
+}
+
+/* --- Neue Styles für die Buttons in der Dokumentenliste --- */
+.document-list-page .MuiButton-outlined {
+  font-size: 1.0rem;
+  padding: 6px 12px;
+  min-width: 180px;
+  min-height: 48px;
+  font-weight: 700;
+  border-radius: 8px;
 }

@@ -1,16 +1,18 @@
 /* Haupt-Container */
 .invoice-list-page {
-  max-width: 1200px;
-  min-height: 700px;
-  margin: 100px auto 0 auto;
-  padding: 80px 64px 72px 64px;
-  background: #f7f7f7;
-  border-radius: 40px;
-  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  color: #222;
+ max-width: 1400px;
+    min-height: 900px;
+    margin: 60px auto 0 auto;
+    padding: 64px 48px 64px 48px;
+    background: #f7f7f7;
+    border-radius: 40px;
+    box-shadow: 0 12px 60px rgba(0, 0, 0, 0.12);
+    display: flex
+;
+    flex-direction: column;
+    justify-content: center;
+    color: #222;
+    position: relative;
 }
 
 /* Suchfeld */
@@ -41,8 +43,8 @@
 }
 
 .invoice-list-tablecontainer .MuiButton-root:hover {
-  background: #1ccfcf;
-  color: #fff;
+  background: #1ccfcf !important;
+  color: #fff !important;
 }
 
 /* PDF Icon */
@@ -158,8 +160,9 @@
   margin-top: 24px;
   width: 100%;
   font-weight: 600;
-  background-color: #1ccfcf;
-  color: white;
+  background-color: #1ccfcf !important
+;
+  color: black !important;
   border-radius: 16px;
   padding: 12px 0;
   transition: background 0.2s;
@@ -168,7 +171,7 @@
 }
 
 .invoice-to-upload-button:hover {
-  background-color: #149e9e;
+  background-color: #149e9e !important;
 }
 
 /* Neues: Eingabefelder im Edit-Dialog */
@@ -262,4 +265,49 @@
     font-size: 0.95rem;
     padding: 10px;
   }
+}
+.pg:hover {
+  background-color: #1ccfcf !important;
+  padding: 8px !important;
+  border-radius: 15px !important;
+  color: white !important;
+}
+.invoice-upload-link-button {
+  font-weight: 600;
+  background-color: #1ccfcf !important;
+  color: black !important;
+  border-radius: 16px !important;
+  padding: 12px 24px;
+  text-transform: none;
+  box-shadow: 0 4px 12px rgba(28, 207, 207, 0.2);
+  transition: background 0.2s ease;
+}
+
+.invoice-upload-link-button:hover {
+  background-color: #149e9e !important;
+  color: white !important;
+}
+.invoice-list-bottom-buttons {
+  display: flex;
+  gap: 16px;
+  position: absolute;
+  bottom: 32px;
+  left: 48px;
+  
+}
+/* Stil für Reload-Button */
+.invoice-list-reload-button {
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 16px !important;
+  border: 2px solid #1ccfcf !important;
+  color: #1ccfcf !important;
+  text-transform: none;
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.invoice-list-reload-button:hover {
+  background-color: #1ccfcf !important;
+  color: white !important;
 }

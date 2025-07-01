@@ -3,3 +3,30 @@
   color: #ffffff; /* z.B. ein schönes Grün */
   transition: color 0.2s;
 }
+
+/* In deleted_document.css */
+.deleted-documents-search {
+  max-width: 720px;
+  min-width: 450px;
+  width: 100%;
+}
+
+.deleted-documents-search .MuiInputAdornment-root .MuiSvgIcon-root {
+  color: #5fd1d8; /* Deine Türkis-Farbe */
+  font-size: 2rem;
+}
+
+/* Icon wird weiß, wenn die Tabellenzeile gehovt wird */
+.MuiTableRow-root:hover .restore-btn .MuiSvgIcon-root {
+  color: #fff !important;
+  transition: color 0s;
+}
+
+/* Restore-Icon im Dialog oben rechts */
+.dialog-restore-btn .MuiSvgIcon-root {
+  color: #5fd1d8; /* Deine Wunschfarbe (z.B. MUI primary) */
+  transition: color 0.2s;
+}
+.dialog-restore-btn:hover .MuiSvgIcon-root {
+  color: #11838b; /* Wunschfarbe beim Hover, z.B. ein schönes Grün */
+}

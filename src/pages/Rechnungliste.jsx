@@ -71,9 +71,13 @@ export default function RechnungList() {
   };
 
   return (
-    <Box className="invoice-upload-page">
+    <Box className="invoice-list-page ">
       <Dialog
         open={patientDialogOpen}
+        onClose={() => {
+          setPatientDialogOpen(false);
+          navigate("/"); // Zur Dashboard-Seite weiterleiten
+        }}
         fullWidth
         maxWidth="md"
         classes={{ paper: "invoice-dialog-paper" }}
@@ -187,9 +191,9 @@ export default function RechnungList() {
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell><strong>NAME</strong></TableCell>
-                  <TableCell><strong>Versicherungsnummer</strong></TableCell>
-                  <TableCell><strong>DATUM</strong></TableCell>
+                  <TableCell><strong className="pg">NAME</strong></TableCell>
+                  <TableCell><strong className="pg">Versicherungsnummer</strong></TableCell>
+                  <TableCell><strong className="pg">DATUM</strong></TableCell>
                   <TableCell></TableCell>
                   <TableCell></TableCell>
                   <TableCell></TableCell>
@@ -229,10 +233,28 @@ export default function RechnungList() {
                     </TableCell>
                   </TableRow>
                 ))}
+                
               </TableBody>
             </Table>
           </TableContainer>
-        </>
+          <Box className="invoice-list-bottom-buttons">
+          <Button
+            variant="outlined"
+            onClick={() => window.location.reload()}
+            className="invoice-list-reload-button"
+          >
+            Liste neu laden
+          </Button>
+          <Button
+            variant="contained"
+            onClick={() => navigate("/rechnung-upload")}
+            className="invoice-upload-link-button"
+          >
+            Zum Upload
+          </Button>
+        </Box>
+      </>
+        
       )}
     </Box>
   );

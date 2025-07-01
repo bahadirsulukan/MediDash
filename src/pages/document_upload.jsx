@@ -8,6 +8,8 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import CloseIcon from "@mui/icons-material/Close";
 import { useDocuments } from "../context/DocumentsContext";
 import patientStore from "../data/PatientStore"; // PatientStore importieren
+import { v4 as uuidv4 } from "uuid";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack"; // Am Anfang der Datei ergänzen
 
 const DOKUMENT_TYPEN = [
   "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
@@ -84,8 +86,9 @@ export default function DocumentUpload() {
       const reader = new FileReader();
       reader.onload = e => {
         addDocument({
+          id: uuidv4(),
           name: file.name,
-          docType,
+          docType: docType || "PDF",
           patient: patient ? patient.name : "Unbekannt",
           patientId: patient ? patient.id : null,
           date: new Date().toISOString(),
@@ -106,8 +109,14 @@ export default function DocumentUpload() {
 
   return (
     <Box className="document-upload-page">
-      <Typography variant="h5" color="primary" fontWeight={700} mb={3} align="center">
-        Dokument(e) scannen & hochladen
+      <Typography
+        variant="h4"
+        style={{ color: "#169da7" }} // gleiche Farbe wie Dokumentenliste
+        fontWeight={700}
+        mb={4}
+        align="center"
+      >
+        Dokumente hochladen
       </Typography>
 
       {/* Schritt 1: Datei auswählen */}
@@ -145,10 +154,31 @@ export default function DocumentUpload() {
           )}
           <Stack direction="row" spacing={2} justifyContent="center">
             <Button
+              variant="outlined"
+              color="primary"
+              onClick={() => window.location.href = "/"}
+              sx={{
+                fontWeight: 600,
+                borderColor: "primary.main",
+                color: "primary.main",
+                borderRadius: 2,
+                '&:hover': {
+                  borderColor: "primary.main",
+                  backgroundColor: "rgba(17, 131, 139, 0.04)",
+                }
+              }}
+            >
+              Zurück
+            </Button>
+            <Button
               variant="contained"
               color="primary"
               disabled={files.length === 0}
               onClick={() => setStep(2)}
+              sx={{
+                fontWeight: 600,
+                borderRadius: 2
+              }}
             >
               Weiter
             </Button>

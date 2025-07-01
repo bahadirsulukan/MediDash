@@ -54,6 +54,14 @@
 .document-upload-page .MuiButton-containedPrimary:hover {
   background: #17b3b3;
 }
+.document-upload-page .MuiButton-contained {
+  background: #169da7;
+  color: #fff;
+  font-weight: 600;
+}
+.document-upload-page .MuiButton-contained:hover {
+  background: #11838b;
+}
 
 /* Alert Farben */
 .document-upload-page .MuiAlert-root {

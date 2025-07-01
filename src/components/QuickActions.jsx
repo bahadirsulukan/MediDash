@@ -20,7 +20,7 @@ export default function QuickActions() {
           className="rs-quick-btn"
           onClick={() => navigate("/document-upload")}
         >
-          Dokument Scannen
+          Dokument hohchladen
         </button>
         
         

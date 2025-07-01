@@ -23,8 +23,8 @@
   display: block;
   width: 100%;
   margin-bottom: 18px;
-  background: #ededed;
-  color: #0c00f0;
+  background: #E0F7FA;
+  color: #000000;
   font-size: 1rem; /* Match the task row font size */
   border-radius: 20px;
   border: 2px solid #d1d5db;
@@ -38,7 +38,8 @@
 }
 
 .rs-quick-btn:hover {
-  background: #e0f7fa;
+  background: #E0F7FA;
+  border-color: #1ccfcf;
 }
 
 .rs-task-row {
