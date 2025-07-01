@@ -251,6 +251,8 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.20] – 2025-07-01</summary>
 
 ### Features
+- Added darker colorscheme for better contrast
+  _by Bahadir Sulukan_
 - Removed Dark Mode functionality  
   _by Bahadir Sulukan_
 
