@@ -259,6 +259,8 @@ If ports conflict, Vite will suggest an available alternative.
   _by Bahadir Sulukan_
 - Added more features to settings page  
   _by Bahadir Sulukan_
+- Various improvments for invoices  
+  _by Talal Saada_
 
 ### Merges & Maintenance
 - Updated document list & deleted document functionality  
