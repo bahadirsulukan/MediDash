@@ -162,9 +162,11 @@ C:.
 
 **Download by clicking the picture below**
 
-[![Download Zip File](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png)](https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip)
+<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip">
+  <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
+</a>
 
-> **Note:** Click the image above to download the repository as a ZIP file.
+> **Note:** Click the image above to download the repository as a ZIP file. This is the **Download Button**.
 
 - Follow the steps according to your OS.
 
