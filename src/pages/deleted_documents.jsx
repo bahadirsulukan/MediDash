@@ -103,7 +103,7 @@ export default function DeletedDocuments() {
       </Box>
       <Typography
         variant="h4"
-        color="primary"
+        style={{ color: "#169da7" }}
         fontWeight={700}
         mb={0}
         align="center"

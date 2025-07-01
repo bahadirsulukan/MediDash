@@ -159,20 +159,22 @@ export default function DocumentList() {
         open={patientDialogOpen}
         onClose={() => {
           setPatientDialogOpen(false);
-          navigate(-1); // Einen Schritt im Verlauf zurück
+          navigate(-1);
         }}
         maxWidth="md"
         fullWidth
         PaperProps={{
           sx: {
-            minWidth: 500,
-            maxWidth: 700,
+            minWidth: 550,
+            maxWidth: 770,
+            minHeight: 440,
+            maxHeight: "95vh", // statt 90vh
             borderRadius: 4,
           }
         }}
       >
         <DialogTitle>Patient auswählen</DialogTitle>
-        <DialogContent sx={{ pb: 3, pt: 2 }}>
+        <DialogContent sx={{ pb: 3, pt: 2, maxHeight: "70vh", overflow: "auto" }}>
           <TextField
             fullWidth
             placeholder="Patient suchen"
@@ -205,7 +207,7 @@ export default function DocumentList() {
 
       <Typography
         variant="h4"
-        color="primary"
+        style={{ color: "#169da7" }}
         fontWeight={700}
         mb={0}
         align="center"
@@ -289,7 +291,7 @@ export default function DocumentList() {
                     }}
                     ref={el => deleteButtonRefs.current[idx] = el}
                   >
-                    <DeleteIcon />
+                    <DeleteIcon style={{ color: "#da0f0f" }}/>
                   </IconButton>
                 </TableCell>
               </TableRow>

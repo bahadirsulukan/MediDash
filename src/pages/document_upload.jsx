@@ -109,8 +109,14 @@ export default function DocumentUpload() {
 
   return (
     <Box className="document-upload-page">
-      <Typography variant="h5" color="primary" fontWeight={700} mb={3} align="center">
-        Dokument(e) hochladen
+      <Typography
+        variant="h4"
+        style={{ color: "#169da7" }} // gleiche Farbe wie Dokumentenliste
+        fontWeight={700}
+        mb={4}
+        align="center"
+      >
+        Dokumente hochladen
       </Typography>
 
       {/* Schritt 1: Datei auswählen */}

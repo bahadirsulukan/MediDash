@@ -3,7 +3,7 @@ import "./settings.css";
 import { Switch } from "@mui/material";
 
 const APP_VERSION = "1.0.0";
-const VERSIONS = ["1.1.0", "1.2.0"]; // Liste der neuen Versionen
+const VERSIONS = ["1.1.0"]; // Liste der neuen Versionen
 
 export default function Settings() {
   const [notifications, setNotifications] = useState(true);
@@ -13,8 +13,13 @@ export default function Settings() {
   const [loadingUpdate, setLoadingUpdate] = useState(false);
   const [currentVersion, setCurrentVersion] = useState(APP_VERSION);
   const [nextVersionIndex, setNextVersionIndex] = useState(0);
+  const [noUpdateInfoOpen, setNoUpdateInfoOpen] = useState(false); // NEU
 
   const handleUpdateClick = () => {
+    if (nextVersionIndex >= VERSIONS.length) {
+      setNoUpdateInfoOpen(true); // Info-Modal öffnen
+      return;
+    }
     setUpdateOpen(true);
     setLoadingUpdate(true);
     setTimeout(() => {
@@ -58,9 +63,8 @@ export default function Settings() {
           <button
             className="settings-btn"
             onClick={handleUpdateClick}
-            disabled={!hasUpdate}
           >
-            {hasUpdate ? "Updates suchen" : "Keine Updates"}
+            Updates suchen
           </button>
         </div>
       </div>
@@ -91,25 +95,12 @@ export default function Settings() {
               </div>
             ) : (
               <div style={{ margin: "18px 0" }}>
-                {nextVersionIndex <= VERSIONS.length - 1 ? (
-                  <>
-                    <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
-                      Neue Version gefunden: <b>{VERSIONS[nextVersionIndex - 1]}</b>
-                    </div>
-                    <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
-                      Die Anwendung wurde erfolgreich aktualisiert!
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
-                      Keine weiteren Updates verfügbar.
-                    </div>
-                    <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
-                      Sie verwenden bereits die neueste Version.
-                    </div>
-                  </>
-                )}
+                <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
+                  Neue Version gefunden: <b>{VERSIONS[nextVersionIndex - 1]}</b>
+                </div>
+                <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
+                  Die Anwendung wurde erfolgreich aktualisiert!
+                </div>
                 <button
                   className="settings-btn"
                   onClick={() => setUpdateOpen(false)}
@@ -119,6 +110,28 @@ export default function Settings() {
                 </button>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Info-Modal für keine Updates mehr */}
+      {noUpdateInfoOpen && (
+        <div className="settings-feedback-modal">
+          <div className="settings-feedback-box">
+            <div className="settings-feedback-title" style={{ marginBottom: 18 }}>Update</div>
+            <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
+              Sie verwenden bereits die aktuellste Version.
+            </div>
+            <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
+              Es sind keine neuen Updates verfügbar.
+            </div>
+            <button
+              className="settings-btn"
+              onClick={() => setNoUpdateInfoOpen(false)}
+              style={{ marginTop: 6 }}
+            >
+              Schließen
+            </button>
           </div>
         </div>
       )}
