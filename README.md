@@ -160,9 +160,13 @@ C:.
 
 - Download the Repository as Zip folder or clone it.
 
+**Download by clicking the picture below**
+
 [![Download Zip File](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png)](https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip)
 
-- Follow the Steps according to your OS.
+> **Note:** Click the image above to download the repository as a ZIP file.
+
+- Follow the steps according to your OS.
 
 ## Install Guide Linux
 
