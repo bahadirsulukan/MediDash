@@ -147,7 +147,7 @@ C:.
         PatientDetail.css                               # Abdelhafid Mrhailaf                       
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
         patients.jsx                                    # Niklas Schreiber
-        Rechnung.css                                    
+        Rechnung.css                                    # Talal Saada
         Rechnungen.css                                  # Talal Saada
         Rechnungen.jsx                                  # Talal Saada
         Rechnungliste.css                               # Talal Saada
