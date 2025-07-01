@@ -160,7 +160,7 @@ C:.
 
 - Download the Repository as Zip folder or clone it.
 
-[![Download Zip File](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/ZipDownload.jpg)](https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip)
+[![Download Zip File](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png)](https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip)
 
 - Follow the Steps according to your OS.
 
