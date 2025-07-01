@@ -7,6 +7,8 @@ import {
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import patientStore from "../data/PatientStore";
 import { useInvoices } from "../context/InvoicesContext";
+import { v4 as uuidv4 } from "uuid";
+
 
 export default function InvoiceUpload() {
   const fileInputRef = useRef(null);
@@ -101,23 +103,23 @@ export default function InvoiceUpload() {
           )}
 
           <Stack direction="row" spacing={2} justifyContent="center">
-            <Button
-              variant="outlined"
-              color="primary"
-              onClick={() => window.location.href = "/"}
-              sx={{
+           <Button
+               variant="outlined"
+               color="primary"
+               onClick={() => window.location.href = "/"}
+               sx={{
                 fontWeight: 600,
                 borderColor: "primary.main",
                 color: "primary.main",
                 borderRadius: 2,
                 '&:hover': {
-                  borderColor: "primary.main",
-                  backgroundColor: "rgba(17, 131, 139, 0.04)",
-                }
-              }}
-            >
-              Zurück
-            </Button>
+                borderColor: "primary.main",
+                backgroundColor: "rgba(17, 131, 139, 0.04)",
+               }
+               }}
+              >
+               Zurück
+           </Button>
             <Button
               variant="contained"
               disabled={files.length === 0}
