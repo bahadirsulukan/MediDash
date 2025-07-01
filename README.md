@@ -83,9 +83,6 @@ C:.
 |   index.css                                           #
 |   main.jsx                                            #
 |
-+---assets
-|       react.svg                                       #
-|
 +---classes
 |       appointmentClass.js                             # Osama Al Masalmeh
 |       LabResultClass.js                               # Abdelhafid Mrhailaf
@@ -109,8 +106,8 @@ C:.
 |       QuickActions.jsx                                # All
 |       RightSidebar.css                                # Abdelhafid Mrhailaf
 |       RightSidebar.jsx                                # Abdelhafid Mrhailaf
-|       searchField.css                                 # Osama Al Masalmeh
-|       searchField.jsx                                 # Osama Al Masalmeh
+|       searchField.css                                 # Niklas Schreiber
+|       searchField.jsx                                 # Niklas Schreiber
 |       sidebar.jsx                                     # Osama Al Masalmeh
 |
 +---context
@@ -130,7 +127,7 @@ C:.
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
         AddLabResult.jsx                                # Abdelhafid Mrhailaf
-        addPatient.jsx                                  # Niklas  
+        addPatient.jsx                                  # Niklas Schreiber
         appointments.css                                # Osama Al Maslameh
         appointments.jsx                                # Osama Al Maslameh
         deleted_document.css                            # Bahardir Sulukan
@@ -143,8 +140,7 @@ C:.
         home.jsx                                        # All
         PatientDetail.css                               # Abdelhafid Mrhailaf                       
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
-        patients.jsx     
-        patients2.jsx                                   # ?? kommisch datei                               
+        patients.jsx                                    # Niklas Schreiber
         Rechnung.css                                    
         Rechnungen.css                                  # Talal Saada
         Rechnungen.jsx                                  # Talal Saada
