@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import "./document_list.css";
 import {
   Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -10,7 +10,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { useDocuments } from "../context/DocumentsContext";
 import patientStore from "../data/PatientStore";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import Autocomplete from "@mui/material/Autocomplete";
 import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
@@ -34,6 +34,11 @@ export default function DocumentList() {
   const [editMode, setEditMode] = useState(false);
   const [editValues, setEditValues] = useState({});
   const navigate = useNavigate();
+  const patientButtonRef = useRef(null);
+  const deleteButtonRefs = useRef([]);
+
+  // Beim Laden:
+  const location = useLocation();
 
   // Nur Dokumente des gewählten Patienten anzeigen
   const patientDocs = selectedPatient
@@ -55,6 +60,21 @@ export default function DocumentList() {
     doc.docType.toLowerCase().includes(search.toLowerCase()) ||
     (doc.patient || "").toLowerCase().includes(search.toLowerCase())
   );
+
+  useEffect(() => {
+    const pid = location.state?.patientId;
+    if (pid) {
+      const patient = patientStore.patients.find(p => p.id === pid);
+      if (patient) {
+        setSelectedPatient(patient);
+        setPatientDialogOpen(false);
+      } else {
+        setPatientDialogOpen(true);
+      }
+    } else {
+      setPatientDialogOpen(true);
+    }
+  }, [location.state]);
 
   useEffect(() => {
     if (openDoc) {
@@ -96,6 +116,13 @@ export default function DocumentList() {
     setEditMode(false);
   };
 
+  // Wenn der Dialog geschlossen wird, Fokus vom Button entfernen
+  useEffect(() => {
+    if (!patientDialogOpen && patientButtonRef.current) {
+      patientButtonRef.current.blur();
+    }
+  }, [patientDialogOpen]);
+
   return (
     <Box className="document-list-page" sx={{ position: "relative" }}>
       {/* Gelöschte Dokumente Icon ganz oben rechts */}
@@ -105,12 +132,21 @@ export default function DocumentList() {
           top: 24,
           right: 24,
           zIndex: 10,
+          display: "flex",
+          flexDirection: "row",
+          gap: 2,
         }}
       >
         <Tooltip title="Gelöschte Dokumente">
           <IconButton
             color="primary"
-            onClick={() => navigate("/deleted-documents")}
+            onClick={() => {
+              if (selectedPatient) {
+                navigate("/deleted-documents", { state: { patientId: selectedPatient.id } });
+              } else {
+                navigate("/deleted-documents");
+              }
+            }}
             size="large"
           >
             <DeleteSweepIcon />
@@ -123,7 +159,7 @@ export default function DocumentList() {
         open={patientDialogOpen}
         onClose={() => {
           setPatientDialogOpen(false);
-          navigate("/");
+          navigate(-1); // Einen Schritt im Verlauf zurück
         }}
         maxWidth="md"
         fullWidth
@@ -155,7 +191,7 @@ export default function DocumentList() {
                   <ListItemButton
                     selected={selectedPatient && selectedPatient.id === p.id}
                     onClick={() => {
-                      setSelectedPatient({ id: p.id, name: `${p.vorname} ${p.nachname}` });
+                      setSelectedPatient(p); // <--- vollständiges Objekt!
                       setPatientDialogOpen(false);
                     }}
                   >
@@ -168,15 +204,15 @@ export default function DocumentList() {
       </Dialog>
 
       <Typography
-        variant="h5"
+        variant="h4"
         color="primary"
         fontWeight={700}
         mb={0}
         align="center"
       >
-        Dokumente {selectedPatient ? `von ${selectedPatient.name}` : ""}
+        Dokumente {selectedPatient ? `von ${selectedPatient.vorname} ${selectedPatient.nachname}` : ""}
       </Typography>
-      <Stack direction="row" justifyContent="center" sx={{ mb: 2, mt: -2 }}>
+      <Stack direction="row" justifyContent="center" sx={{ mb: 5, mt: 2 }}>
         <SearchField
           placeholder="Datei suchen"
           value={search}
@@ -187,47 +223,45 @@ export default function DocumentList() {
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell>
+              <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
                 <Button
                   onClick={() => {
                     setSortBy("name");
                     setSortDir(sortBy === "name" && sortDir === "asc" ? "desc" : "asc");
                   }}
+                  sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
                   Name {sortBy === "name" ? (sortDir === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
-              <TableCell>
+              <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
                 <Button
                   onClick={() => {
                     setSortBy("docType");
                     setSortDir(sortBy === "docType" && sortDir === "asc" ? "desc" : "asc");
                   }}
+                  sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
                   Typ {sortBy === "docType" ? (sortDir === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
-              <TableCell>
-                <Button
-                  onClick={() => {
-                    setSortBy("patient");
-                    setSortDir(sortBy === "patient" && sortDir === "asc" ? "desc" : "asc");
-                  }}
-                >
-                  Patient {sortBy === "patient" ? (sortDir === "asc" ? "▲" : "▼") : ""}
-                </Button>
+              <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
+                Patient
               </TableCell>
-              <TableCell>
+              <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
                 <Button
                   onClick={() => {
                     setSortBy("date");
                     setSortDir(sortBy === "date" && sortDir === "asc" ? "desc" : "asc");
                   }}
+                  sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
                   Datum {sortBy === "date" ? (sortDir === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
-              <TableCell></TableCell>
+              <TableCell align="right" sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
+                Aktion
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -244,18 +278,29 @@ export default function DocumentList() {
                 <TableCell>
                   {doc.date ? new Date(doc.date).toLocaleString("de-DE") : ""}
                 </TableCell>
-                <TableCell
-                  onClick={e => e.stopPropagation()}
-                >
+                <TableCell onClick={e => e.stopPropagation()} align="right">
                   <IconButton
                     color="error"
-                    onClick={() => deleteDocument(doc.id)}
+                    onClick={() => {
+                      setDeleteIdx(idx); // Öffnet den Bestätigungsdialog für dieses Dokument
+                      if (deleteButtonRefs.current[idx]) {
+                        deleteButtonRefs.current[idx].blur();
+                      }
+                    }}
+                    ref={el => deleteButtonRefs.current[idx] = el}
                   >
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
               </TableRow>
             ))}
+            {filteredDocs.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={5} align="center">
+                  Keine Dokumente vorhanden.
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </TableContainer>
@@ -399,13 +444,24 @@ export default function DocumentList() {
       <Dialog
         open={deleteIdx !== null}
         onClose={() => setDeleteIdx(null)}
+        PaperProps={{
+          sx: {
+            borderRadius: 4 // z.B. 4, 8 oder 16 für mehr Rundung
+          }
+        }}
       >
         <DialogTitle>Dokument löschen?</DialogTitle>
         <DialogContent>
-          Möchten Sie dieses Dokument wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+          <div>
+            Möchten Sie dieses Dokument wirklich löschen?
+            <br />
+            <span style={{ color: "#11838b", fontSize: "0.98em", display: "block", marginTop: 12 }}>
+              Hinweis: Gelöschte Dokumente werden nach 30 Tagen automatisch endgültig entfernt.
+            </span>
+          </div>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setDeleteIdx(null)} color="primary">
+          <Button onClick={() => setDeleteIdx(null)} color="primary" className="dialog-cancel-btn">
             Abbrechen
           </Button>
           <Button
@@ -421,6 +477,55 @@ export default function DocumentList() {
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* Patient wechseln und Dokument scannen Button */}
+      <Box
+        sx={{
+          position: "absolute",
+          right: 32,
+          bottom: 16,
+          zIndex: 20,
+          display: "flex",
+          flexDirection: "row",
+          gap: 2,
+        }}
+      >
+        <Button
+          variant="outlined"
+          color="primary"
+          onClick={() => setPatientDialogOpen(true)}
+          sx={{
+            fontWeight: 600,
+            borderColor: "primary.main",
+            color: "primary.main",
+            borderRadius: 2, // <--- Rundung hinzugefügt
+            '&:hover': {
+              borderColor: "primary.main",
+              backgroundColor: "rgba(17, 131, 139, 0.04)",
+            }
+          }}
+          ref={patientButtonRef}
+        >
+          Patient wechseln
+        </Button>
+        <Button
+          variant="outlined"
+          color="primary"
+          onClick={() => navigate("/document-upload")}
+          sx={{
+            fontWeight: 600,
+            borderColor: "primary.main",
+            color: "primary.main",
+            borderRadius: 2, // <--- Rundung hinzugefügt
+            '&:hover': {
+              borderColor: "primary.main",
+              backgroundColor: "rgba(17, 131, 139, 0.04)",
+            }
+          }}
+        >
+          Dokument hochladen
+        </Button>
+      </Box>
     </Box>
   );
 }

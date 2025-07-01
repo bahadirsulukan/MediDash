@@ -12,7 +12,13 @@ export function DocumentsProvider({ children }) {
   function deleteDocument(id) {
     setDocuments((docs) => {
       const doc = docs.find((d) => d.id === id);
-      if (doc) setDeletedDocuments((prev) => [...prev, doc]);
+      if (doc) {
+        setDeletedDocuments((prev) => {
+          // Prüfe, ob das Dokument schon im Papierkorb ist
+          if (prev.some((d) => d.id === id)) return prev;
+          return [...prev, doc];
+        });
+      }
       return docs.filter((d) => d.id !== id);
     });
   }
@@ -20,7 +26,13 @@ export function DocumentsProvider({ children }) {
   function restoreDocument(id) {
     setDeletedDocuments((docs) => {
       const doc = docs.find((d) => d.id === id);
-      if (doc) setDocuments((prev) => [...prev, doc]);
+      if (doc) {
+        setDocuments((prev) => {
+          // Prüfe, ob das Dokument schon in der Liste ist
+          if (prev.some((d) => d.id === id)) return prev;
+          return [...prev, doc];
+        });
+      }
       return docs.filter((d) => d.id !== id);
     });
   }
