@@ -1,4 +1,6 @@
 
+![MediDash-Banner](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDashBanner.png)
+
 # Overview
 
 This document provides an in-depth look at the various features and components of the project. It is designed to offer a clear and comprehensive understanding of the application’s capabilities, layout, and the functionalities available to users. The following sections cover the key features, directory structure, installation guides for Linux and Windows, along with the latest release notes and documentation links.
