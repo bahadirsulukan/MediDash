@@ -159,8 +159,8 @@ C:.
 # Getting Started
 
 - Download the Repository as Zip folder or clone it.
-
-<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/main/MediDash-Archive.zip">
+  
+<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/main/MediDashArchive.zip">
   <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
 </a>
 
