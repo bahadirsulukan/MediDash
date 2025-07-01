@@ -158,6 +158,16 @@ C:.
 
 # Getting Started
 
+- Download the Repository as Zip folder or clone it.
+
+<a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/ZipTestBranch/hci-ZipTestBranch.zip">
+  <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/ZipTestBranch/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
+</a>
+
+> **Note:** Click the image above to download the repository as a ZIP file. This is the **Download Button**.
+
+- Follow the steps according to your OS.
+
 ## Install Guide Linux
 
 To run this project locally:
@@ -167,7 +177,7 @@ To run this project locally:
         sudo apt update
         sudo apt install nodejs npm
 ```
-2. **Clone the repository or unpack .zip Folder**
+2. **Clone the repository or unpack Zip folder**
 ```bash
         git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
         cd your-repo
@@ -197,7 +207,7 @@ npm run dev
 
 
 
-2. **Clone the repository using Git Bash or Terminal or unpack .zip Folder**
+2. **Clone the repository using Git Bash or Terminal or unpack Zip folder**
 
 ```bash
 git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
