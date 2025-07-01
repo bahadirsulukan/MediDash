@@ -10,12 +10,14 @@ import { useDocuments } from "../context/DocumentsContext";
 import patientStore from "../data/PatientStore"; // PatientStore importieren
 import { v4 as uuidv4 } from "uuid";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack"; // Am Anfang der Datei ergänzen
+import { useNavigate } from "react-router-dom"; // Am Anfang der Datei ergänzen
 
 const DOKUMENT_TYPEN = [
   "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
 ];
 
-export default function DocumentUpload() {
+export default function DocumentUpload({ rightSidebarOpen }) {
+  const navigate = useNavigate(); // Hook verwenden
   const fileInputRef = useRef(null);
   const [step, setStep] = useState(1);
   const [files, setFiles] = useState([]);
@@ -108,7 +110,7 @@ export default function DocumentUpload() {
   };
 
   return (
-    <Box className="document-upload-page">
+    <Box className={`document-upload-page${rightSidebarOpen ? " with-right-sidebar" : ""}`}>
       <Typography
         variant="h4"
         style={{ color: "#169da7" }} // gleiche Farbe wie Dokumentenliste
@@ -156,7 +158,7 @@ export default function DocumentUpload() {
             <Button
               variant="outlined"
               color="primary"
-              onClick={() => window.location.href = "/"}
+              onClick={() => navigate(-1)} // Hier anpassen!
               sx={{
                 fontWeight: 600,
                 borderColor: "primary.main",

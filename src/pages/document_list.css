@@ -1,11 +1,11 @@
 /* --- Layout der Seite --- */
 .document-list-page {
-  width: 90vw;                /* nimmt 90% der Viewport-Breite */
-  max-width: 2900px;          /* aber maximal 3000px */
-  min-width: 820px;           /* mindestens 720px */
-  min-height: 85vh;           /* mindestens 60% der Viewport-Höhe */
-  margin: 40px auto 0 auto;   /* zentriert */
-  padding: 5vw 3vw;           /* Innenabstand passt sich an */
+  width: 90vw;
+  max-width: 1400px;      /* wie Upload-Box */
+  min-width: 320px;
+  min-height: 82vh;
+  margin: 60px auto 0 auto;
+  padding: 96px 80px 96px 80px;
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
@@ -13,14 +13,26 @@
   flex-direction: column;
   justify-content: center;
   color: #222;
-  transition: width 0.2s, padding 0.2s;
+  transition: width 0.3s, max-width 0.3s, padding 0.3s;
 }
 
-/* Optional: Für sehr kleine Bildschirme noch schmaler und weniger Padding */
-@media (max-width: 700px) {
-  .document-list-page {
-    width: 98vw;
-    padding: 2vw 1vw;
+/* Mit rechter Sidebar: Box schmaler und max-width kleiner */
+.document-list-page.with-right-sidebar {
+  width: 60vw !important;
+  max-width: 900px !important;
+  min-width: 320px !important;
+  padding: 64px 32px 64px 32px !important;
+  transition: width 0.3s, max-width 0.3s, padding 0.3s;
+}
+
+/* Responsive: Auf kleinen Bildschirmen */
+@media (max-width: 900px) {
+  .document-list-page,
+  .document-list-page.with-right-sidebar {
+    width: 98vw !important;
+    max-width: 99vw !important;
+    min-width: 0 !important;
+    padding: 16px 4vw !important;
     border-radius: 16px;
   }
 }
@@ -190,4 +202,13 @@
   min-height: 48px;
   font-weight: 700;
   border-radius: 8px;
+}
+
+/* --- Styles für die Dokumentenliste mit rechter Sidebar --- */
+.document-list-page.with-right-sidebar {
+  width: 60vw !important;        /* Deutlich schmaler */
+  max-width: 900px !important;   /* Optional: Maximalbreite */
+  min-width: 320px !important;   /* Optional: Mindestbreite */
+  padding: 64px 32px 64px 32px !important;
+  transition: width 0.3s, max-width 0.3s, padding 0.3s;
 }
