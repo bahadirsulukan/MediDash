@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import {Appointment} from "./appointmentClass.js"
 
 export class Patient {
-    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten = [], termine = [] }) {
+    constructor({ vorname, nachname, versicherungsNummer, geburtsdatum, id, krankheiten = [], termine = [], krankheitBeschreibungen = []}) {
         this.vorname = vorname;
         this.nachname = nachname;
         this.versicherungsNummer = versicherungsNummer;
@@ -11,7 +11,7 @@ export class Patient {
         this.id = id;
         this.krankheiten = krankheiten;
         this.termine = termine.map(t => t instanceof Appointment ? t : Appointment.fromJSON(t));
-
+        this.krankheitBeschreibungen = krankheitBeschreibungen; 
         makeAutoObservable(this);
     }
 

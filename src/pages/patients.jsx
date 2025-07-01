@@ -11,7 +11,10 @@ import {
     Paper,
     Typography,
     Button,
-    IconButton
+    IconButton,
+    DialogActions,
+    DialogTitle,
+    Dialog
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
@@ -21,6 +24,9 @@ import dayjs from "dayjs";
 import SearchField from '../components/searchField';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import PatientInputDialog from '../components/patientInputDialog';
+
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -45,31 +51,37 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
     "&:hover": {
         backgroundColor: theme.palette.primary.light
     },
-    // hide last border
     '&:last-child td, &:last-child th': {
         border: 0,
     },
 }));
 
-const StyledTypography = styled(Typography)(({ theme }) => ({
-    "&": {
-        fontSize: 18,
-        color: theme.palette.common.black
-    },
-}))
 
-const StyledButton = styled(Button)(() => ({
-    "&:hover": {
-        backgroundColor: "transparent",
-        border: "0px solid red"
-    },
-}))
-
-
+const ConfirmDeleteDialog = ({open, name, onCancel, onAccept}) => {
+    return (
+        <Dialog
+            open={open}
+            onClose={onCancel}
+        >
+            <DialogTitle id="alert-dialog-title">
+            {`Patient ${name} wirklich löschen?`}
+            </DialogTitle>
+            <DialogActions>
+            <Button onClick={onCancel} autoFocus>
+                Abbrechen
+            </Button>
+            <Button onClick={onAccept} variant="contained" color="warning">
+                Löschen
+            </Button>
+            </DialogActions>
+        </Dialog>
+    )
+}
 
 
 const Patients = observer(() => {
     const navigate = useNavigate()
+    const location = useLocation();
 
     const getAge = (birthdate) => {     
         return dayjs().diff(dayjs(birthdate), "year");
@@ -91,28 +103,80 @@ const Patients = observer(() => {
             lastAppointment: v.letzterTermin ? v.letzterTermin.getFormattedDate("DD.MM.YYYY") : notAvailable
         }
     })
-    
-    const [rowHover, setRowHover] = useState(rows.map((v) => {
-        return {id: v.id, hover: false}
-    }));
 
+    const filteredRows = rows.filter((v) => {
+        if (searchQuery.length == 0) {
+            return true
+        }
+        if ([v.name, v.insurance, v.birthdateAge].some((v) => 
+            String(v).toLowerCase().includes(String(searchQuery).toLowerCase())
+        )) {
+            return true
+        }
+    })
 
-    const addPatient = () => {
-        alert("test")
+    const [firstname, setFirstname] = useState(null);
+    const [lastname, setLastname] = useState(null);
+    const [insurance, setInsurance] = useState(null);
+    const [birthdate, setBirthdate] = useState(null);
+    const [illnessAndDescription, setIllnessAndDescription] = useState([{illness: null, description: null}]);
+
+    const isInvalid = (i) => i === null || String(i).trim().length == 0
+
+    const submit = (e) => {
+        e.preventDefault();
+        if (firstname && lastname && birthdate && insurance) {
+            patientStore.removePatient(editPatientID)
+            const filtered = illnessAndDescription.filter((v) => isInvalid(v.illness) == false) 
+            patientStore.addPatient({
+                id: editPatientID,
+                vorname: firstname.trim(),
+                nachname: lastname.trim(),
+                geburtsdatum: birthdate,
+                versicherungsNummer: insurance.trim(),
+                krankheiten: filtered.map((v) => v.illness.trim()),
+                krankheitBeschreibungen: filtered.map((v) => {
+                    return isInvalid(v.description) ? "" : v.description.trim()
+            })
+            });
+        };
+        setOpenEditPatientDialog(false)
+    };
+
+    const editPatient = (id) => {
+        const p = patientStore.getPatientById(id)
+        setEditPatientID(id)
+        setFirstname(p.vorname)
+        setLastname(p.nachname)
+        setBirthdate(p.geburtsdatum)
+        setInsurance(p.versicherungsNummer)
+        setIllnessAndDescription(p.krankheiten.map((v, i) => {
+            return {
+                illness: v,
+                description: p.krankheitBeschreibungen.at(i) ?? ""
+            }
+        }))
+        setOpenEditPatientDialog(true)
     }
+
+    const [editPatientID, setEditPatientID] = useState(null)
+    const [openEditPatientDialog, setOpenEditPatientDialog] = useState(false)
+
+    const [confirmDeletePatient, setConfirmDeletePatient] = useState(null)
+    const [openConfirmDeleteDialog, setOpenConfirmDeleteDialog] = useState(false)
 
     return (
         <Box 
             sx={{
                 maxHeight: "100vh",
                 overflow: "hidden",
-                p: 2,
+                p: 4,
                 border: "1.5px solid #dddddd",  
                 borderRadius: "16px",
                 backgroundColor: "#fff",
             }}
         >
-            <Typography variant="h4">
+            <Typography variant="h4" mb={4}>
             Patientenübersicht
             </Typography>
             
@@ -122,11 +186,10 @@ const Patients = observer(() => {
                     justifyContent: "space-between",
                     alignContent: "center",
                 }}
-                mt={2}
                 mb={2}
             >
                 <SearchField
-                    placeholder="Patient suchen"
+                    placeholder="Patient suchen (Name, Versicherungsnummer, Geburtsdatum)"
                     value={searchQuery}
                     onChange={(e) => {setSearchQuery(e.target.value);
                     }}
@@ -134,7 +197,8 @@ const Patients = observer(() => {
 
                 <Button 
                     variant="contained"
-                    onClick={() => navigate("/add-patient")} >
+                    onClick={() => navigate("/add-patient", { state: { backgroundLocation: location } })}
+                >
                 Patient hinzufügen
                 </Button>
             </Box>
@@ -151,62 +215,60 @@ const Patients = observer(() => {
                     </TableRow>
                     </TableHead>
                     <TableBody>
-                        {rows.map((p) => (
+                        {filteredRows.map((p) => (
                             <StyledTableRow 
                                 key={p.id} 
-                                onMouseEnter={() => setRowHover(rowHover.map((v) => {
-                                    return v.id === p.id ? 
-                                        {id: v.id, hover: true} :
-                                        {id: v.id, hover: false}
-                                        
-                                }))}
-                                onMouseLeave={() => setRowHover(rowHover.map((v) => {
-                                    return v.id === p.id ? 
-                                        {id: v.id, hover: false} :
-                                        v
-                                }))}
-                                //onClick={() => navigate(`/patient/${p.id}`)} 
                             >
-                            <StyledTableCell component="th" scope="row">
-                                <StyledButton 
-                                    variant="text"
-                                    onClick={() => 
-                                        navigate(`/patient/${p.id}`)
-                                    }
-                                    sx={{ textTransform: "none"}}
-                                >
-                                    <StyledTypography>
-                                    {p.name}
-                                    </StyledTypography>
-                                </StyledButton>
+                            <StyledTableCell component="th" scope="row"
+                                onClick={() => navigate(`/patient/${p.id}`)}
+                            >
+                                {p.name}
                             </StyledTableCell>
-                            <StyledTableCell>{p.insurance}</StyledTableCell>
-                            <StyledTableCell>{p.birthdateAge}</StyledTableCell>
-                            <StyledTableCell>{p.nextAppointment}</StyledTableCell>
-                            <StyledTableCell>{p.lastAppointment}</StyledTableCell>
-                            
+                            <StyledTableCell 
+                                onClick={() => navigate(`/patient/${p.id}`)}
+                            >
+                                {p.insurance}
+                            </StyledTableCell>
+                            <StyledTableCell 
+                                onClick={() => navigate(`/patient/${p.id}`)}
+                            >
+                                {p.birthdateAge}
+                            </StyledTableCell>
+                            <StyledTableCell 
+                                onClick={() => navigate(`/patient/${p.id}`)}
+                            >
+                                {p.nextAppointment}
+                            </StyledTableCell>
+                            <StyledTableCell 
+                                onClick={() => navigate(`/patient/${p.id}`)}
+                            >
+                                {p.lastAppointment}
+                            </StyledTableCell>
                             <StyledTableCell align="center"> 
                                 <IconButton
                                     color="inherit"
                                     edge="start"
-                                    onClick={() => addPatient()}
+                                    onClick={() => editPatient(p.id)}
                                     sx={{
                                         p: 0,
                                         mr: 4,
-                                        }}
+                                    }}
                                 >
-                                    <EditIcon sx={{ fontSize: 24 }}/>
+                                    <EditIcon sx={{ fontSize: 28 }}/>
                                 </IconButton>
                                 <IconButton
                                     color="inherit"
                                     edge="start"
-                                    onClick={() => addPatient()}
+                                    onClick={() => {
+                                        setConfirmDeletePatient(p);
+                                        setOpenConfirmDeleteDialog(true);
+                                    }}
                                     sx={{
                                         p: 0,
                                         mr: 0,
-                                        }}
+                                    }}
                                 >
-                                    <DeleteIcon sx={{ fontSize: 24 }}/>
+                                    <DeleteIcon sx={{ fontSize: 28 }}/>
                                 </IconButton>
                             </StyledTableCell>
                             </StyledTableRow>
@@ -214,6 +276,31 @@ const Patients = observer(() => {
                     </TableBody>
                 </Table>
             </TableContainer>
+            <ConfirmDeleteDialog
+                open={openConfirmDeleteDialog}
+                name={confirmDeletePatient !== null ? confirmDeletePatient.name : ""}
+                onCancel={() => {setOpenConfirmDeleteDialog(false)}}
+                onAccept={() => {
+                    setOpenConfirmDeleteDialog(false);
+                    patientStore.removePatient(confirmDeletePatient.id);
+                }}
+            />
+            <PatientInputDialog
+                open={openEditPatientDialog}
+                onClose={() => setOpenEditPatientDialog(false)}
+                onSubmit={submit}
+                title="Patient bearbeiten"
+                firstname={firstname}
+                setFirstname={setFirstname}
+                lastname={lastname}
+                setLastname={setLastname}
+                insurance={insurance}
+                setInsurance={setInsurance}
+                birthdate={birthdate}
+                setBirthdate={setBirthdate}
+                illnessAndDescription={illnessAndDescription}
+                setIllnessAndDescription={setIllnessAndDescription}
+            />
         </Box>
     );
 })

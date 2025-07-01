@@ -4,6 +4,7 @@ import { FaIdCard, FaBirthdayCake, FaHeartbeat, FaCalendarAlt, FaUser } from "re
 import "./PatientDetail.css";
 import PatientLabResultsCard from "../components/PatientLabResultsCard";
 import PatientHistoryCard from "../components/PatientHistoryCard"; // Add this import
+import patientStore from "../data/PatientStore.js"
 
 export default function PatientDetail() {
   const { id } = useParams();

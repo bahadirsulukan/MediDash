@@ -12,7 +12,7 @@ import {
 } from './pages/home';
 import Settings from './pages/settings';
 import DocumentScan from './pages/document_list';
-import AddPatient from './pages/addPatient';
+import AddPatientDialog from './components/addPatientDialog';
 import { Appointments } from './pages/appointments';
 import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
@@ -66,7 +66,6 @@ function AppContent({ darkMode, setDarkMode }) {
                 } />
                 <Route path="/patients" element={<PatientsPage />} />
                 <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} />} />
-                <Route path="/add-patient" element={<AddPatient />} />
                 <Route path="/deleted-documents" element={<DeletedDocuments />} />
                 <Route path="/lab-request" element={<AddLabResult />} />
                 <Route path="/patient/:id" element={<PatientDetail />} />
@@ -87,6 +86,7 @@ function AppContent({ darkMode, setDarkMode }) {
             {state?.backgroundLocation && (
                 <Routes>
                     <Route path="/add-appointment" element={<AddAppointment />} />
+                    <Route path="/add-patient" element={<AddPatientDialog />} />
                     {/* Add more modal routes here if needed */}
                 </Routes>
             )}
