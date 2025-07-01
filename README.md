@@ -91,6 +91,7 @@ C:.
 |
 +---components
 |       AddHistoryEntry.jsx                             # Abdelhafid Mrhailaf
+|       addPatientDialog.jsx                            # Niklas Schreiber
 |       AktuelleAufgaben.jsx                            # Abdelhafid Mrhailaf
 |       appointmentList.jsx                             # Osama Al Masalmeh
 |       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
@@ -101,6 +102,7 @@ C:.
 |       header.jsx                                      #
 |       logo.jpg                                        #
 |       PatientHistoryCard.jsx                          # Abdelhafid Mrhailaf
+|       patientInputDialog.jsx                          # Niklas Schreiber
 |       PatientLabResults.jsx                           # Abdelhafid Mrhailaf
 |       PatientLabResultsCard.jsx                       # Abdelhafid Mrhailaf
 |       QuickActions.jsx                                # All
@@ -127,7 +129,6 @@ C:.
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
         AddLabResult.jsx                                # Abdelhafid Mrhailaf
-        addPatient.jsx                                  # Niklas Schreiber
         appointments.css                                # Osama Al Maslameh
         appointments.jsx                                # Osama Al Maslameh
         deleted_document.css                            # Bahardir Sulukan
