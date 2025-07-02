@@ -1,10 +1,16 @@
-// ✅ Richtig
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 const InvoicesContext = createContext();
 
 export function InvoicesProvider({ children }) {
-  const [invoices, setInvoices] = useState([]);
+  const [invoices, setInvoices] = useState(() => {
+    const saved = localStorage.getItem("invoices");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("invoices", JSON.stringify(invoices));
+  }, [invoices]);
 
   const addInvoice = (invoice) => {
     setInvoices((prev) => [...prev, invoice]);

@@ -248,7 +248,7 @@ export default function RechnungList() {
           <Button
             variant="contained"
             onClick={() => navigate("/rechnung-upload")}
-            className="invoice-upload-link-button"
+            className=""
           >
             Zum Upload
           </Button>
