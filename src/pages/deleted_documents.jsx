@@ -5,6 +5,7 @@ import {
 } from "@mui/material";
 import RestoreIcon from "@mui/icons-material/Restore";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import CloseIcon from "@mui/icons-material/Close"; // Import ergänzen
 import { useDocuments } from "../context/DocumentsContext";
 import "./document_list.css";
 import "./deleted_document.css";
@@ -68,7 +69,7 @@ export default function DeletedDocuments() {
 
   const handleRowClick = (doc) => {
     setOpenDoc(doc);
-    navigate(`/deleted-documents?patientId=${doc.patientId}`);
+    // Kein navigate hier!
   };
 
   const patient = patientStore.patients.find(p => p.id === patientId);
@@ -204,19 +205,33 @@ export default function DeletedDocuments() {
       </TableContainer>
 
       {/* Dokument-Detail-Dialog */}
-      <Dialog open={!!openDoc} onClose={() => setOpenDoc(null)} maxWidth="sm" fullWidth>
+      <Dialog open={!!openDoc} onClose={() => {
+          setOpenDoc(null);
+          navigate(`/deleted-documents?patientId=${openDoc?.patientId}`);
+        }} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pr: 6 }}>
           <span>Dokumentdetails</span>
-          <IconButton
-            aria-label="restore"
-            className="dialog-restore-btn"
-            onClick={() => {
-              restoreDocument(openDoc.id);
-              setOpenDoc(null);
-            }}
-          >
-            <RestoreIcon />
-          </IconButton>
+          <span>
+            <IconButton
+              aria-label="restore"
+              className="dialog-restore-btn"
+              onClick={() => {
+                restoreDocument(openDoc.id);
+                setOpenDoc(null);
+              }}
+              sx={{ mr: 1 }}
+            >
+              <RestoreIcon />
+            </IconButton>
+            <IconButton
+              aria-label="close"
+              onClick={() => {
+                setOpenDoc(null);
+              }}
+            >
+              <CloseIcon />
+            </IconButton>
+          </span>
         </DialogTitle>
         <DialogContent dividers>
           {openDoc && (
@@ -246,6 +261,16 @@ export default function DeletedDocuments() {
             </div>
           )}
         </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              setOpenDoc(null);
+            }}
+            color="primary"
+          >
+            Abbrechen
+          </Button>
+        </DialogActions>
       </Dialog>
 
       {/* Wiederherstellungs-Bestätigungs-Dialog */}

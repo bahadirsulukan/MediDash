@@ -40,7 +40,7 @@ export default function Settings() {
       
       <div className="settings-box">
         <span>Profil</span>
-        <span style={{ fontWeight: 500, color: "#1ccfcf" }}>Arzt</span>
+        <span style={{ fontWeight: 500, color: "#1ccfcf" }}>Dr. med. Tim Mann</span>
       </div>
       <div className="settings-box">
         <span>Benachrichtigungen</span>
