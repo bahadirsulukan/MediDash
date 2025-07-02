@@ -1,8 +1,10 @@
 .document-upload-page {
-  max-width: 1400px;      /* vorher 1200px */
-  min-height: 900px;      /* vorher 700px */
+  width: 90vw;
+  max-width: 1400px;
+  min-width: 320px;
+  min-height: 82vh;
   margin: 60px auto 0 auto;
-  padding: 96px 80px 96px 80px; /* mehr Innenabstand */
+  padding: 96px 80px 96px 80px;
   background: #f7f7f7;
   border-radius: 40px;
   box-shadow: 0 12px 60px rgba(0,0,0,0.12);
@@ -10,6 +12,7 @@
   flex-direction: column;
   justify-content: center;
   color: #222;
+  transition: width 0.3s, max-width 0.3s, padding 0.3s;
 }
 
 .document-upload-title,
@@ -120,4 +123,25 @@
 .document-upload-page .MuiMenuItem-root {
   color: #222;
   font-weight: 500;
+}
+
+/* Mit rechter Sidebar */
+.document-upload-page.with-right-sidebar {
+  width: 60vw !important;
+  max-width: 900px !important;
+  min-width: 320px !important;
+  padding: 64px 32px 64px 32px !important;
+  transition: width 0.3s, max-width 0.3s, padding 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .document-upload-page,
+  .document-upload-page.with-right-sidebar {
+    width: 98vw !important;
+    max-width: 99vw !important;
+    min-width: 0 !important;
+    padding: 16px 4vw !important;
+    border-radius: 16px;
+  }
 }

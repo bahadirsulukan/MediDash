@@ -30,3 +30,10 @@
 .dialog-restore-btn:hover .MuiSvgIcon-root {
   color: #11838b; /* Wunschfarbe beim Hover, z.B. ein schönes Grün */
 }
+
+.document-list-page.with-right-sidebar {
+  width: 60vw !important;        /* Deutlich schmaler */
+  max-width: 900px !important;   /* Optional: Maximalbreite */
+  min-width: 400px !important;   /* Optional: Mindestbreite */
+  transition: width 0.3s, max-width 0.3s;
+}

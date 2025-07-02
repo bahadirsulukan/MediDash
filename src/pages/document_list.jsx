@@ -20,7 +20,7 @@ const DOKUMENT_TYPEN = [
   "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
 ];
 
-export default function DocumentList() {
+export default function DocumentList({ rightSidebarOpen }) {
   const { documents, deleteDocument } = useDocuments();
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("date");
@@ -124,7 +124,10 @@ export default function DocumentList() {
   }, [patientDialogOpen]);
 
   return (
-    <Box className="document-list-page" sx={{ position: "relative" }}>
+    <Box
+      className={`document-list-page${rightSidebarOpen ? " with-right-sidebar" : ""}`}
+      sx={{ position: "relative" }}
+    >
       {/* Gelöschte Dokumente Icon ganz oben rechts */}
       <Box
         sx={{

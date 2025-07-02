@@ -1,3 +1,4 @@
+![MediDash-Banner](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/MediDashBanner.png)
 
 # Overview
 
@@ -13,15 +14,14 @@ This document provides an in-depth look at the various features and components o
 
 Explore the various sections to understand how the project is structured and how you can utilize its features for efficient management of patient data, appointments, and medical documentation.
 
-
-- [Features](#features)
-- [Project Directory Structure](#project-directory-structure)
-- [Getting Started](#getting-started)
-- [Install guide Linux](#install-guide-linux)
-- [Install guide Windows](#install-guide-windows)
-- [Notes](#notes)
-- [Release notes and changelog](#release-notes)
-- [Documentation and maintenance](#documentation-and-maintenance)
+### [Features](#features)
+### [Project Directory Structure](#project-directory-structure)
+### [Getting Started + Download Zip](#getting-started)
+### [Install guide Linux](#install-guide-linux)
+### [Install guide Windows](#install-guide-windows)
+### [Notes](#notes)
+### [Release notes and changelog](#release-notes)
+### [Documentation and maintenance](#documentation-and-maintenance)
 
 # Features
 
@@ -36,10 +36,10 @@ A clean and simple home screen, so you can stay on track and catch all the impor
 Here you get a detailed overview of all patients registered at the practice. Each patient has a detailed view of their treatment history, lab results, and personal data.
 
 ![Patient Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/PatientOverview.jpg)  
-*Overview of all patients registered at the practice.*
+_Overview of all patients registered at the practice._
 
 ![Patient Details](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DetailsPatient.jpg)  
-*Detailed view of a patient's personal data.*
+_Detailed view of a patient's personal data._
 
 ---
 
@@ -48,7 +48,7 @@ Here you get a detailed overview of all patients registered at the practice. Eac
 This section shows all available appointments. The date is selectable to view past or future days.
 
 ![Appointments Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/OverviewAppointments.jpg)  
-*Overview of scheduled appointments.*
+_Overview of scheduled appointments._
 
 ---
 
@@ -56,23 +56,34 @@ This section shows all available appointments. The date is selectable to view pa
 
 This feature allows you to upload and manage documents like prescriptions and medical reports. All documents are assigned to a patient to make searching easier.
 
-![Document Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.jpg)  
-*Documents of Lena Schmidt.*
+![Document Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentOverview.png)  
+_Documents of Bahadir Sulukan._
+
+![Patient Selection](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentAuswahl.png)  
+_Selecting the corresponding patient._
+
+![Document Upload](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentUpload_1.png)  
+_Uploading an document._
+
+![Document Upload](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DocumentUpload_2.png)  
+_Uploading an document._
+
+![Document Deleted](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/DeletedDocuments.png)  
+_Uploading an document._
 
 ![Invoice Upload](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoiceUpload.jpg)  
-*Uploading an invoice.*
+_Uploading an invoice._
 
 ![Patient Selection](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesPatients.jpg)  
-*Selecting the corresponding patient.*
+_Selecting the corresponding patient._
 
 ![Invoice Overview](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InvoicesOverview.jpg)  
-*Overview of invoices for Karl Muster.*
+_Overview of invoices for Karl Muster._
 
-![Settings Page](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/SettingsPage.png)
-*Overview of the settings-page with various configuration options and new options to come*
+![Settings Page](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/Settings.png)
+_Overview of the settings-page with various configuration options and new options to come_
 
 ---
-
 
 ## Project Directory Structure
 
@@ -83,8 +94,8 @@ Features labeled 'all' indicate that all team members have contributed to and mo
 C:.
 |   App.css                                             # All
 |   App.jsx                                             # All
-|   index.css                                           #
-|   main.jsx                                            #
+|   index.css                                           # All
+|   main.jsx                                            # All
 |
 +---classes
 |       appointmentClass.js                             # Osama Al Masalmeh
@@ -100,10 +111,10 @@ C:.
 |       AppointmentListOfCheckedIn.jsx                  # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.css                # Osama Al Masalmeh
 |       AppointmentListOfNotAttended.jsx                # Osama Al Masalmeh
-|       footer.jsx                                      #
-|       header.css                                      #
-|       header.jsx                                      #
-|       logo.jpg                                        #
+|       footer.jsx                                      # All
+|       header.css                                      # All
+|       header.jsx                                      # All
+|       logo.jpg                                        # All
 |       PatientHistoryCard.jsx                          # Abdelhafid Mrhailaf
 |       patientInputDialog.jsx                          # Niklas Schreiber
 |       PatientLabResults.jsx                           # Abdelhafid Mrhailaf
@@ -111,8 +122,8 @@ C:.
 |       QuickActions.jsx                                # All
 |       RightSidebar.css                                # Abdelhafid Mrhailaf
 |       RightSidebar.jsx                                # Abdelhafid Mrhailaf
-|       searchField.css                                 # Niklas Schreiber
-|       searchField.jsx                                 # Niklas Schreiber
+|       searchField.css                                 # Bahadir Sulukan
+|       searchField.jsx                                 # Bahadir Sulukan
 |       sidebar.jsx                                     # Osama Al Masalmeh
 |
 +---context
@@ -123,11 +134,11 @@ C:.
 +---data
 |       AppointmentStore.js                             # Osama Al Masalmeh
 |       LabResultStore.js                               # Abdelhafid Mrhailaf
-|       PatientHistoryStore.js                          # Abdelhafid Mrhailaf    
+|       PatientHistoryStore.js                          # Abdelhafid Mrhailaf
 |       PatientStore.js                                 # Osama Al Masalmeh
 |
 +---layouts
-|       MainLayout.jsx                                  #
+|       MainLayout.jsx                                  # All
 |
 +---pages
         AddAppointment.jsx                              # Osama Al Masalmeh
@@ -140,12 +151,12 @@ C:.
         document_list.jsx                               # Bahardir Sulukan
         document_upload.css                             # Bahardir Sulukan
         document_upload.jsx                             # Bahardir Sulukan
-        home.css                                        # 
+        home.css                                        # All
         home.jsx                                        # All
-        PatientDetail.css                               # Abdelhafid Mrhailaf                       
+        PatientDetail.css                               # Abdelhafid Mrhailaf
         PatientDetail.jsx                               # Abdelhafid Mrhailaf
         patients.jsx                                    # Niklas Schreiber
-        Rechnung.css                                    
+        Rechnung.css                                    # Talal Saada
         Rechnungen.css                                  # Talal Saada
         Rechnungen.jsx                                  # Talal Saada
         Rechnungliste.css                               # Talal Saada
@@ -154,13 +165,12 @@ C:.
         settings.jsx                                    # Bahardir Sulukan
 ```
 
-
 ---
 
 # Getting Started
 
 - Download the Repository as Zip folder or clone it.
-  
+
 <a href="https://code.fbi.h-da.de/niklas.schreiber/hci/-/archive/main/MediDashArchive.zip">
   <img src="https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/zipdownload.png" width="100" alt="Download Zip File"/>
 </a>
@@ -174,39 +184,46 @@ C:.
 To run this project locally:
 
 1. **Install Node.js and npm (if not already installed)**
+
 ```bash
         sudo apt update
         sudo apt install nodejs npm
 ```
+
 2. **Clone the repository or unpack Zip folder**
+
 ```bash
         git clone git@code.fbi.h-da.de:niklas.schreiber/hci.git
         cd your-repo
 ```
+
 3. **Install dependencies**
+
 ```bash
 npm install
 ```
+
 4. **Start the development server**
+
 ```bash
 npm run dev
 ```
----
-## Install Guide Windows 
 
-1. **Install Node.js (v22.x or newer)**  
+---
+
+## Install Guide Windows
+
+1. **Install Node.js (v22.x or newer)**
 
    ![Install NodeJS](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallNodeJS.jpg?ref_type=heads)
 
-   - By clicking this button you get directly redirected to NodeJs' download page. 
+   - By clicking this button you get directly redirected to NodeJs' download page.
 
-   [![Install Button](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallButtonNodeJS.jpg)](https://nodejs.org/en/download) 
+   [![Install Button](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/InstallButtonNodeJS.jpg)](https://nodejs.org/en/download)
 
    - During installation, make sure to check the box that adds Node and npm to your PATH.
 
-   - ![PATH Variable](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/NodeJSInstallationGuide.jpg)  
-
-
+   - ![PATH Variable](https://code.fbi.h-da.de/niklas.schreiber/hci/-/raw/main/Documentation/pictures/NodeJSInstallationGuide.jpg)
 
 2. **Clone the repository using Git Bash or Terminal or unpack Zip folder**
 
@@ -223,7 +240,6 @@ npm install
 
 > Note: If you get a Security Error, try: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
-
 4. **Start the development server**
 
 ```bash
@@ -232,9 +248,10 @@ npm run dev
 
 > Note: You can use PowerShell, Git Bash, or Windows Terminal for these steps.
 
-
 ---
+
 ## Notes
+
 Recommended Node.js version: 22.x or higher
 
 The project uses Vite – after running npm run dev, the app should be available at:
@@ -242,19 +259,22 @@ http://localhost:5173
 
 If ports conflict, Vite will suggest an available alternative.
 
-
 # Release Notes
 
-## Changelog 
+## Changelog
 
 <details>
 <summary>[0.0.20] – 2025-07-01</summary>
 
 ### Features
+
+- Added darker colorscheme for better contrast
+  _by Bahadir Sulukan_
 - Removed Dark Mode functionality  
   _by Bahadir Sulukan_
 
 ### Bug Fixes
+
 - Fixed document page layout  
   _by Bahadir Sulukan_
 - Added more features to settings page  
@@ -263,6 +283,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Talal Saada_
 
 ### Merges & Maintenance
+
 - Updated document list & deleted document functionality  
   _by Bahadir Sulukan_
 - Fixed issues with invoice update  
@@ -276,12 +297,14 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.19] – 2025-06-30</summary>
 
 ### Features
+
 - New styling for the "My Home" page  
   _by Abdelhafid Mrhailaf_
 - Added "Credits" section to documentation  
   _by Dominik Walther_
 
 ### Bug Fixes
+
 - Fixed file deletion issue  
   _by Abdelhafid Mrhailaf_
 - Fixed external appointments for patients  
@@ -292,6 +315,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged changes from the `main` branch  
   _by Abdelhafid Mrhailaf_
 
@@ -303,18 +327,22 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.18] – 2025-06-29</summary>
 
 ### Features
+
 - Improved patient design and added better buttons  
   _by Niklas Schreiber_
 
 ### Bug Fixes
+
 - Updated README file with relevant changes  
   _by Abdelhafid Mrhailaf, Dominik Walther_
 
 ### Documentation
+
 - Added additional documentation for updates and fixes  
   _by Dominik Walther_
 
 ### Merges & Maintenance
+
 - Merged external updates and fixed the integration issues  
   _by Abdelhafid Mrhailaf_
 
@@ -326,6 +354,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.17] – 2025-06-28</summary>
 
 ### Features
+
 - Improved patient name display while selecting patients  
   _by Osama Al Masalmeh_
 - Added search bar for today's appointment component  
@@ -336,6 +365,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Bug Fixes
+
 - Fixed the styling of the laboranfordern component  
   _by Abdelhafid Mrhailaf_
 - Fixed the right sidebar icon position  
@@ -346,6 +376,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged `main` into current working branch  
   _by Osama Al Masalmeh_
 - Merged remote-tracking branch into `main`  
@@ -361,6 +392,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.16] – 2025-06-27</summary>
 
 ### Features
+
 - Added search field component for better navigation  
   _by Niklas Schreiber_
 - Improved header styling and design for better readability  
@@ -369,12 +401,14 @@ If ports conflict, Vite will suggest an available alternative.
   _by Niklas Schreiber_
 
 ### Bug Fixes
+
 - Fixed the top margin for the appointments section for better alignment  
   _by Niklas Schreiber_
 
 ### Merges & Maintenance
+
 - Amended previous commit for clearer structure  
-  _by Niklas Schreiber_
+ _by Niklas Schreiber_
 </details>
 
 ---
@@ -383,6 +417,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.15] – 2025-06-24</summary>
 
 ### Features
+
 - Added multiple instances of `DatePicker` to enhance date selection functionality  
   _by Osama Al Masalmeh_
 - Pop-ups for delete functionality, document listing, and listing documents by ID added  
@@ -393,6 +428,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Bug Fixes
+
 - Fixed the misplaced App Banner in `App.jsx` (line 116)  
   _by Dominik Walther_
 - Corrected the component size issue for better layout consistency  
@@ -403,6 +439,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged `FeatList` branch into `main`  
   _by Osama Al Masalmeh_
 - Merged `main` into `FeatList`  
@@ -418,6 +455,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.14] – 2025-06-23</summary>
 
 ### Features
+
 - Added "Patient Card" feature to manage patient details  
   _by Abdelhafid Mrhailaf_
 - Added time attributes to patient data  
@@ -428,22 +466,25 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 - Header placed correctly within the layout  
   _by Abdelhafid Mrhailaf_
-  
+
 ### Bug Fixes
+
 - Fixed patient card rendering issues  
   _by Abdelhafid Mrhailaf_
 - Corrected the size of UI elements to improve layout  
   _by Abdelhafid Mrhailaf_
 - Fixed static data issue, ensuring patient data is dynamically loaded  
   _by Abdelhafid Mrhailaf_
-  
+
 ### Improvements
+
 - Improved CSS styling for better layout  
   _by Abdelhafid Mrhailaf_
 - Made the patient card feature more interactive  
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged remote branch `origin/main` into `FeatList`  
   _by Osama Al Masalmeh_
 - Minor fixes and enhancements to the UI layout  
@@ -457,6 +498,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.13] – 2025-06-23</summary>
 
 ### Features
+
 - Merged `origin/main` into `FeatList`  
   _by Osama Al Masalmeh_
 - Implemented new `DatePicker` for appointment scheduling  
@@ -469,12 +511,14 @@ If ports conflict, Vite will suggest an available alternative.
   _by Abdelhafid Mrhailaf_
 
 ### Bug Fixes
+
 - Fixed issues with button linking and placement  
   _by Abdelhafid Mrhailaf_
 - Corrected main component size on the homepage  
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged `FeatList` into `main`  
   _by Osama Al Masalmeh_
 
@@ -486,9 +530,9 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.12] – 2025-06-21</summary>
 
 ### Features
+
 - Added person to `appointmentsData.js` for better data handling  
   _by Bahadir Sulukan_
-
 
 ### Merges & Maintenance
 
@@ -503,6 +547,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.11] – 2025-06-20</summary>
 
 ### Features
+
 - Updated document and settings pages, including Dark Mode improvements  
   _by Bahadir Sulukan_
 - Refactored document section: added new upload components and removed old ones  
@@ -511,6 +556,7 @@ If ports conflict, Vite will suggest an available alternative.
   _by Bahadir Sulukan_
 
 ### Merges & Maintenance
+
 - Merged `FeatList` into `main`  
   _by Osama Al Masalmeh_
 
@@ -522,10 +568,12 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.10] – 2025-06-19</summary>
 
 ### Features
+
 - Added `DatePicker` for date selection  
   _by Osama Al Masalmeh_
 
 ### Merges & Maintenance
+
 - Merged `FeatList` into `main`  
   _by Osama Al Masalmeh_
 
@@ -537,6 +585,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.9] – 2025-06-18</summary>
 
 ### Merges & Maintenance
+
 - Merged `settings-document-page` into `main`  
   _by Osama Al Masalmeh_
 - Merged `home-page` into `main`  
@@ -550,6 +599,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.8] – 2025-06-16</summary>
 
 ### Merges & Maintenance
+
 - Merged `home-page` into `main`  
   _by Abdelhafid Mrhailaf_
 
@@ -561,6 +611,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.7] – 2025-06-15</summary>
 
 ### Features
+
 - Updated navbar design  
   _by Osama Al Masalmeh_
 
@@ -572,10 +623,12 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.6] – 2025-06-14</summary>
 
 ### Bug Fixes
+
 - Removed unused header from layout  
   _by Niklas Schreiber_
 
 ### Features
+
 - Added auto-reload feature  
   _by Niklas Schreiber_
 
@@ -587,6 +640,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.5] – 2025-06-11</summary>
 
 ### Merges & Maintenance
+
 - Merged `home-page` into `main`  
   _by Abdelhafid Mrhailaf_
 
@@ -598,12 +652,14 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.4] – 2025-06-08</summary>
 
 ### Features
+
 - Completed dashboard on homepage  
   _by Abdelhafid Mrhailaf_
 - Added quick buttons to dashboard  
   _by Abdelhafid Mrhailaf_
 
 ### Merges & Maintenance
+
 - Merged `home-page` into `main`  
   _by Abdelhafid Mrhailaf_
 
@@ -615,6 +671,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.3] – 2025-06-06</summary>
 
 ### Features
+
 - Added all components to the homepage layout  
   _by Abdelhafid Mrhailaf_
 
@@ -626,6 +683,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.2] – 2025-06-03</summary>
 
 ### Features
+
 - Added sidebar to the application  
   _by Abdelhafid Mrhailaf_
 
@@ -637,6 +695,7 @@ If ports conflict, Vite will suggest an available alternative.
 <summary>[0.0.1] – 2025-04-23</summary>
 
 ### Features
+
 - Project initialized  
   _by Niklas Schreiber_
 
@@ -646,12 +705,9 @@ If ports conflict, Vite will suggest an available alternative.
 
 Note: For the full and unaltered commit history, please refer to the Git repository.
 
-
 ## Documentation and Maintenance
 
 A more detailed in-depth documentation can be found here:
 https://code.fbi.h-da.de/niklas.schreiber/hci/-/tree/main/Documentation/docs?ref_type=heads
 
 This documentation was created and is maintained by Dominik Walther. If you have any questions or comments regarding the documentation, feel free to reach out to me. <dominik.a.walther@stud.h-da.de>
-
-
