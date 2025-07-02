@@ -14,14 +14,14 @@ This document provides an in-depth look at the various features and components o
 
 Explore the various sections to understand how the project is structured and how you can utilize its features for efficient management of patient data, appointments, and medical documentation.
 
-- [Features](#features)
-- [Project Directory Structure](#project-directory-structure)
-- [Getting Started + Download Zip](#getting-started)
-- [Install guide Linux](#install-guide-linux)
-- [Install guide Windows](#install-guide-windows)
-- [Notes](#notes)
-- [Release notes and changelog](#release-notes)
-- [Documentation and maintenance](#documentation-and-maintenance)
+## [Features](#features)
+## [Project Directory Structure](#project-directory-structure)
+## [Getting Started + Download Zip](#getting-started)
+## [Install guide Linux](#install-guide-linux)
+## [Install guide Windows](#install-guide-windows)
+## [Notes](#notes)
+## [Release notes and changelog](#release-notes)
+## [Documentation and maintenance](#documentation-and-maintenance)
 
 # Features
 
