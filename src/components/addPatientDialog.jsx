@@ -39,7 +39,7 @@ const AddPatientDialog = observer(() => {
             open={true}
             onClose={() => navigate(-1)}
             onSubmit={submit}
-            title="Patient hinzufügen"
+            title="Add patient"
             firstname={firstname}
             setFirstname={setFirstname}
             lastname={lastname}

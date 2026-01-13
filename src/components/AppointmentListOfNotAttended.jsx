@@ -57,8 +57,8 @@ export const Appointment = observer(({ prop }) => {
                 }}>
                     <XCircle size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
                     {prop.checkedIn
-                        ? `Eingecheckt – Termin war um ${prop.date.format("HH:mm")}`
-                        : `Nicht erschienen – Termin war um ${prop.date.format("HH:mm")}`}
+                        ? `Checked in – appointment was at ${prop.date.format("HH:mm")}`
+                        : `No show – appointment was at ${prop.date.format("HH:mm")}`}
                 </div>
 
                 <div onClick={()=>{navigate(`/patient/${prop.patient.id}`);}}     style={{

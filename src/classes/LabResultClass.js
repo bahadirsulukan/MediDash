@@ -3,19 +3,19 @@ import dayjs from "dayjs";
 
 export class LabResult {
     constructor({ id, patientId, datum, typ, status, ergebnisse, bemerkung, labor }) {
-        this.id = id; // Eindeutige ID des Laborergebnisses
-        this.patientId = patientId; // Patienten-ID
-        this.datum = datum ? dayjs(datum) : dayjs(); // Datum der Probe/Ergebnis
-        this.typ = typ; // z.B. "Blutbild", "Urin", etc.
-        this.status = status || "in Bearbeitung"; // z.B. "in Bearbeitung", "fertig"
-        this.ergebnisse = ergebnisse || {}; // z.B. { HB: "13.2", Leuko: "5.4" }
-        this.bemerkung = bemerkung || ""; // Freitext/Bemerkung
-        this.labor = labor || ""; // <-- NEU: Laborname
+        this.id = id; // unique lab result id
+        this.patientId = patientId; // patient id
+        this.datum = datum ? dayjs(datum) : dayjs(); // sample/result date
+        this.typ = typ; // e.g. "Blood panel", "Urine"
+        this.status = status || "in progress"; // e.g. "in progress", "done"
+        this.ergebnisse = ergebnisse || {}; // result values
+        this.bemerkung = bemerkung || ""; // free text note
+        this.labor = labor || ""; // lab name
 
-        // Zusatzattribute für Status
-        this.laborStatus = this.status === "fertig"
-            ? "fertig"
-            : (this.status === "in Bearbeitung" ? "in Bearbeitung" : "unbekannt");
+        // derived status shortcut
+        this.laborStatus = this.status === "done"
+            ? "done"
+            : (this.status === "in progress" ? "in progress" : "unknown");
 
         makeAutoObservable(this);
     }

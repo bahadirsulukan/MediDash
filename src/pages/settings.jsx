@@ -31,19 +31,16 @@ export default function Settings() {
     }, 1800); // Simuliert Ladevorgang
   };
 
-  // Gibt es noch ein Update?
-  const hasUpdate = nextVersionIndex < VERSIONS.length;
-
   return (
     <div className="settings-page">
-      <h2 className="settings-title">Einstellungen</h2>
+      <h2 className="settings-title">Settings</h2>
       
       <div className="settings-box">
-        <span>Profil</span>
+        <span>Profile</span>
         <span style={{ fontWeight: 500, color: "#1ccfcf" }}>Dr. med. Tim Mann</span>
       </div>
       <div className="settings-box">
-        <span>Benachrichtigungen</span>
+        <span>Notifications</span>
         <Switch
           checked={notifications}
           onChange={() => setNotifications((v) => !v)}
@@ -51,20 +48,20 @@ export default function Settings() {
         />
       </div>
       <div className="settings-box">
-        <span>Passwort</span>
-        <button className="settings-btn" onClick={() => alert("Passwort ändern!")}>
-          Passwort ändern
+        <span>Password</span>
+        <button className="settings-btn" onClick={() => alert("Change password!")}>
+          Change password
         </button>
       </div>
       <div className="settings-box">
-        <span>App-Version</span>
+        <span>App version</span>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontWeight: 500 }}>{currentVersion}</span>
           <button
             className="settings-btn"
             onClick={handleUpdateClick}
           >
-            Updates suchen
+            Check for updates
           </button>
         </div>
       </div>
@@ -74,12 +71,12 @@ export default function Settings() {
           className="settings-btn"
           onClick={() => setFeedbackOpen(true)}
         >
-          Feedback geben
+          Leave feedback
         </button>
       </div>
       <div className="settings-box logout">
-        <button className="settings-logout-btn" onClick={() => alert("Abgemeldet!")}>
-          Abmelden
+        <button className="settings-logout-btn" onClick={() => alert("Logged out!")}>
+          Log out
         </button>
       </div>
 
@@ -91,22 +88,22 @@ export default function Settings() {
             {loadingUpdate ? (
               <div style={{ margin: "24px 0" }}>
                 <div className="loader" />
-                <div>Suche nach Updates...</div>
+                <div>Checking for updates...</div>
               </div>
             ) : (
               <div style={{ margin: "18px 0" }}>
                 <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
-                  Neue Version gefunden: <b>{VERSIONS[nextVersionIndex - 1]}</b>
+                  New version found: <b>{VERSIONS[nextVersionIndex - 1]}</b>
                 </div>
                 <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
-                  Die Anwendung wurde erfolgreich aktualisiert!
+                  The application has been updated successfully!
                 </div>
                 <button
                   className="settings-btn"
                   onClick={() => setUpdateOpen(false)}
                   style={{ marginTop: 6 }}
                 >
-                  Schließen
+                  Close
                 </button>
               </div>
             )}
@@ -114,23 +111,23 @@ export default function Settings() {
         </div>
       )}
 
-      {/* Info-Modal für keine Updates mehr */}
+      {/* Info modal when no updates remain */}
       {noUpdateInfoOpen && (
         <div className="settings-feedback-modal">
           <div className="settings-feedback-box">
             <div className="settings-feedback-title" style={{ marginBottom: 18 }}>Update</div>
             <div style={{ fontSize: "1.1rem", marginBottom: 10 }}>
-              Sie verwenden bereits die aktuellste Version.
+              You are already on the latest version.
             </div>
             <div style={{ color: "#1ccfcf", marginBottom: 18 }}>
-              Es sind keine neuen Updates verfügbar.
+              No new updates are available.
             </div>
             <button
               className="settings-btn"
               onClick={() => setNoUpdateInfoOpen(false)}
               style={{ marginTop: 6 }}
             >
-              Schließen
+              Close
             </button>
           </div>
         </div>
@@ -140,12 +137,12 @@ export default function Settings() {
       {feedbackOpen && (
         <div className="settings-feedback-modal">
           <div className="settings-feedback-box">
-            <div className="settings-feedback-title">Feedback geben</div>
+            <div className="settings-feedback-title">Leave feedback</div>
             <textarea
               className="settings-feedback-textarea"
               value={feedbackText}
               onChange={e => setFeedbackText(e.target.value)}
-              placeholder="Dein Feedback..."
+              placeholder="Your feedback..."
             />
             <div className="settings-feedback-actions">
               <button
@@ -153,18 +150,18 @@ export default function Settings() {
                 style={{ background: "#f5f5f5", color: "#222" }}
                 onClick={() => setFeedbackOpen(false)}
               >
-                Abbrechen
+                Cancel
               </button>
               <button
                 className="settings-btn"
                 style={{ background: "#1ccfcf", color: "#fff" }}
                 onClick={() => {
-                  alert("Danke für dein Feedback!");
+                  alert("Thanks for your feedback!");
                   setFeedbackOpen(false);
                   setFeedbackText("");
                 }}
               >
-                Absenden
+                Submit
               </button>
             </div>
           </div>

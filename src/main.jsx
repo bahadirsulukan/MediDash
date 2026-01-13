@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import { DocumentsProvider } from "./context/DocumentsContext";
-import { DarkModeProvider } from "./context/DarkModeContext";
+import { DocumentsProvider } from "./context/DocumentsProvider";
+import { DarkModeProvider } from "./context/DarkModeProvider";
 import "./index.css";
 import dayjs from 'dayjs';
 import 'dayjs/locale/de';

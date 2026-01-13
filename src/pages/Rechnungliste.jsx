@@ -82,11 +82,11 @@ export default function RechnungList() {
         maxWidth="md"
         classes={{ paper: "invoice-dialog-paper" }}
       >
-        <DialogTitle className="invoice-dialog-title">Patient auswählen</DialogTitle>
+        <DialogTitle className="invoice-dialog-title">Select patient</DialogTitle>
         <DialogContent className="invoice-dialog-content">
           <TextField
             fullWidth
-            placeholder="Patient suchen"
+            placeholder="Search patient"
             value={patientSearch}
             onChange={(e) => setPatientSearch(e.target.value)}
             sx={{ mb: 2 }}
@@ -108,7 +108,7 @@ export default function RechnungList() {
               onClick={() => navigate("/rechnung-upload")}
               className="invoice-to-upload-button"
             >
-              Zu Rechnungs-Upload
+              Go to invoice upload
             </Button>
           </Box>
         </DialogContent>
@@ -119,14 +119,14 @@ export default function RechnungList() {
         onClose={() => setDeleteDialogOpen(false)}
         classes={{ paper: "invoice-dialog-paper" }}
       >
-        <DialogTitle className="invoice-dialog-title">Rechnung löschen</DialogTitle>
+        <DialogTitle className="invoice-dialog-title">Delete invoice</DialogTitle>
         <DialogContent className="invoice-dialog-content">
-          Möchten Sie diese Rechnung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+          Do you really want to delete this invoice? This action cannot be undone.
         </DialogContent>
         <DialogActions className="invoice-dialog-actions">
-          <Button onClick={() => setDeleteDialogOpen(false)}>Abbrechen</Button>
+          <Button onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
           <Button variant="contained" color="error" onClick={handleDelete} className="invoice-btn-delete">
-            Löschen
+            Delete
           </Button>
         </DialogActions>
       </Dialog>
@@ -136,18 +136,18 @@ export default function RechnungList() {
         onClose={() => setEditDialogOpen(false)}
         classes={{ paper: "invoice-dialog-paper" }}
       >
-        <DialogTitle className="invoice-dialog-title">Rechnung bearbeiten</DialogTitle>
+        <DialogTitle className="invoice-dialog-title">Edit invoice</DialogTitle>
         <DialogContent className="invoice-dialog-content">
           <TextField
             fullWidth
-            label="Dateiname"
+            label="File name"
             value={editName}
             onChange={(e) => setEditName(e.target.value)}
             className="invoice-edit-field"
           />
           <TextField
             fullWidth
-            label="Datum"
+            label="Date"
             type="date"
             value={editDate}
             onChange={(e) => setEditDate(e.target.value)}
@@ -156,9 +156,9 @@ export default function RechnungList() {
           />
         </DialogContent>
         <DialogActions className="invoice-dialog-actions">
-          <Button onClick={() => setEditDialogOpen(false)}>Abbrechen</Button>
+          <Button onClick={() => setEditDialogOpen(false)}>Cancel</Button>
           <Button variant="contained" onClick={handleEditSave} className="invoice-btn-edit">
-            Speichern
+            Save
           </Button>
         </DialogActions>
       </Dialog>
@@ -166,13 +166,13 @@ export default function RechnungList() {
       {selectedPatient && (
         <>
           <Typography variant="h5" fontWeight={700} align="center" mb={3} color="#1ccfcf">
-            Rechnungen von {selectedPatient.vorname} {selectedPatient.nachname}
+            Invoices for {selectedPatient.vorname} {selectedPatient.nachname}
           </Typography>
 
           <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
             <TextField
               className="invoice-list-searchfield"
-              placeholder="Datei suchen"
+              placeholder="Search file"
               size="small"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -192,8 +192,8 @@ export default function RechnungList() {
               <TableHead>
                 <TableRow>
                   <TableCell><strong className="pg">NAME</strong></TableCell>
-                  <TableCell><strong className="pg">Versicherungsnummer</strong></TableCell>
-                  <TableCell><strong className="pg">DATUM</strong></TableCell>
+                  <TableCell><strong className="pg">Insurance number</strong></TableCell>
+                  <TableCell><strong className="pg">DATE</strong></TableCell>
                   <TableCell></TableCell>
                   <TableCell></TableCell>
                   <TableCell></TableCell>
@@ -209,7 +209,7 @@ export default function RechnungList() {
                       {inv.name}
                     </TableCell>
                     <TableCell>{inv.patientVersNr}</TableCell>
-                    <TableCell>{new Date(inv.date).toLocaleDateString("de-DE")}</TableCell>
+                    <TableCell>{new Date(inv.date).toLocaleDateString("en-US")}</TableCell>
                     <TableCell>
                       <IconButton onClick={() => openPdfFromBase64(inv.url)} color="primary">
                         <PictureAsPdfIcon className="invoice-pdf-icon" />
@@ -243,14 +243,14 @@ export default function RechnungList() {
             onClick={() => window.location.reload()}
             className="invoice-list-reload-button"
           >
-            Liste neu laden
+            Reload list
           </Button>
           <Button
             variant="contained"
             onClick={() => navigate("/rechnung-upload")}
             className=""
           >
-            Zum Upload
+            Go to upload
           </Button>
         </Box>
       </>

@@ -8,7 +8,7 @@ import labResultStore, { LABOR_LISTE } from "../data/LabResultStore"; // Import 
 import dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 
-const TYPEN = ["Blutbild", "Urin", "Blutzucker", "Allergietest", "Andere"];
+const TYPEN = ["Blood panel", "Urine", "Blood sugar", "Allergy test", "Other"];
 
 export default function AddLabResult() {
   const navigate = useNavigate();
@@ -18,16 +18,16 @@ export default function AddLabResult() {
   const [typ, setTyp] = useState("");
   const [customTyp, setCustomTyp] = useState("");
   const [bemerkung, setBemerkung] = useState("");
-  const [labor, setLabor] = useState(LABOR_LISTE[0] || ""); // Labor hinzufügen
+  const [labor, setLabor] = useState(LABOR_LISTE[0] || ""); // add lab selection
   const [success, setSuccess] = useState(false);
 
-  // Prüfen, ob der aktuelle Typ nicht in der Liste ist
+  // Check if the current type is custom
   const isCustom = typ && !TYPEN.includes(typ);
 
   const handleTypChange = (e) => {
     const value = e.target.value;
-    if (value === "Andere") {
-      setTyp("Andere");
+    if (value === "Other") {
+      setTyp("Other");
       setCustomTyp("");
     } else {
       setTyp(value);
@@ -41,7 +41,7 @@ export default function AddLabResult() {
     const versicherungsNummer = selectedPatient.split(" ")[0];
     const patient = patientStore.getPatientByVersicherungsId(versicherungsNummer);
     if (!patient) return;
-    const finalTyp = typ === "Andere" ? customTyp : typ;
+    const finalTyp = typ === "Other" ? customTyp : typ;
     const newLabResult = {
       id: Math.floor(Math.random() * 100000),
       patientId: patient.id,
@@ -83,7 +83,7 @@ export default function AddLabResult() {
           color: "#222",
           letterSpacing: "0.5px"
         }}>
-          Laborergebnis anlegen
+          Create lab result
         </h1>
         {success && (
           <div style={{
@@ -96,7 +96,7 @@ export default function AddLabResult() {
             fontSize: "1.1rem",
             textAlign: "center"
           }}>
-            Laborergebnis wurde erfolgreich angelegt!
+            Lab result saved successfully!
           </div>
         )}
         <form onSubmit={handleSubmit} style={{ width: "100%" }}>
@@ -108,8 +108,8 @@ export default function AddLabResult() {
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Versicherungsnummer"
-                  placeholder="Wähle einen Patienten"
+                  label="Insurance number"
+                  placeholder="Select a patient"
                   variant="outlined"
                   fullWidth
                 />
@@ -118,7 +118,7 @@ export default function AddLabResult() {
           </Box>
           <Box mb={3}>
             <DateTimePicker
-              label="Ergebnis spätestens bis"
+              label="Result expected by"
               value={datum}
               onChange={setDatum}
               ampm={false}
@@ -131,8 +131,8 @@ export default function AddLabResult() {
             <TextField
               select
               fullWidth
-              label="Typ"
-              value={isCustom ? "Andere" : typ}
+              label="Type"
+              value={isCustom ? "Other" : typ}
               onChange={handleTypChange}
               variant="outlined"
               required
@@ -142,15 +142,15 @@ export default function AddLabResult() {
               ))}
             </TextField>
           </Box>
-          {(typ === "Andere" || isCustom) && (
+          {(typ === "Other" || isCustom) && (
             <TextField
               fullWidth
-              label="Eigener Typ"
+              label="Custom type"
               value={customTyp}
               onChange={e => setCustomTyp(e.target.value)}
               required
               variant="outlined"
-              placeholder="z.B. PCR-Test"
+              placeholder="e.g. PCR test"
               multiline
               rows={1}
               sx={{ mb: 3 }}
@@ -160,7 +160,7 @@ export default function AddLabResult() {
             <TextField
               select
               fullWidth
-              label="Labor"
+              label="Lab"
               value={labor}
               onChange={e => setLabor(e.target.value)}
               variant="outlined"
@@ -173,10 +173,10 @@ export default function AddLabResult() {
           </Box>
           <TextField
             fullWidth
-            label="Bemerkung"
+              label="Note"
             value={bemerkung}
             onChange={(e) => setBemerkung(e.target.value)}
-            placeholder="Optional"
+              placeholder="Optional"
             variant="outlined"
             multiline
             rows={1}
@@ -187,12 +187,12 @@ export default function AddLabResult() {
               type="submit"
               variant="contained"
               color="success"
-              disabled={!selectedPatient || !((typ && typ !== "Andere") || customTyp)}
+              disabled={!selectedPatient || !((typ && typ !== "Other") || customTyp)}
             >
-              Speichern
+              Save
             </Button>
             <Button variant="contained" color="warning" onClick={() => navigate(-1)}>
-              Zurück
+              Back
             </Button>
           </Box>
         </form>

@@ -1,16 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
-
-export const DarkModeContext = createContext();
-
-export function DarkModeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(false);
-  return (
-    <DarkModeContext.Provider value={{ darkMode, setDarkMode }}>
-      {children}
-    </DarkModeContext.Provider>
-  );
-}
-
-export function useDarkMode() {
-  return useContext(DarkModeContext);
-}
+/* eslint-disable react-refresh/only-export-components */
+export { DarkModeProvider } from "./DarkModeProvider";
+export { DarkModeContext } from "./DarkModeProvider";
+export { useDarkMode } from "./useDarkMode";

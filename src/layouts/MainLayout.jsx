@@ -34,7 +34,7 @@ export default function MainLayout() {
         <button
           className="right-sidebar-toggle"
           onClick={() => setRightCollapsed((c) => !c)}
-          aria-label={rightCollapsed ? "Sidebar rechts öffnen" : "Sidebar rechts zuklappen"}
+          aria-label={rightCollapsed ? "Open right sidebar" : "Collapse right sidebar"}
         >
           {rightCollapsed ? "◀" : "▶"}
         </button>

@@ -67,7 +67,7 @@ function PatientInputDialog({
                         <Box mb={2}>
                             <TextField
                                 sx={{width: widthHalf}}
-                                label="Vorname"
+                                    label="First name"
                                 value={firstname}
                                 variant="outlined"
                                 onChange={(e) => setFirstname(e.target.value)}
@@ -76,7 +76,7 @@ function PatientInputDialog({
                         <Box mb={2}>
                             <TextField
                                 sx={{width: widthHalf}}
-                                label="Nachname"
+                                    label="Last name"
                                 value={lastname}
                                 variant="outlined"
                                 onChange={(e) => setLastname(e.target.value)}
@@ -93,7 +93,7 @@ function PatientInputDialog({
                         <Box mb={2}>
                             <TextField
                                 sx={{width: widthHalf}}
-                                label="Versicherungsnummer"
+                                    label="Insurance number"
                                 value={insurance}
                                 variant="outlined"
                                 onChange={(e) => setInsurance(e.target.value)}
@@ -105,7 +105,7 @@ function PatientInputDialog({
                                     minDate={dayjs("1900-01-01")}
                                     disableFuture
                                     sx={{width: widthHalf}}
-                                    label="Geburtsdatum"
+                                        label="Birthdate"
                                     value={birthdate}
                                     format="DD.MM.YYYY"
                                     onChange={(newValue) => setBirthdate(newValue)}
@@ -121,7 +121,7 @@ function PatientInputDialog({
                         >
                             <TextField
                                 sx={{width: widthHalf, marginBottom: 2}}
-                                label="Krankheit"
+                                    label="Condition"
                                 variant="outlined"
                                 value={v.illness}
                                 onChange={(e) => setIllnessAndDescription(
@@ -136,8 +136,8 @@ function PatientInputDialog({
                             <TextField
                                 fullWidth
                                 label="Beschreibung"
-                                value={v.description}
-                                placeholder="Beschreibung der Krankheit"
+                                    value={v.description}
+                                    placeholder="Condition description"
                                 multiline
                                 rows={3}
                                 variant="outlined"
@@ -163,7 +163,7 @@ function PatientInputDialog({
                         sx={{ textTransform: "none", marginTop: 2}}
                     >
                         <Typography>
-                        weitere Krankheit hinzufügen
+                            Add another condition
                         </Typography>
                     </Button>
                     
@@ -182,14 +182,14 @@ function PatientInputDialog({
                                 isInvalid(birthdate)
                             }   
                         >
-                        Patient speichern
+                            Save patient
                         </Button>
                         <Button 
                             variant="contained" 
                             color="warning" 
                             onClick={onClose}
                         >
-                        Zurück
+                            Back
                         </Button>
                     </Box>
                 </form>

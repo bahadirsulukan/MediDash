@@ -50,7 +50,7 @@ export default function DeletedDocuments() {
     return (
       <Box className="document-list-page">
         <Typography variant="h5" color="error" align="center" mt={5}>
-          Kein Patient ausgewählt. Bitte wählen Sie einen Patienten aus der Dokumentenliste.
+          No patient selected. Please choose a patient from the document list.
         </Typography>
       </Box>
     );
@@ -76,7 +76,7 @@ export default function DeletedDocuments() {
 
   return (
     <Box className="document-list-page" sx={{ position: "relative" }}>
-      {/* Zurück-Icon */}
+      {/* Back icon */}
       <Box
         sx={{
           position: "absolute",
@@ -85,7 +85,7 @@ export default function DeletedDocuments() {
           zIndex: 10,
         }}
       >
-        <Tooltip title="Zurück zur Dokumentenliste">
+        <Tooltip title="Back to document list">
           <IconButton
             color="primary"
             onClick={() => {
@@ -109,7 +109,7 @@ export default function DeletedDocuments() {
         mb={0}
         align="center"
       >
-        Gelöschte Dokumente
+        Deleted documents
       </Typography>
       <Typography
         variant="h6"
@@ -121,7 +121,7 @@ export default function DeletedDocuments() {
       </Typography>
       <Stack direction="row" justifyContent="center" sx={{ mb: 5, mt: 2 }}>
         <SearchField
-          placeholder="Datei suchen"
+          placeholder="Search file"
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -143,7 +143,7 @@ export default function DeletedDocuments() {
                   onClick={() => { setOrderBy("docType"); setOrder(orderBy === "docType" && order === "asc" ? "desc" : "asc"); }}
                   sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
-                  Typ {orderBy === "docType" ? (order === "asc" ? "▲" : "▼") : ""}
+                  Type {orderBy === "docType" ? (order === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
               <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
@@ -154,12 +154,12 @@ export default function DeletedDocuments() {
                   onClick={() => { setOrderBy("date"); setOrder(orderBy === "date" && order === "asc" ? "desc" : "asc"); }}
                   sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
-                  Datum {orderBy === "date" ? (order === "asc" ? "▲" : "▼") : ""}
+                  Date {orderBy === "date" ? (order === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
               <TableCell align="right" sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
                 <Typography color="primary" fontWeight={700} fontSize="1rem">
-                  Aktionen
+                  Actions
                 </Typography>
               </TableCell>
             </TableRow>
@@ -177,11 +177,11 @@ export default function DeletedDocuments() {
                 <TableCell>{doc.patient}</TableCell>
                 <TableCell>
                   {doc.date
-                    ? new Date(doc.date).toLocaleString("de-DE")
+                    ? new Date(doc.date).toLocaleString("en-US")
                     : ""}
                 </TableCell>
                 <TableCell align="right" onClick={e => e.stopPropagation()}>
-                  <Tooltip title="Wiederherstellen">
+                  <Tooltip title="Restore">
                     <IconButton
                       color="primary"
                       className="restore-btn"
@@ -196,7 +196,7 @@ export default function DeletedDocuments() {
             {filteredDocs.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5} align="center">
-                  Keine gelöschten Dokumente vorhanden.
+                  No deleted documents available.
                 </TableCell>
               </TableRow>
             )}
@@ -204,13 +204,13 @@ export default function DeletedDocuments() {
         </Table>
       </TableContainer>
 
-      {/* Dokument-Detail-Dialog */}
+      {/* Document detail dialog */}
       <Dialog open={!!openDoc} onClose={() => {
           setOpenDoc(null);
           navigate(`/deleted-documents?patientId=${openDoc?.patientId}`);
         }} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pr: 6 }}>
-          <span>Dokumentdetails</span>
+          <span>Document details</span>
           <span>
             <IconButton
               aria-label="restore"
@@ -237,9 +237,9 @@ export default function DeletedDocuments() {
           {openDoc && (
             <div>
               <p><b>Name:</b> {openDoc.name}</p>
-              <p><b>Typ:</b> {openDoc.docType}</p>
+              <p><b>Type:</b> {openDoc.docType}</p>
               <p><b>Patient:</b> {openDoc.patient}</p>
-              <p><b>Datum:</b> {openDoc.date ? new Date(openDoc.date).toLocaleString("de-DE") : ""}</p>
+              <p><b>Date:</b> {openDoc.date ? new Date(openDoc.date).toLocaleString("en-US") : ""}</p>
               {openDoc.url && (
                 <>
                   {openDoc.name.match(/\.(jpg|jpeg|png|gif)$/i) && (
@@ -268,12 +268,12 @@ export default function DeletedDocuments() {
             }}
             color="primary"
           >
-            Abbrechen
+            Cancel
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* Wiederherstellungs-Bestätigungs-Dialog */}
+      {/* Restore confirmation dialog */}
       <Dialog
         open={!!confirmRestoreDoc}
         onClose={() => setConfirmRestoreDoc(null)}
@@ -281,19 +281,19 @@ export default function DeletedDocuments() {
           sx: { borderRadius: 4 }
         }}
       >
-        <DialogTitle>Dokument wiederherstellen?</DialogTitle>
+        <DialogTitle>Restore document?</DialogTitle>
         <DialogContent>
           <div>
-            Möchten Sie das Dokument <b>{confirmRestoreDoc?.name}</b> wirklich wiederherstellen?
+            Do you want to restore the document <b>{confirmRestoreDoc?.name}</b>?
             <br />
             <span style={{ color: "#11838b", fontSize: "0.98em", display: "block", marginTop: 12 }}>
-              Das Dokument wird zurück in die normale Dokumentenliste verschoben.
+              The document will be moved back to the document list.
             </span>
           </div>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmRestoreDoc(null)} color="primary" className="dialog-cancel-btn">
-            Abbrechen
+            Cancel
           </Button>
           <Button
             onClick={() => {
@@ -303,7 +303,7 @@ export default function DeletedDocuments() {
             color="primary"
             variant="contained"
           >
-            Wiederherstellen
+            Restore
           </Button>
         </DialogActions>
       </Dialog>

@@ -25,11 +25,11 @@ export default function Sidebar({ open }) {
 
     const navItems = [
         { text: 'Dashboard', icon: <InboxIcon sx={{fontSize: open ? 35:40 }} />, path: '/' },
-        { text: 'Termine', icon: <EventIcon  sx={{ fontSize: open ? 35:40  }}/>, path: '/appointments' },
-        { text: 'Patienten', icon: <PeopleIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/patients' },
-        { text: 'Rechnungen', icon: <ReceiptIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/invoices' },
-        { text: 'Dokumente', icon: <DescriptionIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/document' },
-        { text: 'Einstellungen', icon: <SettingsIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/settings' }
+        { text: 'Appointments', icon: <EventIcon  sx={{ fontSize: open ? 35:40  }}/>, path: '/appointments' },
+        { text: 'Patients', icon: <PeopleIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/patients' },
+        { text: 'Invoices', icon: <ReceiptIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/invoices' },
+        { text: 'Documents', icon: <DescriptionIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/document' },
+        { text: 'Settings', icon: <SettingsIcon sx={{ fontSize: open ? 35:40  }}/>, path: '/settings' }
     ];
 
     return (

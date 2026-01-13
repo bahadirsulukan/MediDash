@@ -15,7 +15,7 @@ export default function PatientLabResultsCard({ patientId }) {
     <div className="patient-detail-card">
       <div className="patient-detail-header">
         <span style={{ fontSize: 48, marginRight: 32, color: "#7ed957" }}>🧪</span>
-        <h2>Laborergebnisse</h2>
+        <h2>Lab results</h2>
       </div>
       <div className="patient-detail-fields">
         {results.map(result => (
@@ -51,8 +51,8 @@ export default function PatientLabResultsCard({ patientId }) {
               </div>
               <div
                 style={{
-                  background: result.status === "fertig" ? "#e8f5e9" : "#fffde7",
-                  color: result.status === "fertig" ? "#388e3c" : "#fbc02d",
+                  background: result.status === "done" ? "#e8f5e9" : "#fffde7",
+                  color: result.status === "done" ? "#388e3c" : "#fbc02d",
                   borderRadius: 8,
                   padding: "2px 12px",
                   fontWeight: 500,
@@ -93,7 +93,7 @@ export default function PatientLabResultsCard({ patientId }) {
                 <FaStickyNote color="#1ccfcf" size={20} style={{ minWidth: 20 }} />
                 <div>
                   <span className="field-label" style={{ color: "#1ccfcf", fontWeight: 600, marginRight: 8 }}>
-                    Bemerkung
+                    Note
                   </span>
                   <span className="field-value">{result.bemerkung}</span>
                 </div>
@@ -116,7 +116,7 @@ export default function PatientLabResultsCard({ patientId }) {
                 <FaVial color="#1ccfcf" size={20} style={{ minWidth: 20, marginTop: 3 }} />
                 <div>
                   <span className="field-label" style={{ color: "#1ccfcf", fontWeight: 600, marginRight: 8 }}>
-                    Ergebnisse
+                    Results
                   </span>
                   <span className="field-value">
                     <ul style={{ margin: 0, paddingLeft: 18 }}>

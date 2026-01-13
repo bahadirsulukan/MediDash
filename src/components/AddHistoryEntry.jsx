@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import patientStore from "../data/PatientStore";
-import { appointmentStore } from "../data/AppointmentStore";
 import patientHistoryStore from "../data/PatientHistoryStore";
 import { Box, Button, TextField, Autocomplete, MenuItem, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import dayjs from "dayjs";
@@ -57,14 +56,14 @@ const AddHistoryEntry = observer(() => {
     if (!patientObj || !beschreibung || !arzt) return;
 
     let behandlungsDatum = null;
-    let behandlungsTyp = "Arzttermin";
+    let behandlungsTyp = "Doctor appointment";
 
     // Termin in Praxis: entweder eingecheckt oder nicht eingecheckt
     if (modus === "in") {
       let appt = selectedCheckedIn || selectedNotCheckedIn;
       if (!appt) return;
       behandlungsDatum = appt.date;
-      behandlungsTyp = "Arzttermin";
+      behandlungsTyp = "Doctor appointment";
 
       // Wenn nicht eingecheckt, dann jetzt einchecken!
       if (!appt.checkedIn) {
@@ -74,7 +73,7 @@ const AddHistoryEntry = observer(() => {
     } else if (modus === "ausserhalb") {
       if (!customDate) return;
       behandlungsDatum = customDate;
-      behandlungsTyp = "Externer Termin";
+      behandlungsTyp = "External appointment";
     } else {
       return;
     }
@@ -119,7 +118,7 @@ const AddHistoryEntry = observer(() => {
           alignItems: "center"
         }}
       >
-        <h2 style={{ marginBottom: 24 }}>Behandlungshistorie hinzufügen</h2>
+        <h2 style={{ marginBottom: 24 }}>Add treatment history</h2>
         {success && (
           <div
             style={{
@@ -133,7 +132,7 @@ const AddHistoryEntry = observer(() => {
               textAlign: "center"
             }}
           >
-            Eintrag erfolgreich gespeichert!
+            Entry saved successfully!
           </div>
         )}
         <form onSubmit={handleSubmit} style={{ width: "100%" }}>
@@ -149,7 +148,7 @@ const AddHistoryEntry = observer(() => {
             renderInput={params => (
               <TextField
                 {...params}
-                label="Patient auswählen"
+                label="Select patient"
                 variant="outlined"
                 fullWidth
                 sx={{ mb: 3 }}
@@ -169,8 +168,8 @@ const AddHistoryEntry = observer(() => {
                 }}
                 fullWidth
               >
-                <ToggleButton value="in">Termin in Praxis</ToggleButton>
-                <ToggleButton value="ausserhalb">Termin außerhalb</ToggleButton>
+                <ToggleButton value="in">Appointment in clinic</ToggleButton>
+                <ToggleButton value="ausserhalb">Appointment outside</ToggleButton>
               </ToggleButtonGroup>
             </Box>
           )}
@@ -182,7 +181,7 @@ const AddHistoryEntry = observer(() => {
                 options={checkedInAppointments}
                 getOptionLabel={appt =>
                   appt
-                    ? `${dayjs(appt.date).format("DD.MM.YYYY HH:mm")} (Eingecheckt)`
+                  ? `${dayjs(appt.date).format("DD.MM.YYYY HH:mm")} (Checked in)`
                     : ""
                 }
                 value={selectedCheckedIn || null}
@@ -204,7 +203,7 @@ const AddHistoryEntry = observer(() => {
                 renderInput={params => (
                   <TextField
                     {...params}
-                    label="Eingecheckte Termine"
+                    label="Checked-in appointments"
                     variant="outlined"
                     fullWidth
                     sx={{ mb: 3 }}
@@ -215,7 +214,7 @@ const AddHistoryEntry = observer(() => {
                 options={notCheckedInAppointments}
                 getOptionLabel={appt =>
                   appt
-                    ? `${dayjs(appt.date).format("DD.MM.YYYY HH:mm")} (Nicht eingecheckt)`
+                  ? `${dayjs(appt.date).format("DD.MM.YYYY HH:mm")} (Not checked in)`
                     : ""
                 }
                 value={selectedNotCheckedIn || null}
@@ -237,7 +236,7 @@ const AddHistoryEntry = observer(() => {
                 renderInput={params => (
                   <TextField
                     {...params}
-                    label="Nicht eingecheckte Termine"
+                    label="Not checked-in appointments"
                     variant="outlined"
                     fullWidth
                     sx={{ mb: 3 }}
@@ -247,10 +246,10 @@ const AddHistoryEntry = observer(() => {
             </>
           )}
 
-          {/* Außerhalb der Praxis: Datum/Uhrzeit wählen */}
+          {/* Outside clinic: select date/time */}
           {patientObj && modus === "ausserhalb" && (
             <DateTimePicker
-              label="Datum & Uhrzeit (außerhalb)"
+              label="Date & time (external)"
               value={customDate}
               onChange={setCustomDate}
               maxDateTime={dayjs()}
@@ -269,7 +268,7 @@ const AddHistoryEntry = observer(() => {
           {patientObj && modus && (
             <>
               <TextField
-                label="Beschreibung"
+                label="Description"
                 value={beschreibung}
                 onChange={e => setBeschreibung(e.target.value)}
                 required
@@ -279,7 +278,7 @@ const AddHistoryEntry = observer(() => {
               />
               {modus === "ausserhalb" ? (
                 <TextField
-                  label="Arzt"
+                  label="Physician"
                   value={arzt}
                   onChange={e => setArzt(e.target.value)}
                   required
@@ -290,7 +289,7 @@ const AddHistoryEntry = observer(() => {
               ) : (
                 <TextField
                   select
-                  label="Arzt"
+                  label="Physician"
                   value={arzt}
                   onChange={e => setArzt(e.target.value)}
                   required
@@ -306,7 +305,7 @@ const AddHistoryEntry = observer(() => {
                 </TextField>
               )}
               <TextField
-                label="Bemerkung"
+                label="Note"
                 value={bemerkung}
                 onChange={e => setBemerkung(e.target.value)}
                 fullWidth
@@ -325,7 +324,7 @@ const AddHistoryEntry = observer(() => {
                   !arzt
                 }
               >
-                Speichern
+                Save
               </Button>
             </>
           )}

@@ -3,7 +3,7 @@ import "./RightSidebar.css";
 
 const tasks = [
   { time: "09:00", name: "John Doe", action: "Check-up" },
-  { time: "09:15", name: "Maria Garcia", action: "Blutentnahme" },
+  { time: "09:15", name: "Maria Garcia", action: "Blood draw" },
   { time: "10:00", name: "John Doe", action: "Check-up" },
   { time: "10:45", name: "John Doe", action: "Check-up" },
   { time: "12:00", name: "John Doe", action: "Check-up" },
@@ -12,7 +12,7 @@ const tasks = [
 export default function AktuelleAufgaben() {
   return (
     <div className="rs-section rs-section-tasks">
-      <div className="rs-title">Aktuelle Aufgaben</div>
+      <div className="rs-title">Current tasks</div>
       {tasks.map((task, idx) => (
         <React.Fragment key={task.time + task.name}>
           <div className="rs-task-row">

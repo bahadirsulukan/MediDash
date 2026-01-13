@@ -35,29 +35,29 @@ export const TodayAppointments = observer(() => {
     return name.includes(search.toLowerCase());
   });
 
-  // Hilfsfunktion für Zeitdifferenz
+  // Helper for time difference
   function getTimeDiffText(termin) {
     const diffMs = dayjs(termin).diff(now);
     if (diffMs < 0) {
-      return "Termin vorbei";
+      return "Appointment passed";
     }
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
     if (hours > 0) {
-      return `${hours} Std ${minutes < 10 ? "0" : ""}${minutes} Min ${seconds < 10 ? "0" : ""}${seconds} Sek`;
+      return `${hours} h ${minutes < 10 ? "0" : ""}${minutes} m ${seconds < 10 ? "0" : ""}${seconds} s`;
     }
-    return `${minutes} Min ${seconds < 10 ? "0" : ""}${seconds} Sek`;
+    return `${minutes} m ${seconds < 10 ? "0" : ""}${seconds} s`;
   }
 
   return (
     <div className="dashboard-card today-appointments-card">
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 8 }}>
-        <h2 style={{ margin: 0, marginRight: 12, whiteSpace: "nowrap" }}>Termine heute</h2>
+        <h2 style={{ margin: 0, marginRight: 12, whiteSpace: "nowrap" }}>Today's appointments</h2>
         <input
           type="text"
-          placeholder="Patient suchen..."
+          placeholder="Search patient..."
           value={search}
           onChange={e => setSearch(e.target.value)}
           style={{
@@ -85,8 +85,8 @@ export const TodayAppointments = observer(() => {
         padding: "0 0 8px 0"
       }}>
         <span style={{ flex: 1, textAlign: "left" }}>Name</span>
-        <span style={{ flex: 2, textAlign: "center" }}>Terminzeit</span>
-        <span style={{ flex: 1, textAlign: "right" }}>Art des Termins</span>
+        <span style={{ flex: 2, textAlign: "center" }}>Appointment time</span>
+        <span style={{ flex: 1, textAlign: "right" }}>Appointment type</span>
         <span style={{ width: 32 }}></span>
       </div>
       <div className="appointments-list">
@@ -130,7 +130,7 @@ export const TodayAppointments = observer(() => {
                   color:
                     appointment.date.diff(now, "minute") < 0
                       ? "red"
-                      : "green", // Noch nicht vorbei: grün
+                      : "green",
                   fontSize: "1.1rem"
                 }}
               >
@@ -141,7 +141,7 @@ export const TodayAppointments = observer(() => {
                   color:
                     appointment.date.diff(now, "minute") < 0
                       ? "red"
-                      : "green", // Noch nicht vorbei: grün
+                      : "green",
                   fontWeight: 500
                 }}
               >
@@ -167,7 +167,7 @@ export const TodayAppointments = observer(() => {
                 </span>
               ) : (
                 <span style={{ color: "#bbb", fontWeight: 400, fontSize: "0.95rem" }}>
-                  Keine Beschreibung
+                  No description
                 </span>
               )}
             </span>
@@ -181,7 +181,7 @@ export const TodayAppointments = observer(() => {
               }}
               tabIndex={appointment.patient && appointment.patient.id ? 0 : -1}
               role="button"
-              aria-label="Patientenkarte öffnen"
+              aria-label="Open patient profile"
             >
               {'>'}
             </span>
@@ -189,7 +189,7 @@ export const TodayAppointments = observer(() => {
         ))}
         {filteredAppointments.length === 0 && (
           <div style={{ color: "#888", padding: 24, textAlign: "center" }}>
-            Kein Patient gefunden.
+            No matching patients.
           </div>
         )}
       </div>
@@ -202,17 +202,17 @@ export function QuickActions() {
   const navigate = useNavigate();
 
   const actions = [
-    "Patientenverwaltung",
-    "Terminsverwaltung",
-    "Dokument Scannen"
+    "Patient management",
+    "Appointment management",
+    "Scan document"
   ];
 
   const handleActionClick = (idx) => {
     setActive(idx);
-    if (actions[idx] === "Dokument Scannen") {
+    if (actions[idx] === "Scan document") {
       navigate("/document-upload");
     }
-    // Hier kannst du ggf. weitere Navigationen für andere Actions ergänzen
+    // Add further navigation handling here if needed
   };
 
   return (
@@ -236,8 +236,8 @@ export function QuickActions() {
 
 export function OpenTasks() {
   const [tasks, setTasks] = useState([
-    "Rezept vorbereiten",
-    "Versicherungsdaten überprüfen"
+    "Prepare prescription",
+    "Verify insurance details"
   ]);
   const [input, setInput] = useState("");
 
@@ -255,7 +255,7 @@ export function OpenTasks() {
 
   return (
     <div className="dashboard-card offene-aufgaben-card">
-      <h2>To-Do List</h2>
+      <h2>To-do list</h2>
       <ul className="tasks-list">
         {tasks.map((task, idx) => (
           <li key={idx} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -264,8 +264,8 @@ export function OpenTasks() {
               type="button"
               className="task-delete-btn"
               onClick={() => handleDeleteTask(idx)}
-              aria-label="Aufgabe löschen"
-              title="Aufgabe löschen"
+              aria-label="Delete task"
+              title="Delete task"
             >
               <span aria-hidden="true">&times;</span>
             </button>
@@ -277,7 +277,7 @@ export function OpenTasks() {
           type="text"
           value={input}
           onChange={e => setInput(e.target.value)}
-          placeholder="Neue Aufgabe hinzufügen..."
+          placeholder="Add a new task..."
           className="task-input"
         />
         <button type="submit" className="task-add-btn">+</button>
@@ -313,9 +313,9 @@ export const LabResults = observer(() => {
   if (latestResults.length === 0) {
     return (
       <div className="dashboard-card lab-results-card">
-        <h2>Ausstehende Laborergebnisse</h2>
+        <h2>Pending lab results</h2>
         <div className="lab-results-list" style={{ color: "#888", fontStyle: "italic" }}>
-          Keine Laborergebnisse für heutige Patienten vorhanden.
+          No lab results for today's patients.
         </div>
       </div>
     );
@@ -323,7 +323,7 @@ export const LabResults = observer(() => {
 
   return (
     <div className="dashboard-card lab-results-card">
-      <h2>Ausstehende Laborergebnisse</h2>
+      <h2>Pending lab results</h2>
       <div className="lab-results-list">
         {latestResults.map((lr) => {
           const patient = patientStore.getPatientById(lr.patientId);
@@ -350,8 +350,8 @@ export const LabResults = observer(() => {
               >
                 {patient ? `${patient.vorname} ${patient.nachname}` : `Patient #${lr.patientId}`}
               </button>
-              <span className={`lab-result-status${lr.laborStatus === "fertig" ? " done" : ""}`}>
-                {lr.laborStatus === "fertig" ? "Fertig" : "in Bearbeitung"}
+              <span className={`lab-result-status${lr.laborStatus === "done" ? " done" : ""}`}>
+                {lr.laborStatus === "done" ? "Done" : "In progress"}
               </span>
             </div>
           );
@@ -370,7 +370,7 @@ export function CurrentTasks() {
 
   return (
     <div className="dashboard-card current-tasks-card">
-      <h2 className="mt-0 text-center">Aktuelle Aufgaben</h2>
+      <h2 className="mt-0 text-center">Current tasks</h2>
       <div className="current-tasks-list">
         {tasks.map((t, idx) => (
           <div className="current-task-row mt-0" key={idx}>
@@ -397,9 +397,3 @@ export default function Home() {
   );
 }
 
-/* CSS-in-JS für die .art-Klasse */
-const styles = {
-  art: {
-    color: "inherit !important"
-  }
-};

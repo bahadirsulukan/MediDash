@@ -13,7 +13,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack"; // Am Anfang der Date
 import { useNavigate } from "react-router-dom"; // Am Anfang der Datei ergänzen
 
 const DOKUMENT_TYPEN = [
-  "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
+  "Prescription", "Referral", "Lab report", "Other"
 ];
 
 export default function DocumentUpload({ rightSidebarOpen }) {
@@ -23,7 +23,6 @@ export default function DocumentUpload({ rightSidebarOpen }) {
   const [files, setFiles] = useState([]);
   const [docType, setDocType] = useState("");
   const [status, setStatus] = useState("");
-  const [showPatientSearch, setShowPatientSearch] = useState(false);
   const [patientDialogOpen, setPatientDialogOpen] = useState(false);
   const [patientSearch, setPatientSearch] = useState("");
   const [patient, setPatient] = useState(null);
@@ -48,11 +47,11 @@ export default function DocumentUpload({ rightSidebarOpen }) {
         }
       }}
     >
-      <DialogTitle>Patient auswählen</DialogTitle>
+      <DialogTitle>Select patient</DialogTitle>
       <DialogContent sx={{ pb: 3, pt: 2 }}>
         <TextField
           fullWidth
-          placeholder="Patient suchen"
+          placeholder="Search patient"
           value={patientSearch}
           onChange={e => setPatientSearch(e.target.value)}
           sx={{ mb: 2 }}
@@ -82,7 +81,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
   );
 
   const handleUpload = () => {
-    setStatus("Hochladen...");
+    setStatus("Uploading...");
     let uploads = 0;
     files.forEach(file => {
       const reader = new FileReader();
@@ -91,14 +90,14 @@ export default function DocumentUpload({ rightSidebarOpen }) {
           id: uuidv4(),
           name: file.name,
           docType: docType || "PDF",
-          patient: patient ? patient.name : "Unbekannt",
+          patient: patient ? patient.name : "Unknown",
           patientId: patient ? patient.id : null,
           date: new Date().toISOString(),
           url: e.target.result // <-- Datei als Data-URL speichern!
         });
         uploads++;
         if (uploads === files.length) {
-          setStatus("Upload erfolgreich!");
+          setStatus("Upload successful!");
           setFiles([]);
           setDocType("");
           setPatient(null);
@@ -118,7 +117,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
         mb={4}
         align="center"
       >
-        Dokumente hochladen
+        Upload documents
       </Typography>
 
       {/* Schritt 1: Datei auswählen */}
@@ -138,15 +137,15 @@ export default function DocumentUpload({ rightSidebarOpen }) {
             />
             <CloudUploadIcon sx={{ fontSize: 48, color: "primary.main" }} />
             <Typography variant="body1" mt={2}>
-              Dateien hierher ziehen oder klicken zum Auswählen
+              Drag files here or click to select
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Unterstützt: Bilder & PDFs, mehrere Dateien möglich
+              Supported: images & PDFs, multiple files allowed
             </Typography>
           </Box>
           {files.length > 0 && (
             <Box sx={{ mb: 2 }}>
-              <Typography variant="subtitle2">Ausgewählte Dateien:</Typography>
+              <Typography variant="subtitle2">Selected files:</Typography>
               <ul className="document-upload-filelist">
                 {files.map((file, idx) => (
                   <li key={idx}>{file.name}</li>
@@ -170,7 +169,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
                 }
               }}
             >
-              Zurück
+              Back
             </Button>
             <Button
               variant="contained"
@@ -182,7 +181,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
                 borderRadius: 2
               }}
             >
-              Weiter
+              Next
             </Button>
           </Stack>
         </>
@@ -192,14 +191,14 @@ export default function DocumentUpload({ rightSidebarOpen }) {
       {step === 2 && (
         <>
           <FormControl fullWidth sx={{ mb: 3 }}>
-            <InputLabel id="doc-type-label">Dokument-Typ</InputLabel>
+            <InputLabel id="doc-type-label">Document type</InputLabel>
             <Select
               labelId="doc-type-label"
               value={docType}
-              label="Dokument-Typ"
+              label="Document type"
               onChange={e => setDocType(e.target.value)}
             >
-              <MenuItem value=""><em>Bitte wählen</em></MenuItem>
+              <MenuItem value=""><em>Please choose</em></MenuItem>
               {DOKUMENT_TYPEN.map(t => <MenuItem key={t} value={t}>{t}</MenuItem>)}
             </Select>
           </FormControl>
@@ -210,7 +209,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
               value={patient ? patient.id : ""}
               label="Patient"
               onClick={() => setPatientDialogOpen(true)}
-              renderValue={() => patient ? patient.name : "Patient auswählen"}
+              renderValue={() => patient ? patient.name : "Select patient"}
               readOnly
               sx={{ background: "#fff" }}
             >
@@ -223,7 +222,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
               color="primary"
               onClick={() => setStep(1)}
             >
-              Zurück
+              Back
             </Button>
             <Button
               variant="contained"
@@ -231,7 +230,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
               disabled={!docType || !patient}
               onClick={handleUpload}
             >
-              Hochladen
+              Upload
             </Button>
           </Stack>
         </>
@@ -240,7 +239,7 @@ export default function DocumentUpload({ rightSidebarOpen }) {
       {renderPatientDialog}
 
       {status && (
-        <Alert severity={status.includes("erfolgreich") ? "success" : "info"} sx={{ mt: 3 }}>
+        <Alert severity={status.includes("successful") ? "success" : "info"} sx={{ mt: 3 }}>
           {status}
         </Alert>
       )}

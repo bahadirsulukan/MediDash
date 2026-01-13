@@ -56,7 +56,7 @@ export const Appointment = observer(({ prop }) => {
                     marginBottom: 4,
                     fontWeight: 500
                 }}>
-                    Geplanter Termin – heute um <strong>{prop.date.format("HH:mm")}</strong>
+                    Scheduled appointment – today at <strong>{prop.date.format("HH:mm")}</strong>
                 </div>
 
                 <div onClick={()=>{navigate(`/patient/${prop.patient.id}`);}}     style={{

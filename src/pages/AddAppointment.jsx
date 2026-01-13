@@ -33,7 +33,7 @@ const AddAppointment =observer(()=>{
                     borderRadius: 2,
                 }}
             >
-                <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Termin hinzufügen</h1>
+                <h1 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Add appointment</h1>
 
                 <form onSubmit={(e) => {
                     e.preventDefault(); // prevents page reload
@@ -76,8 +76,8 @@ const AddAppointment =observer(()=>{
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
-                                    label="Versicherungsnummer"
-                                    placeholder="Wähle einen Patienten"
+                                    label="Insurance number"
+                                    placeholder="Select a patient"
                                 />
                             )}
                         />
@@ -87,7 +87,7 @@ const AddAppointment =observer(()=>{
 
                     <Box mb={2}>
                         <DateTimePicker
-                            label="Datum & Uhrzeit"
+                            label="Date & time"
                             value={dateTime}
                             onChange={(newValue) => setDateTime(newValue)}
                             minutesStep={30}
@@ -102,8 +102,8 @@ const AddAppointment =observer(()=>{
                         <TextField
                             value={beschreibung}
                             fullWidth
-                            label="Beschreibung"
-                            placeholder="Beschreibung des Termins"
+                            label="Description"
+                            placeholder="Appointment description"
                             multiline
                             rows={3}
                             variant="outlined"
@@ -112,12 +112,12 @@ const AddAppointment =observer(()=>{
                     </Box>
                     {showSuccess && (
                         <Box mb={2} sx={{ color: "green", fontWeight: "bold" }}>
-                            Termin erfolgreich gespeichert!
+                            Appointment saved successfully!
                         </Box>
                     )}
                     {showFailure && (
                         <Box mb={2} sx={{ color: "red", fontWeight: "bold" }}>
-                            Termin Konflikte!
+                            Appointment conflict!
                         </Box>
                     )}
                     <Box mt={4} style={{justifyContent: "space-between", display: "flex"}}>
@@ -125,10 +125,10 @@ const AddAppointment =observer(()=>{
                                 disabled={selectedPatient === null || dateTime === null}
 
                         >
-                            Termin speichern
+                            Save appointment
                         </Button>
                         <Button variant="contained" color="warning" onClick={() => navigate(-1)}>
-                            Zurück
+                            Back
                         </Button>
                     </Box>
 

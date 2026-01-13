@@ -64,14 +64,14 @@ const ConfirmDeleteDialog = ({open, name, onCancel, onAccept}) => {
             onClose={onCancel}
         >
             <DialogTitle id="alert-dialog-title">
-            {`Patient ${name} wirklich löschen?`}
+            {`Delete patient ${name}?`}
             </DialogTitle>
             <DialogActions>
             <Button onClick={onCancel} autoFocus>
-                Abbrechen
+                Cancel
             </Button>
             <Button onClick={onAccept} variant="contained" color="warning">
-                Löschen
+                Delete
             </Button>
             </DialogActions>
         </Dialog>
@@ -91,7 +91,7 @@ const Patients = observer(() => {
     
     const [searchQuery, setSearchQuery] = useState("");
     
-    const header = ["Name", "Versicherungsnummer", "Geburtsdatum (Alter)", "Nächster Termin", "Letzter Termin"]
+    const header = ["Name", "Insurance number", "Birthdate (age)", "Next appointment", "Last appointment"]
 
     const rows = patientStore.patients.map((v) => {
         return {
@@ -177,7 +177,7 @@ const Patients = observer(() => {
             }}
         >
             <Typography variant="h4" mb={4}>
-            Patientenübersicht
+            Patient overview
             </Typography>
             
             <Box
@@ -189,7 +189,7 @@ const Patients = observer(() => {
                 mb={2}
             >
                 <SearchField
-                    placeholder="Patient suchen (Name, Versicherungsnummer, Geburtsdatum)"
+                    placeholder="Search patient (name, insurance no., birthdate)"
                     value={searchQuery}
                     onChange={(e) => {setSearchQuery(e.target.value);
                     }}
@@ -199,7 +199,7 @@ const Patients = observer(() => {
                     variant="contained"
                     onClick={() => navigate("/add-patient", { state: { backgroundLocation: location } })}
                 >
-                Patient hinzufügen
+                Add patient
                 </Button>
             </Box>
             <TableContainer sx={{maxHeight: "70vh"}} component={Paper}>
@@ -289,7 +289,7 @@ const Patients = observer(() => {
                 open={openEditPatientDialog}
                 onClose={() => setOpenEditPatientDialog(false)}
                 onSubmit={submit}
-                title="Patient bearbeiten"
+                title="Edit patient"
                 firstname={firstname}
                 setFirstname={setFirstname}
                 lastname={lastname}

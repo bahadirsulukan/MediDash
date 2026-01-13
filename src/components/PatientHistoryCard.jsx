@@ -15,7 +15,7 @@ export default function PatientHistoryCard({ patientId }) {
         <span style={{ fontSize: 48, marginRight: 32, color: "#1ccfcf" }}>
           <FaHistory />
         </span>
-        <h2>Behandlungshistorie</h2>
+        <h2>Treatment history</h2>
       </div>
       <div className="patient-detail-fields">
         {entries.map(entry => (
@@ -85,7 +85,7 @@ export default function PatientHistoryCard({ patientId }) {
                 <FaStickyNote color="#1ccfcf" size={20} style={{ minWidth: 20 }} />
                 <div>
                   <span className="field-label" style={{ color: "#1ccfcf", fontWeight: 600, marginRight: 8 }}>
-                    Beschreibung
+                    Description
                   </span>
                   <span className="field-value">{entry.beschreibung}</span>
                 </div>
@@ -108,7 +108,7 @@ export default function PatientHistoryCard({ patientId }) {
                 <FaStickyNote color="#1ccfcf" size={20} style={{ minWidth: 20 }} />
                 <div>
                   <span className="field-label" style={{ color: "#1ccfcf", fontWeight: 600, marginRight: 8 }}>
-                    Bemerkung
+                    Note
                   </span>
                   <span className="field-value">{entry.bemerkung}</span>
                 </div>

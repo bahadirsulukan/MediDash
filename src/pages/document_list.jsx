@@ -17,7 +17,7 @@ import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
 import SearchField from "../components/searchField";
 
 const DOKUMENT_TYPEN = [
-  "Rezept", "Überweisung", "Laborbericht", "Sonstiges"
+  "Prescription", "Referral", "Lab report", "Other"
 ];
 
 export default function DocumentList({ rightSidebarOpen }) {
@@ -128,7 +128,7 @@ export default function DocumentList({ rightSidebarOpen }) {
       className={`document-list-page${rightSidebarOpen ? " with-right-sidebar" : ""}`}
       sx={{ position: "relative" }}
     >
-      {/* Gelöschte Dokumente Icon ganz oben rechts */}
+      {/* Deleted documents icon top right */}
       <Box
         sx={{
           position: "absolute",
@@ -140,7 +140,7 @@ export default function DocumentList({ rightSidebarOpen }) {
           gap: 2,
         }}
       >
-        <Tooltip title="Gelöschte Dokumente">
+        <Tooltip title="Deleted documents">
           <IconButton
             color="primary"
             onClick={() => {
@@ -157,7 +157,7 @@ export default function DocumentList({ rightSidebarOpen }) {
         </Tooltip>
       </Box>
 
-      {/* Patientenauswahl-Dialog */}
+      {/* Patient selection dialog */}
       <Dialog
         open={patientDialogOpen}
         onClose={() => {
@@ -176,11 +176,11 @@ export default function DocumentList({ rightSidebarOpen }) {
           }
         }}
       >
-        <DialogTitle>Patient auswählen</DialogTitle>
+        <DialogTitle>Select patient</DialogTitle>
         <DialogContent sx={{ pb: 3, pt: 2, maxHeight: "70vh", overflow: "auto" }}>
           <TextField
             fullWidth
-            placeholder="Patient suchen"
+            placeholder="Search patient"
             value={patientSearch}
             onChange={e => setPatientSearch(e.target.value)}
             sx={{ mb: 2 }}
@@ -215,11 +215,11 @@ export default function DocumentList({ rightSidebarOpen }) {
         mb={0}
         align="center"
       >
-        Dokumente {selectedPatient ? `von ${selectedPatient.vorname} ${selectedPatient.nachname}` : ""}
+        Documents {selectedPatient ? `for ${selectedPatient.vorname} ${selectedPatient.nachname}` : ""}
       </Typography>
       <Stack direction="row" justifyContent="center" sx={{ mb: 5, mt: 2 }}>
         <SearchField
-          placeholder="Datei suchen"
+          placeholder="Search file"
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -247,7 +247,7 @@ export default function DocumentList({ rightSidebarOpen }) {
                   }}
                   sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
-                  Typ {sortBy === "docType" ? (sortDir === "asc" ? "▲" : "▼") : ""}
+                  Type {sortBy === "docType" ? (sortDir === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
               <TableCell sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
@@ -261,11 +261,11 @@ export default function DocumentList({ rightSidebarOpen }) {
                   }}
                   sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main", textTransform: "none" }}
                 >
-                  Datum {sortBy === "date" ? (sortDir === "asc" ? "▲" : "▼") : ""}
+                  Date {sortBy === "date" ? (sortDir === "asc" ? "▲" : "▼") : ""}
                 </Button>
               </TableCell>
               <TableCell align="right" sx={{ fontWeight: 700, fontSize: "1rem", color: "primary.main" }}>
-                Aktion
+                Action
               </TableCell>
             </TableRow>
           </TableHead>
@@ -281,7 +281,7 @@ export default function DocumentList({ rightSidebarOpen }) {
                 <TableCell>{doc.docType}</TableCell>
                 <TableCell>{doc.patient}</TableCell>
                 <TableCell>
-                  {doc.date ? new Date(doc.date).toLocaleString("de-DE") : ""}
+                  {doc.date ? new Date(doc.date).toLocaleString("en-US") : ""}
                 </TableCell>
                 <TableCell onClick={e => e.stopPropagation()} align="right">
                   <IconButton
@@ -302,7 +302,7 @@ export default function DocumentList({ rightSidebarOpen }) {
             {filteredDocs.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5} align="center">
-                  Keine Dokumente vorhanden.
+                  No documents available.
                 </TableCell>
               </TableRow>
             )}
@@ -310,10 +310,10 @@ export default function DocumentList({ rightSidebarOpen }) {
         </Table>
       </TableContainer>
 
-      {/* Dokument-Detail-Dialog */}
+      {/* Document detail dialog */}
       <Dialog open={!!openDoc} onClose={() => setOpenDoc(null)} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pr: 6 }}>
-          <span>Dokumentdetails</span>
+          <span>Document details</span>
           <span>
             <IconButton
               aria-label="delete"
@@ -344,7 +344,7 @@ export default function DocumentList({ rightSidebarOpen }) {
                     sx={{ mb: 2 }}
                   />
                   <TextField
-                    label="Typ"
+                    label="Type"
                     value={editValues.docType}
                     fullWidth
                     sx={{ mb: 2 }}
@@ -353,7 +353,7 @@ export default function DocumentList({ rightSidebarOpen }) {
                     }}
                   />
                   <TextField
-                    label="Datum"
+                    label="Date"
                     type="datetime-local"
                     value={editValues.date}
                     onChange={e => handleEditChange("date", e.target.value)}
@@ -374,9 +374,9 @@ export default function DocumentList({ rightSidebarOpen }) {
               ) : (
                 <>
                   <p><b>Name:</b> {openDoc.name}</p>
-                  <p><b>Typ:</b> {openDoc.docType}</p>
+                  <p><b>Type:</b> {openDoc.docType}</p>
                   <p><b>Patient:</b> {openDoc.patient}</p>
-                  <p><b>Datum:</b> {openDoc.date ? new Date(openDoc.date).toLocaleString("de-DE") : ""}</p>
+                  <p><b>Date:</b> {openDoc.date ? new Date(openDoc.date).toLocaleString("en-US") : ""}</p>
                 </>
               )}
               {openDoc.url && (
@@ -404,32 +404,32 @@ export default function DocumentList({ rightSidebarOpen }) {
           {editMode ? (
             <>
               <Button onClick={handleSaveEdit} color="primary" variant="contained">
-                Speichern
+                Save
               </Button>
               <Button onClick={() => setEditMode(false)} color="inherit">
-                Abbrechen
+                Cancel
               </Button>
             </>
           ) : (
             <Button onClick={() => setEditMode(true)} color="primary" variant="contained">
-              Bearbeiten
+              Edit
             </Button>
           )}
         </DialogActions>
       </Dialog>
 
-      {/* Bestätigungsdialog für Löschen im Detail-Dialog */}
+      {/* Delete confirmation inside detail dialog */}
       <Dialog
         open={confirmDeleteOpen}
         onClose={() => setConfirmDeleteOpen(false)}
       >
-        <DialogTitle>Dokument löschen?</DialogTitle>
+        <DialogTitle>Delete document?</DialogTitle>
         <DialogContent>
-          Möchten Sie dieses Dokument wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
+          Do you really want to delete this document? This action cannot be undone.
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmDeleteOpen(false)} color="primary">
-            Abbrechen
+            Cancel
           </Button>
           <Button
             onClick={() => {
@@ -440,12 +440,12 @@ export default function DocumentList({ rightSidebarOpen }) {
             color="error"
             variant="contained"
           >
-            Löschen
+            Delete
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* Bestätigungsdialog für das Löschen aus der Liste */}
+      {/* Delete confirmation from list */}
       <Dialog
         open={deleteIdx !== null}
         onClose={() => setDeleteIdx(null)}
@@ -455,19 +455,19 @@ export default function DocumentList({ rightSidebarOpen }) {
           }
         }}
       >
-        <DialogTitle>Dokument löschen?</DialogTitle>
+        <DialogTitle>Delete document?</DialogTitle>
         <DialogContent>
           <div>
-            Möchten Sie dieses Dokument wirklich löschen?
+            Do you really want to delete this document?
             <br />
             <span style={{ color: "#11838b", fontSize: "0.98em", display: "block", marginTop: 12 }}>
-              Hinweis: Gelöschte Dokumente werden nach 30 Tagen automatisch endgültig entfernt.
+              Note: Deleted documents are permanently removed after 30 days.
             </span>
           </div>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setDeleteIdx(null)} color="primary" className="dialog-cancel-btn">
-            Abbrechen
+            Cancel
           </Button>
           <Button
             onClick={() => {
@@ -478,7 +478,7 @@ export default function DocumentList({ rightSidebarOpen }) {
             color="error"
             variant="contained"
           >
-            Löschen
+            Delete
           </Button>
         </DialogActions>
       </Dialog>
@@ -511,7 +511,7 @@ export default function DocumentList({ rightSidebarOpen }) {
           }}
           ref={patientButtonRef}
         >
-          Patient wechseln
+          Switch patient
         </Button>
         <Button
           variant="outlined"
@@ -528,7 +528,7 @@ export default function DocumentList({ rightSidebarOpen }) {
             }
           }}
         >
-          Dokument hochladen
+          Upload document
         </Button>
       </Box>
     </Box>

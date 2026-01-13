@@ -20,7 +20,7 @@ export const Appointments = observer(()=>
             <div style={{display:"flex", flexDirection:"row",justifyContent:"flex-start",width:'100%',height:'92%'}}>
                 <div className={"containerList"} style={{display: 'flex', flex: 4,flexDirection:"column"}}>
                     <div className={"headerList"} style={{fontSize:18}}>
-                        <h2>Termine von <p style={{
+                        <h2>Appointments on <p style={{
                             color: '#fa5801',
                             fontWeight: '600',
                             padding: '3px 8px',
@@ -31,7 +31,7 @@ export const Appointments = observer(()=>
                 </div>
                 <div className={"containerList"} style={{display: 'flex', flex: 2.5, flexDirection: "column"}}>
                     <div className={"headerList"} style={{fontSize: 14}}>
-                        <h2 >Eingecheckte Personen</h2>
+                        <h2 >Checked-in patients</h2>
                     </div>
                     <AppointmentListOfCheckedIn/>
 
@@ -41,7 +41,7 @@ export const Appointments = observer(()=>
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DatePicker
 
-                                label="Datum auswählen"
+                                label="Select date"
                                 onChange={(newValue) => {
                                     setDate(newValue);
                                     appointmentStore.selectedDate=newValue;
@@ -56,7 +56,7 @@ export const Appointments = observer(()=>
                     </div>
                     <div className={"containerOfDatePicker"} style={{flex: 2}}>
                         <div className={"headerList"} style={{fontSize: 14}}>
-                            <h2>Nicht Erschienen</h2>
+                            <h2>No-shows</h2>
                         </div>
                         <AppointmentListOfNotAttended/>
                     </div>

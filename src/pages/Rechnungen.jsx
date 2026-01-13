@@ -32,16 +32,16 @@ export default function InvoiceUpload() {
 
   const handleUpload = () => {
     if (!date) {
-      setStatus("Bitte ein Datum eingeben!");
+      setStatus("Please enter a date!");
       return;
     }
 
     if (!selectedPatient) {
-      setStatus("Bitte einen Patienten auswählen!");
+      setStatus("Please select a patient!");
       return;
     }
 
-    setStatus("Hochladen...");
+    setStatus("Uploading...");
     let uploads = 0;
     files.forEach(file => {
       const reader = new FileReader();
@@ -56,7 +56,7 @@ export default function InvoiceUpload() {
         });
         uploads++;
         if (uploads === files.length) {
-          setStatus("Upload erfolgreich!");
+          setStatus("Upload successful!");
           setFiles([]);
           setSelectedPatient(null);
           setDate("");
@@ -70,7 +70,7 @@ export default function InvoiceUpload() {
   return (
     <Box className="invoice-upload-page">
       <Typography variant="h5" align="center" fontWeight={700} mb={3}>
-        Rechnung scannen & hochladen
+        Scan & upload invoice
       </Typography>
 
       {step === 1 && (
@@ -89,10 +89,10 @@ export default function InvoiceUpload() {
             />
             <CloudUploadIcon className="invoice-upload-icon" />
             <Typography mt={2}>
-              Dateien hierher ziehen oder klicken zum Auswählen
+              Drag files here or click to select
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Unterstützt: PDF, mehrere Dateien möglich
+              Supported: PDF, multiple files allowed
             </Typography>
           </Box>
 
@@ -118,7 +118,7 @@ export default function InvoiceUpload() {
                }
                }}
               >
-               Zurück
+               Back
            </Button>
             <Button
               variant="contained"
@@ -126,7 +126,7 @@ export default function InvoiceUpload() {
               onClick={() => setStep(2)} 
               className="invoice-upload-button"
             >
-              Weiter
+              Next
             </Button>
           </Stack>
         </>
@@ -139,13 +139,13 @@ export default function InvoiceUpload() {
             onClick={() => setPatientDialogOpen(true)}
             className="invoice-upload-patient-button"
           >
-            {selectedPatient ? `${selectedPatient.vorname} ${selectedPatient.nachname}` : "Patient auswählen"}
+            {selectedPatient ? `${selectedPatient.vorname} ${selectedPatient.nachname}` : "Select patient"}
           </Button>
 
           {selectedPatient && (
             <Box className="invoice-upload-formfields">
               <TextField
-                label="Datum"
+                label="Date"
                 type="date"
                 fullWidth
                 InputLabelProps={{ shrink: true }}
@@ -155,14 +155,14 @@ export default function InvoiceUpload() {
               />
 
               <Stack direction="row" spacing={2} justifyContent="center" className="invoice-upload-buttonrow">
-                <Button variant="outlined" onClick={() => setStep(1)} className="invoice-upload-button">Zurück</Button>
+                <Button variant="outlined" onClick={() => setStep(1)} className="invoice-upload-button">Back</Button>
                 <Button
                   variant="contained"
                   onClick={handleUpload}
                   disabled={files.length === 0 || !selectedPatient}
                   className="invoice-upload-button"
                 >
-                  Hochladen
+                  Upload
                 </Button>
               </Stack>
             </Box>
@@ -171,11 +171,11 @@ export default function InvoiceUpload() {
       )}
 
       <Dialog open={patientDialogOpen} onClose={() => setPatientDialogOpen(false)} className="invoice-upload-dialog">
-        <DialogTitle>Patient auswählen</DialogTitle>
+        <DialogTitle>Select patient</DialogTitle>
         <DialogContent>
           <TextField
             fullWidth
-            placeholder="Patient suchen"
+            placeholder="Search patient"
             value={patientSearch}
             onChange={e => setPatientSearch(e.target.value)}
             className="invoice-upload-textfield"
@@ -201,8 +201,8 @@ export default function InvoiceUpload() {
 
       {status && (
         <Alert
-          severity={status === "Upload erfolgreich!" ? "success" : "error"}
-          className={status === "Upload erfolgreich!" ? "invoice-alert-success" : "invoice-alert-error"}
+          severity={status === "Upload successful!" ? "success" : "error"}
+          className={status === "Upload successful!" ? "invoice-alert-success" : "invoice-alert-error"}
           sx={{ mt: 3 }}
         >
           {status}

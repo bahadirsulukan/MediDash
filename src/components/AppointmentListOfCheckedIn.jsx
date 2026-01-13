@@ -50,8 +50,8 @@ export const Appointment = observer(({ prop }) => {
     let statusText = (
         <>
             <CheckCircle size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            Eingecheckt {getTimeDifferenceDescription(prop.date, prop.checkedInAt)} – Termin war
-            um <strong>{prop.date.format('HH:mm')}</strong>
+            Checked in {getTimeDifferenceDescription(prop.date, prop.checkedInAt)} – appointment was
+            at <strong>{prop.date.format('HH:mm')}</strong>
         </>
     );
 

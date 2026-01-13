@@ -11,11 +11,11 @@ export function getTimeDifferenceDescription(fromTime, toTime) {
     const minutes = absDuration.minutes()
 
     let parts = []
-    if (hours > 0) parts.push(`${hours} Stunde${hours > 1 ? 's' : ''}`)
-    if (minutes > 0) parts.push(`${minutes} Minute${minutes > 1 ? 'n' : ''}`)
+    if (hours > 0) parts.push(`${hours} hour${hours !== 1 ? 's' : ''}`)
+    if (minutes > 0) parts.push(`${minutes} minute${minutes !== 1 ? 's' : ''}`)
 
-    const timeString = parts.join(' und ') || '0 Minuten'
-    const direction = isLater ? 'später' : 'früher'
+    const timeString = parts.join(' and ') || '0 minutes'
+    const direction = isLater ? 'later' : 'earlier'
 
     return `${timeString} ${direction}`
 }

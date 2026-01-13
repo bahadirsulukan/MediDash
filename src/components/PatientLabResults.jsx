@@ -12,7 +12,7 @@ export default function PatientLabResults({ patientId }) {
     return (
       <Box sx={{ mt: 2 }}>
         <Typography variant="h6" color="text.secondary">
-          Keine Laborergebnisse vorhanden.
+          No lab results available.
         </Typography>
       </Box>
     );
@@ -21,7 +21,7 @@ export default function PatientLabResults({ patientId }) {
   return (
     <Box sx={{ mt: 2 }}>
       <Typography variant="h5" sx={{ mb: 2 }}>
-        Laborergebnisse
+        Lab results
       </Typography>
       {results.map(result => (
         <Card key={result.id} sx={{ mb: 2, background: "#f8f9fa" }}>
@@ -31,11 +31,11 @@ export default function PatientLabResults({ patientId }) {
               <Chip label={result.labor} color="primary" variant="outlined" />
             </Box>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-              Datum: {dayjs(result.datum).format("DD.MM.YYYY")}
+              Date: {dayjs(result.datum).format("DD.MM.YYYY")}
             </Typography>
             {result.bemerkung && (
               <Typography variant="body2" sx={{ mb: 1 }}>
-                <b>Bemerkung:</b> {result.bemerkung}
+                <b>Note:</b> {result.bemerkung}
               </Typography>
             )}
             {result.status && (
@@ -45,7 +45,7 @@ export default function PatientLabResults({ patientId }) {
             )}
             {result.ergebnisse && Object.keys(result.ergebnisse).length > 0 && (
               <Box sx={{ mt: 1 }}>
-                <Typography variant="body2"><b>Ergebnisse:</b></Typography>
+                <Typography variant="body2"><b>Results:</b></Typography>
                 <ul style={{ margin: 0, paddingLeft: 18 }}>
                   {Object.entries(result.ergebnisse).map(([key, value]) => (
                     <li key={key}>

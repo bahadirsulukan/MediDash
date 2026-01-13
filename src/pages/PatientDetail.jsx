@@ -19,9 +19,9 @@ export default function PatientDetail() {
     patient = patientStore.getPatientById(Number(id));
   }
 
-  if (!patient) return <div>Patient nicht gefunden.</div>;
+  if (!patient) return <div>Patient not found.</div>;
 
-  // Alle zukünftigen Termine dieses Patienten
+  // All future appointments for this patient
   const upcomingAppointments = appointmentStore.appointments
     .filter(
       appt =>
@@ -42,39 +42,39 @@ export default function PatientDetail() {
           <div className="patient-detail-field">
             <FaIdCard color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Versicherung</div>
+              <div className="field-label">Insurance</div>
               <div className="field-value">{patient.versicherungsNummer}</div>
             </div>
           </div>
           <div className="patient-detail-field">
             <FaBirthdayCake color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Geburtsdatum</div>
+              <div className="field-label">Birthdate</div>
               <div className="field-value">{patient.geburtsdatum.format("DD.MM.YYYY")}</div>
             </div>
           </div>
           <div className="patient-detail-field">
             <FaHeartbeat color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Krankheiten</div>
-              <div className="field-value">{patient.krankheiten.length > 0 ? patient.krankheiten.join(", ") : "Keine"}</div>
+              <div className="field-label">Conditions</div>
+              <div className="field-value">{patient.krankheiten.length > 0 ? patient.krankheiten.join(", ") : "None"}</div>
             </div>
           </div>
           <div className="patient-detail-field">
             <FaCalendarAlt color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Nächste Termine</div>
+              <div className="field-label">Upcoming appointments</div>
               <div className="field-value">
                 {upcomingAppointments.length > 0 ? (
                   <ul style={{margin: 0, paddingLeft: 18}}>
                     {upcomingAppointments.map(appt => (
                       <li key={appt.id}>
-                        {appt.date.format("DD.MM.YYYY HH:mm")} – {appt.art || "Allgemein"}
+                        {appt.date.format("DD.MM.YYYY HH:mm")} – {appt.art || "General"}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  "Keine zukünftigen Termine"
+                  "No upcoming appointments"
                 )}
               </div>
             </div>
@@ -82,7 +82,7 @@ export default function PatientDetail() {
           <div className="patient-detail-field">
             <FaUser color="#1ccfcf" size={22} />
             <div>
-              <div className="field-label">Patienten-ID</div>
+              <div className="field-label">Patient ID</div>
               <div className="field-value">{patient.id}</div>
             </div>
           </div>
