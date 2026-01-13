@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import './appointments.css'
 import {AppointmentList} from "../components/appointmentList.jsx";
-import {AppointmentListOfCheckedIn} from "../components/appointmentListOfCheckedIn.jsx";
+import {AppointmentListOfCheckedIn} from "../components/AppointmentListOfCheckedIn.jsx";
 import {AppointmentListOfNotAttended} from "../components/AppointmentListOfNotAttended.jsx";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
